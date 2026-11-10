@@ -4,7 +4,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { TreeNode } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
-import { ExampleFlatNode, PrincipalListTree, response } from 'src/app/Pages/Models/response-model';
+import { ExampleFlatNode, FleetTree, PrincipalListTree, response, CompanyTree,VesselListTree } from 'src/app/Pages/Models/response-model';
 import { administrationNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { CompressImageService } from 'src/app/services/compress-image.service';
@@ -12,6 +12,8 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { map } from 'rxjs/operators'; // or from 'rxjs' in newer versions
 
 declare let $,Swal: any;
 @Component({
@@ -21,7 +23,8 @@ declare let $,Swal: any;
   providers: [DialogService]
 })
 export class AddUserComponent implements OnInit{
-  
+  public selectAll: boolean = false;
+public selectedVessels: Set<number> = new Set();
   userForm: FormGroup;  flag;searchForm: FormGroup;
   userMapForm: FormGroup;
   userVesselForm: FormGroup;submitted = false;
@@ -42,14 +45,16 @@ export class AddUserComponent implements OnInit{
   designations: any;
   userName: any;
   mAcess: any;
+  public selectAllVesselsChecked: boolean = false;
+  allVessels:any;
   rights:RightsModel;companyId: any;
-  hasChild = (_: number, node: ExampleFlatNode) => node.expandable;
   oldAccessRight: any;
   pageNumber: number = 0;
-  rows: number = 20; audToggle: boolean = false;  appToggle: boolean = false;
-  selectedAccess: string[];
+  rows: number = 20; audToggle: boolean = false;  appToggle: boolean = false; invToggle: boolean = false;userFleetIds: any = null;
+  selectedAccess: string[]; selectedFleetAccess: string[] = []; VesselId: any = 0; fleetAccessData: any;operationalProcedures:any;filteredOperationalProcedure:any[];
+   dropdownfleetAccessDataSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   constructor(private fb: FormBuilder,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private compressImage: CompressImageService,
+    private exportExcelService: ExportExcelService, private compressImage: CompressImageService,private shipmasterService: ShipmasterService,
     private userManagementService: UserManagementService, private swal: SwalToastService, private router: Router, private route: ActivatedRoute, private loader: NgxUiLoaderService) {
 
   }
@@ -84,6 +89,8 @@ export class AddUserComponent implements OnInit{
       isAuditor:[''],
       isAppover:[''],
       refreshTokenExpiryTime: [''],
+      isCancelInvoice:[''],
+      fleetIds:['']
     });
 
     this.userMapForm = this.fb.group({
@@ -97,7 +104,8 @@ export class AddUserComponent implements OnInit{
     this.userVesselForm = this.fb.group({
       UserVesselId: [0],
       userId: ['0'],
-      vessels: ['']
+      vessels: [''],
+      isSelectAllVessels:['']
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -107,7 +115,15 @@ export class AddUserComponent implements OnInit{
       excel: [''],
       userId:[this.UserId]
     });
-
+    this.dropdownfleetAccessDataSetting = {
+      singleSelection: false,
+      idField: 'fleetId',
+      textField: 'fleetName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
     this.selectedAccess=this.moduleAccess;
 
     this.loadCompany();   
@@ -115,7 +131,7 @@ export class AddUserComponent implements OnInit{
     this.loadDesignationRoles();   
     this.loadLinemanagers();
     this.loadRights();  
-
+    this.loadFleetaccess();
    
     if (parseInt(this.UserId) > 0) {
       this.Updatedata(this.UserId);
@@ -321,7 +337,8 @@ if(from>=to || from == to)
     if (this.PhotoFile != null) {
       formData.append('photofile', this.PhotoFile, this.PhotoFile.name);
     }
-
+    let formValues = this.userForm.value;
+    formValues.fleetIds = this.selectedFleetAccess.join(',');
     if (this.userForm.valid == false) {
       this.swal.error('Please enter data in required fields.')
       return;
@@ -337,7 +354,7 @@ if(from>=to || from == to)
       }).then((response) => {
         if (response.value) {
           this.fm.accessRights.setValue('Role Based')
-          formData.append('data', JSON.stringify(this.userForm.value));
+         formData.append('data', JSON.stringify(formValues));
 
         
           this.userManagementService.addUser(formData)
@@ -381,7 +398,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
       this.swal.error('Date of birth can not be less then 18');
       return;
     }
-      formData.append('data', JSON.stringify(this.userForm.value));
+      formData.append('data', JSON.stringify(formValues));
       this.userManagementService.addUser(formData)
         .subscribe(data => {
           if (data.message == "data added") {
@@ -444,9 +461,23 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
             this.selectedAccessModules = [];
           
         this.oldAccessRight=response.data['accessRights'];
-          this.userForm.patchValue(response.data);
-          this.fm.dob.setValue(response.data.dob.split('T')[0], 'dd-MMM-yyyy');
-          this.fm.joiningDate.setValue(response.data.joiningDate.split('T')[0], 'dd-MMM-yyyy');
+        let dataToPatch = { ...response.data };
+          delete dataToPatch.fleetIds;
+          this.userForm.patchValue(dataToPatch);
+          
+          if (response.data.dob) {
+             this.fm.dob.setValue(response.data.dob.split('T')[0], 'dd-MMM-yyyy');
+          }
+          if (response.data.joiningDate) {
+             this.fm.joiningDate.setValue(response.data.joiningDate.split('T')[0], 'dd-MMM-yyyy');
+          }
+
+         if(response.data.fleetIds) {
+            this.userFleetIds = response.data.fleetIds;
+            this.patchFleetAccess(); 
+          } else {
+            this.fm.fleetIds.setValue([]);
+          }
           this.filterDepartment(response.data.companyId);
           this.onChangeCompany();
         }
@@ -662,10 +693,26 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     }   
   }
 
+
+
+changeSelectAllVessel(event: any) {
+  const isChecked = event.target.checked;
+  if (isChecked) {
+    // Extract just the IDs so .join(',') works properly for the backend form
+    this.operatingVessels = this.allVessels.map(v => v.vesselId); 
+  } else {
+    this.operatingVessels = [];
+  }
+  this.selectAllVesselsChecked = isChecked;
+  this.saveVesselMap();
+}
+
+
   saveVesselMap() {
     this.loader.start();
     this.userVesselForm.controls.userId.setValue(this.UserId);
     this.userVesselForm.controls.vessels.setValue(this.operatingVessels.join(',').toString());
+    this.userVesselForm.controls.isSelectAllVessels.setValue(this.selectAllVesselsChecked);
     this.userManagementService.vesselMap(this.userVesselForm.value)
       .subscribe((response) => {
         if (response.message == "data added") {
@@ -686,7 +733,6 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
         });
   }
   getVesselsChecked(vesselId: number) {
-
     let index = this.operatingVessels.findIndex(vessel => vessel == vesselId);  
     if (index != -1) {
       return true;
@@ -698,9 +744,11 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
       .subscribe((response) => {
         if (response.status) {
 
-          this.operatingVessels = response.data['vessels'].split(',');
+          this.operatingVessels = response.data['vessels'].split(',').map(Number);
+          this.checkIfAllVesselsSelected();
         } else {
           this.operatingVessels = [];
+          this.selectAllVesselsChecked = false;
         }
       },
         (error) => {
@@ -718,52 +766,145 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     }
 }
 
+
 loadPrincipalListTree() {
-  this.userManagementService.getPrincipalTree()
-    .subscribe((data: PrincipalListTree[]) => {
-      this.dataSourceTree=this.transformData(data);
-         });
+  this.userManagementService.getFleetTree()
+    .pipe(
+      map((response: any) => response as CompanyTree[]) // Explicitly cast the raw response here
+    )
+    .subscribe((data: CompanyTree[]) => {
+      const vessels = this.selectAllVessels(data);
+      this.allVessels = vessels;
+      this.dataSourceTree = this.transformData(data);
+      this.checkIfAllVesselsSelected();
+    });
 }
 
-public dataSourceTree: any;
+public dataSourceTree: any[] = [];
 
-transformData(data: PrincipalListTree[]): TreeNode[] {
-  // Your transformation logic here
-  return data.map(node => {
-    const treeNode: TreeNode = {
-      data: {
-      expandable: !!node.vesselTree && node.vesselTree.length > 0,
-      principal: node.principal,
-      vesselName: node.vesselName,
-      vesselId: node.vesselId,
-      // level: level
-      },      
-    };
-    if (node.principal) { // Handle both object and array cases for subGroup
-      if (typeof node.principal === 'object' && !Array.isArray(node.principal)) {
-        treeNode.children = this.transformData(Object.values(node.principal));
-      } else {
-        treeNode.children = this.transformData(node.vesselTree);
+// Recursive or nested extraction to get all vessels for "Select All"
+selectAllVessels(data: CompanyTree[]): VesselListTree[] {
+  const vessels: VesselListTree[] = [];
+  data.forEach(company => {
+    company.fleetTree?.forEach(fleet => {
+      if (fleet.vesselTree) {
+        vessels.push(...fleet.vesselTree);
       }
-    }
-    return treeNode;
+    });
   });
+  return vessels;
+}
+
+// Transform Company -> Fleet -> Vessel into tree node structures
+transformData(data: CompanyTree[]): TreeNode[] {
+  return data.map(company => ({
+    data: {
+      name: company.company,
+      type: 'company'
+    },
+    children: company.fleetTree?.map(fleet => ({
+      data: {
+        fleet: fleet.fleet,
+        type: 'fleet'
+      },
+      children: fleet.vesselTree?.map(vessel => ({
+        data: {
+          vesselId: vessel.vesselId,
+          vesselName: vessel.vesselName,
+          type: 'vessel'
+        }
+      })) || []
+    })) || []
+  }));
 }
 
 updateOperatingVessels(event, vesselId: number) {
   let isChecked = event.target.checked;
   if (isChecked) {
     this.operatingVessels.push(vesselId);
-  } else {
-    let rindex = this.operatingVessels.findIndex(x => x.includes(vesselId));
+  } 
+  else {
+    let rindex = this.operatingVessels.indexOf(Number(vesselId));
     if (rindex != -1) {
-      this.operatingVessels.splice(rindex, 1)
+      this.operatingVessels.splice(rindex, 1);
     }
   }
   this.operatingVessels = Array.from(new Set(this.operatingVessels)); //remove duplicate array 
+    this.checkIfAllVesselsSelected();
+    this.saveVesselMap();
+  // this.selectAll = this.isAllVesselsSelected;
+  // console.log("M"+ this.operatingVessels)
 }
 // bindData(data: any) {
 //   this.dataSourceTree = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 //   this.dataSourceTree.data = data;
 // }
+checkIfAllVesselsSelected() {
+  if (!this.allVessels || this.allVessels.length === 0) {
+    this.selectAllVesselsChecked = false;
+    return;
+  }
+  
+  // Check if every vessel ID in allVessels exists in operatingVessels
+  this.selectAllVesselsChecked = this.allVessels.every(vesselId => 
+    this.operatingVessels.includes(vesselId)
+  );
+}
+
+  onOperationalProcedureSelect(event: any) {
+    let isSelect = event.fleetId;
+    if (isSelect) {
+      this.selectedFleetAccess.push(event.fleetId);
+
+    }
+  }
+  onProcedureOperationalSelectAll(event: any) {
+    if (event)
+      this.selectedFleetAccess = event.map((x: { fleetId: any; }) => x.fleetId);
+  }
+
+  onProcedureOperationalDeSelect(event: any) {
+    let rindex = this.selectedFleetAccess.findIndex(fleetId => fleetId == event.fleetId);
+    if (rindex != -1) {
+      this.selectedFleetAccess.splice(rindex, 1)
+    }
+  }
+  onProcedureOperationalDeSelectAll(event: any) {
+    this.selectedFleetAccess.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+    loadFleetaccess() {
+    this.shipmasterService.getFleetaccess(0)
+      .subscribe(response => {
+        if (response.status) {
+          this.fleetAccessData = response.data;
+          this.patchFleetAccess();
+        }
+        else {
+          this.fleetAccessData = [];
+        }
+      })
+  }
+  patchFleetAccess() {
+    if (this.userFleetIds && this.fleetAccessData && this.fleetAccessData.length > 0) {
+      let fleetIdsArray = this.userFleetIds.toString().split(',');
+      let selectedFleets: any[] = [];
+      
+      this.selectedFleetAccess = []; 
+
+      fleetIdsArray.forEach((id: string) => {
+        let matchedFleet = this.fleetAccessData.find((f: any) => f.fleetId.toString() === id.trim());
+        
+        if (matchedFleet) {
+          selectedFleets.push({
+            fleetId: matchedFleet.fleetId,
+            fleetName: matchedFleet.fleetName
+          });
+          this.selectedFleetAccess.push(matchedFleet.fleetId); 
+        }
+      });
+
+      this.fm.fleetIds.setValue(selectedFleets);
+    }
+  }
 }

@@ -15,6 +15,21 @@ export interface PrincipalListTree {
   vesselTree: PrincipalListTree[];
 }
 
+export interface CompanyTree {
+  company: string;
+  fleetTree: FleetTree[];
+}
+
+export interface FleetTree {
+  fleet: string;
+  vesselTree: VesselListTree[];
+}
+
+export interface VesselListTree {
+  vesselId: number;
+  vesselName: string;
+}
+
 export interface ExampleFlatNode {
   principal: string;
   vesselName: string;

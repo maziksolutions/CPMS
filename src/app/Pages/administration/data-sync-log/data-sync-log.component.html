@@ -1,34 +1,350 @@
-<div class="card px-3 py-2 mb-1">
-    <div class="position-relative">
-        <div class="row">
-            <div class="col-lg-4">
-                <h5 class="mb-0 font-medium-1">Data Sync Log</h5>
-                <span class="btn-sm ps-0 text-primary fw-bold">Administration
-                    <span
-                        class="fas fa-chevron-right ms-1 fs--2"></span></span>
-                        <span class="btn-sm p-0">Data Sync Log</span>
+<div class="d-flex justify-content-between align-items-center mb-3" style="background-color: #fff; padding: 15px; border-radius: 5px;">
+    <div>
+        <h4 class="mb-0 fw-bold text-dark fs-2">Data Sync Log</h4>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 fs--2">
+                <li class="breadcrumb-item"><a href="#" class="text-primary ">Administration</a></li>
+                <li class="breadcrumb-item active text-muted" aria-current="page">Data Sync Log</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1" (click)="readlastbackup('')">
+            <i class="fas fa-external-link-alt fs--2"></i> Read Last Backup
+        </button>
+        <button type="button" class="btn btn-success btn-sm d-flex align-items-center gap-1" (click)="readlastreponse('')">
+            <i class="fas fa-check-circle fs--2"></i> Read Response
+        </button>
+    </div>
+</div>
+
+<div class="row g-2 mb-1">
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-blue h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-ship text-primary fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Total Vessels</p>
+                    <h3 class="mb-0 fw-bold text-dark fs-2">{{ totalVesselsCount }}</h3>
+                </div>
             </div>
-            <div class="col-lg-8">
+        </div>
+    </div>
+    
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-success h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-success rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-check-circle text-success fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Import Success</p>
+                    <h4 class="mb-0 fw-bold text-dark fs-1">
+                        {{ importSuccessCount }} 
+                        <span class="fs--2 text-success fw-normal ms-1">{{ importSuccessPercentage | number:'1.2-2' }}%</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-danger h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-times-circle text-danger fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Import Failed</p>
+                    <h4 class="mb-0 fw-bold text-dark fs-1">
+                        {{ importFailedCount }} 
+                        <span class="fs--2 text-danger fw-normal ms-1">{{ importFailedPercentage | number:'1.2-2' }}%</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-success h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-success rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-check-circle text-success fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Export Success</p>
+                    <h4 class="mb-0 fw-bold text-dark fs-1">
+                        {{ exportSuccessCount }} 
+                        <span class="fs--2 text-success fw-normal ms-1">{{ exportSuccessPercentage | number:'1.2-2' }}%</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-warning h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-clock text-warning fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Export in Progress/Failed</p>
+                    <h4 class="mb-0 fw-bold text-dark fs-1">
+                        {{ exportPendingFailedCount }} 
+                        <span class="fs--2 text-warning fw-normal ms-1">{{ exportPendingFailedPercentage | number:'1.2-2' }}%</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-2">
+        <div class="card shadow-none border bg-light-purple h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="avatar avatar-xl bg-soft-purple rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                    <i class="fas fa-calendar-alt text-purple fs-0"></i>
+                </div>
+                <div class="text-end">
+                    <p class="text-muted mb-0 fs--2 ">Last Sync Time</p>
+                    <p class="mb-0 fw-bold text-dark fs--2">
+                        {{ lastSyncTime ? (lastSyncTime | date:'dd-MMM-yyyy hh:mm a') : 'No Sync Data' }} 
+                        <i class="fas fa-redo-alt text-muted ms-1 cursor-pointer" (click)="loadReportData(flag)"></i>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="tab-pane preview-tab-pane active" role="tabpanel"
-  aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
-  <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-        aria-selected="true">Import Data</a></li>
-    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">Export Data</a></li>
-    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab" aria-selected="false">Data Sync Record</a></li>
-  </ul>
-  <div class="tab-content border-top py-0" id="myTabContent">
-    <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-      <div class="card px-3 py-2 mb-3 mt-3 border">
+<div class="tab-pane preview-tab-pane active" role="tabpanel">
+    <ul class="nav nav-tabs border-bottom mb-3" id="syncTabs" role="tablist" style="background: #fff;">
+        <li class="nav-item"><a class="nav-link active fw-bold fs--1" data-bs-toggle="tab" href="#tab1" role="tab">Sync Overview</a></li>
+        <li class="nav-item"><a class="nav-link fw-bold fs--1" data-bs-toggle="tab" href="#tab2" role="tab">Import History</a></li>
+        <li class="nav-item"><a class="nav-link fw-bold fs--1" data-bs-toggle="tab" href="#tab3" role="tab">Export History</a></li>
+    </ul>
+
+    <div class="tab-content" id="syncTabsContent">
         
-        <div class="row mb-2">
-            <div class="col-md-12">
-            <form [formGroup]="iSearchForm">
+        <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+            <!-- <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 bg-white p-2 border rounded shadow-sm">
+                <div class="d-flex align-items-center gap-2 flex-grow-1 flex-sm-grow-0">
+                    <div class="position-relative">
+                        <span class="fas fa-search position-absolute text-muted" style="top: 10px; left: 10px;"></span>
+                        <input type="text" class="form-control form-small ps-4" style="width: 220px;" placeholder="Search vessel...">
+                    </div>
+                    <select class="form-select form-small" style="width: 160px;">
+                        <option>All Import Status</option>
+                    </select>
+                    <select class="form-select form-small" style="width: 160px;">
+                        <option>All Export Status</option>
+                    </select>
+                    <input type="date" class="form-control form-small" placeholder="Imported On" style="width: 150px;">
+                    <span class="text-muted fs--2">To</span>
+                    <input type="date" class="form-control form-small" placeholder="Exported On" style="width: 150px;">
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1 ">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <span class="text-muted fs--2 border-start ps-2">Last refreshed: 10 sec ago</span>
+                    <button class="btn btn-link text-muted p-0"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div> -->
+
+            <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                    <!-- <p-table #dtOverview [value]="reportDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 430px)" dataKey="rid" [resizableColumns]="true" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border rounded">
+                        <ng-template pTemplate="header">250
+                            <tr class="bg-light text-center fw-bold text-dark fs--1">
+                                <th rowspan="2" class="align-middle text-start ps-3" >Vessel</th>
+                                <th colspan="3" class="bg-soft-primary text-primary py-2 border-bottom border-primary">Import Details</th>
+                                <th colspan="3" class="bg-soft-success text-success py-2 border-bottom border-success">Export Details</th>
+                                <th rowspan="2" class="align-middle style-action text-center" style="width: 100px;">Actions</th>
+                            </tr>
+                            <tr>
+                                <th pSortableColumn="importedFile" class="py-1">Import File <p-sortIcon field="importedFile"></p-sortIcon></th>
+                                <th pSortableColumn="importStatus" class="py-1" style="width: 130px;">Import Status <p-sortIcon field="importStatus"></p-sortIcon></th>
+                                <th pSortableColumn="lastImported" class="py-1">Imported On <p-sortIcon field="lastImported"></p-sortIcon></th>
+                                <th pSortableColumn="exportedFile" class="py-1">Export File <p-sortIcon field="exportedFile"></p-sortIcon></th>
+                                <th pSortableColumn="exportStatus" class="py-1" style="width: 130px;">Export Status <p-sortIcon field="exportStatus"></p-sortIcon></th>
+                                <th pSortableColumn="lastExported" class="py-1">Exported On <p-sortIcon field="lastExported"></p-sortIcon></th>
+                            </tr>
+                        </ng-template>
+                        
+                        <ng-template pTemplate="body" let-data>
+                            <tr class="align-middle">
+                                <td class=" text-dark ps-3">
+                                    <i class="fas fa-ship text-primary me-2 fs--1"></i> {{data.vesselName}}
+                                </td>
+                                <td>
+                                    <span *ngIf="data.importedFile" class="text-truncate d-inline-block" style="max-width: 250px;" pTooltip="{{data.importedFile}}" tooltipPosition="bottom">
+                                        <i class="far fa-file-alt text-muted me-1"></i> {{data.importedFile}}
+                                    </span>
+                                    <span *ngIf="!data.importedFile" class="text-muted">-</span>
+                                </td>
+                                <td>
+                                    <span *ngIf="data.importStatus === 'Success'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-check-circle"></i> Success</span>
+                                    <span *ngIf="data.importStatus === 'Fail'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-times-circle"></i> Fail</span>
+                                    <span *ngIf="!data.importStatus || data.importStatus === '-'" class="text-muted">-</span>
+                                </td>
+                                <td class="text-muted fs--2">{{data.lastImported ? (data.lastImported | date:'dd-MMM-yyyy hh:mm a') : '-'}}</td>
+                                <td>
+                                    <span *ngIf="data.exportedFile" class="text-truncate d-inline-block" style="max-width: 250px;" pTooltip="{{data.exportedFile}}" tooltipPosition="bottom">
+                                        <i class="far fa-file-alt text-muted me-1"></i> {{data.exportedFile}}
+                                    </span>
+                                    <span *ngIf="!data.exportedFile" class="text-muted">-</span>
+                                </td>
+                                <td>
+                                    <span *ngIf="data.exportStatus === 'Success'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-check-circle"></i> Success</span>
+                                    <span *ngIf="data.exportStatus === 'Fail'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-times-circle"></i> Fail</span>
+                                    <span *ngIf="!data.exportStatus || data.exportStatus === '-'" class="text-muted">-</span>
+                                </td>
+                                <td class="text-muted fs--2">{{data.lastExported ? (data.lastExported | date:'dd-MMM-yyyy hh:mm a') : '-'}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-link text-primary p-1 btn-sm" pTooltip="Read Response" (click)="readlastreponse(data.vesselName)"><i class="fas fa-reply"></i></button>
+                                    <button class="btn btn-link text-primary p-1 btn-sm" pTooltip="Read Last Backup" (click)="readlastbackup(data.vesselName)"><i class="fas fa-download"></i></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table> -->
+                    
+                    
+                    <p-table #dtOverview 
+         [value]="reportDataSource" 
+         [rowHover]="true" 
+         [scrollable]="true" 
+         scrollHeight="calc(100vh - 320px)" 
+         dataKey="rid" 
+         [resizableColumns]="true"
+         responsiveLayout="stack"
+         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border rounded">
+    
+    <ng-template pTemplate="header">
+        <tr class="bg-light text-dark align-middle">
+            <th pSortableColumn="vesselName" pResizableColumn class="ps-3" style="min-width: 180px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Vessel Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th pSortableColumn="importedFile" pResizableColumn style="min-width: 200px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Latest Import File</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="importedFile" display="menu"></p-columnFilter>
+                        <p-sortIcon field="importedFile"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            <th pSortableColumn="importStatus" pResizableColumn style="width: 150px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Import Result</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="importStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="importStatus"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            <th pSortableColumn="lastImported" pResizableColumn style="width: 160px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Imported On</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="lastImported" display="menu"></p-columnFilter>
+                        <p-sortIcon field="lastImported"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th pSortableColumn="exportedFile" pResizableColumn style="min-width: 200px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Latest Export File</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="exportedFile" display="menu"></p-columnFilter>
+                        <p-sortIcon field="exportedFile"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            <th pSortableColumn="exportStatus" pResizableColumn style="width: 150px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Export Result</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="exportStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="exportStatus"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            <th pSortableColumn="lastExported" pResizableColumn style="width: 160px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Exported On</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="lastExported" display="menu"></p-columnFilter>
+                        <p-sortIcon field="lastExported"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th style="width: 100px;" class="text-center">Actions</th>
+        </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="body" let-data>
+        <tr class="align-middle">
+            <td class="text-dark ps-3">
+                <i class="fas fa-ship text-primary me-2 fs--1"></i>{{data.vesselName}}
+            </td>
+
+            <td pTooltip="{{data.importedFile}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 200px;">
+                <i *ngIf="data.importedFile?.trim()" class="far fa-file-alt text-muted me-1"></i>{{data.importedFile || '-'}}
+            </td>
+            <td>
+                <span *ngIf="data.importStatus === 'Success'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-check-circle"></i> Success</span>
+                <span *ngIf="data.importStatus === 'Fail'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-times-circle"></i> Fail</span>
+                <span *ngIf="data.importStatus !== 'Success' && data.importStatus !== 'Fail'">{{data.importStatus || '-'}}</span>
+            </td>
+            <td class="text-muted">{{data.lastImported ? (data.lastImported | date:'dd-MMM-yyyy hh:mm a') : '-'}}</td>
+
+            <td pTooltip="{{data.exportedFile}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 200px;">
+                <i *ngIf="data.exportedFile?.trim()" class="far fa-file-alt text-muted me-1"></i>{{data.exportedFile || '-'}}
+            </td>
+            <td>
+                <span *ngIf="data.exportStatus === 'Success'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-check-circle"></i> Success</span>
+                <span *ngIf="data.exportStatus === 'Fail'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2 d-inline-flex align-items-center gap-1"><i class="fas fa-times-circle"></i> Fail</span>
+                <span *ngIf="data.exportStatus !== 'Success' && data.exportStatus !== 'Fail'">{{data.exportStatus || '-'}}</span>
+            </td>
+            <td class="text-muted">{{data.lastExported ? (data.lastExported | date:'dd-MMM-yyyy hh:mm a') : '-'}}</td>
+
+            <td class="text-center">
+                <button class="btn btn-link text-primary p-1 btn-sm" pTooltip="Read last response" tooltipPosition="bottom" (click)="readlastreponse(data.vesselName)">
+                    <i class="fas fa-reply"></i>
+                </button>
+                <button class="btn btn-link text-primary p-1 btn-sm" pTooltip="Read last backup" tooltipPosition="bottom" (click)="readlastbackup(data.vesselName)">
+                    <i class="fas fa-file-import"></i>
+                </button>
+            </td>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8" class="text-center py-4 text-muted">No Data found.</td>
+        </tr>
+    </ng-template>
+</p-table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab2" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 bg-white p-2 border rounded shadow-sm">
+                <div class="d-flex align-items-center gap-2 flex-grow-1 flex-sm-grow-0">
+                   <form [formGroup]="iSearchForm">
               <div class="row g-1">
                 <div class="col-auto">
                   <label class="mb-0 fw-bold text-primary">Vessel Name</label>
@@ -76,145 +392,122 @@
 </div>
             </div>
           </form>
-        </div>
-        </div>
-      
-      </div>
-        <div class="row">
-            <div class="col-xl-12 col-lg-12">
-              <p-table #dt1 [value]="importDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="id" [resizableColumns]="true" [rows]="20"
-              responsiveLayout="stack"
-              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-              
-              >
-              <ng-template pTemplate="header">
-                <tr>
-                  <th pSortableColumn="vesselName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        Vessel Name
-                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="vesselName"></p-sortIcon>
-                    </div>      
-                  </th>
-                    <th pSortableColumn="dataFilename" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            DataFile Name
-                          <p-columnFilter type="text" field="dataFilename" display="menu"></p-columnFilter>
-                          <p-sortIcon field="dataFilename"></p-sortIcon>
-                        </div>      
-                      </th>
-      
-                  <th pSortableColumn="documentFileName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        DocumentFile Name
-                      <p-columnFilter type="text" field="documentFileName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="documentFileName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <!-- <th pSortableColumn="fromTime" pResizableColumn tooltipPosition="top">
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        From Time
-                      <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
-                      <p-sortIcon field="fromTime"></p-sortIcon>
-                    </div>      
-                  </th> -->
 
-                  <th pSortableColumn="fromTime" pResizableColumn 
-                  pTooltip="From date" tooltipPosition="top">
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    From Date
-                    <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
-                    <p-sortIcon field="fromTime"></p-sortIcon>
-                  </div>
-                </th>
+                </div>
+               
+            </div>
 
-                  <!-- <th pSortableColumn="toTime" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        To Time
-                      <p-columnFilter type="text" field="toTime" display="menu"></p-columnFilter>
-                      <p-sortIcon field="toTime"></p-sortIcon>
-                    </div>      
-                  </th> -->
+            <p-table #dtImportHistory 
+         [value]="importDataSource" 
+         [rowHover]="true" 
+         [scrollable]="true" 
+         scrollHeight="calc(100vh - 370px)" 
+         dataKey="id" 
+         [resizableColumns]="true" 
+         [rows]="20"
+         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border rounded">
+    
+    <ng-template pTemplate="header">
+        <tr class="bg-light text-dark">
+            <th pSortableColumn="vessel.vesselName" pResizableColumn class="ps-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Vessel Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="vessel.vesselName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="vessel.vesselName"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            
+            <th pSortableColumn="dataFilename" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>DataFile Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="dataFilename" display="menu"></p-columnFilter>
+                        <p-sortIcon field="dataFilename"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <th pSortableColumn="toTime" pResizableColumn 
-                  pTooltip="To date" tooltipPosition="top">
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    To Date
-                    <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
-                    <p-sortIcon field="toTime"></p-sortIcon>
-                  </div>
-                </th>
+            <th pSortableColumn="documentFileName" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>DocumentFile Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="documentFileName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="documentFileName"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <th pSortableColumn="dataImportStatus" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        DataImport Status
-                      <p-columnFilter type="text" field="dataImportStatus" display="menu"></p-columnFilter>
-                      <p-sortIcon field="dataImportStatus"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="documentImportStatus" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        DocumentImport Status
-                      <p-columnFilter type="text" field="documentImportStatus" display="menu"></p-columnFilter>
-                      <p-sortIcon field="documentImportStatus"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="recDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        Rec Date
-                      <p-columnFilter type="text" field="recDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="recDate"></p-sortIcon>
-                    </div>      
-                  </th>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-data>
-                <tr>
-                  <td>
-                  {{data.vessel?.vesselName}}
-                </td>
-                  <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom">
-                    {{data.dataFilename}}
-                </td>
-                <td pTooltip="{{data.documentFileName}}" tooltipPosition="bottom">
-                    {{data.documentFileName}}
-                </td>
-                <td>
-                    {{data.fromTime | date:'dd-MMM-yyyy'}}
-                </td>
-                <td>
-                    {{data.toTime | date:'dd-MMM-yyyy'}}
-                </td>
-                <td>
-                    {{data.dataImportStatus}}
-                </td>
-                <td>
-                    {{data.documentImportStatus}}
-                </td>
-                <td>
-                    {{data.recDate | date:'dd-MMM-yyyy'}}
-                </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="7" style="text-align: center;">No Data found.</td>
-                </tr>
-              </ng-template>
-            </p-table>
-            <div class="flex justify-content-center">
+            <th pSortableColumn="dataImportStatus" pResizableColumn style="width: 170px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>DataImport Status</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="dataImportStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="dataImportStatus"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th pSortableColumn="recDate" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Rec Date</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                        <p-sortIcon field="recDate"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+          
+        </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="body" let-data>
+        <tr class="align-middle">
+            <td class=" text-dark ps-3">
+                <i class="fas fa-ship text-primary me-2"></i> {{data.vessel?.vesselName}}
+            </td>
+            
+            <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 200px;">
+                <i class="far fa-file-alt text-muted me-1"></i> {{data.dataFilename}}
+            </td>
+
+            <td pTooltip="{{data.documentFileName}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 200px;">
+                <i class="far fa-file-alt text-muted me-1" *ngIf="data.documentFileName"></i> {{data.documentFileName}}
+            </td>
+            
+            <td>
+                <span *ngIf="data.dataImportStatus === 'Success' || data.dataImportStatus === 'PASSED'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-check-circle"></i> Success
+                </span>
+                <span *ngIf="data.dataImportStatus === 'Fail' || data.dataImportStatus === 'FAILED'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-times-circle"></i> Fail
+                </span>
+                <span *ngIf="data.dataImportStatus !== 'Success' && data.dataImportStatus !== 'PASSED' && data.dataImportStatus !== 'Fail' && data.dataImportStatus !== 'FAILED'">
+                    {{data.dataImportStatus || '-'}}
+                </span>
+            </td>
+            
+            <td class="text-muted">{{data.recDate | date:'dd-MMM-yyyy hh:mm a'}}</td>           
+           
+        </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="6" class="text-center py-4 text-muted">No Data found.</td>
+        </tr>
+    </ng-template>
+</p-table>
+<div class="flex justify-content-center">
                 <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
             </div>
-            </div>
         </div>
-    </div>
 
-    <div class="tab-pane fade" id="tab2" role="tabpanel">
-      <div class="card px-3 py-2 mb-3 mt-3 border">
-        
-        <div class="row mb-2">
-            <div class="col-md-12">
-            <form [formGroup]="eSearchForm">
+        <div class="tab-pane fade" id="tab3" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 bg-white p-2 border rounded shadow-sm">
+                <div class="d-flex align-items-center gap-2 flex-grow-1 flex-sm-grow-0">
+                   <form [formGroup]="eSearchForm">
               <div class="row g-1">
                 <div class="col-auto">
                   <label class="mb-0 fw-bold text-primary">Vessel Name</label>
@@ -258,271 +551,185 @@
 </div>
             </div>
           </form>
-        </div>
-        </div>
-      
-      </div>
 
-        <!-- <div class="row">
-            
-
-
-            <div class="col-lg-4"></div>
-            <div class="col-lg-8">
-            <form [formGroup]="eSearchForm"> <div class="form-inline float-end my-2">
-                  <select 
-                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" >
-                  <option value="0" disabled>Select Ship</option>
-                  <option *ngFor="let item of vesselsE" [value]="item.vesselId">
-                    {{ item.vesselName | titlecase }}
-                  </option>
-                </select>
-
-               
-                <input type="date" class="form-control form-small" formControlName="fromTime">
+                </div>
                 
-                <input type="date"  class="form-control form-small" formControlName="toTime">               
-
-                <select class="form-control form-small form-select" formControlName="dataImportStatus" >
-                <option value="0">All</option>
-                <option value="Success">Success</option>
-                <option value="Fail">Fail</option>
-                <option value="NA">NA</option>                
-              </select>
-
-                <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
-              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="searchExtractData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
-                aria-hidden="true"></i></button>
-
-                <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputExtract()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-
-              <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-              aria-label=""><i class="fas fa-file-excel"></i></a>   
-               
             </div>
-          </form>
-        </div>
 
-       
+           <p-table #dtExportHistory 
+         [value]="exportDataSource" 
+         [rowHover]="true" 
+         [scrollable]="true" 
+         scrollHeight="calc(100vh - 370px)" 
+         dataKey="rid" 
+         [resizableColumns]="true" 
+         [rows]="20"
+         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border rounded">
+    
+    <ng-template pTemplate="header">
+        <tr class="bg-light text-dark">
+            <th pSortableColumn="vessel.vesselName" pResizableColumn class="ps-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Vessel Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="vessel.vesselName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="vessel.vesselName"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+            
+            <th pSortableColumn="dataFilename" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>DataFile Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="dataFilename" display="menu"></p-columnFilter>
+                        <p-sortIcon field="dataFilename"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-        </div> -->
-        <div class="row">
-            <div class="col-xl-12 col-lg-12">
-              <p-table #dt1 [value]="exportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true" [rows]="20"
-              responsiveLayout="stack"
-              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-               
-              >
-              <ng-template pTemplate="header">
-                <tr>
-                  <th pSortableColumn="vesselName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        Vessel Name
-                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="vesselName"></p-sortIcon>
-                    </div>      
-                  </th>
-                    <th pSortableColumn="dataFilename" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            DataFile Name
-                          <p-columnFilter type="text" field="dataFilename" display="menu"></p-columnFilter>
-                          <p-sortIcon field="dataFilename"></p-sortIcon>
-                        </div>      
-                      </th>
-      
-                  <th pSortableColumn="documentFileName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        DocumentFile Name
-                      <p-columnFilter type="text" field="documentFileName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="documentFileName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <!-- <th pSortableColumn="fromTime" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        From Time
-                      <p-columnFilter type="text" field="fromTime" display="menu"></p-columnFilter>
-                      <p-sortIcon field="fromTime"></p-sortIcon>
-                    </div>      
-                  </th> -->
+            <th pSortableColumn="documentFileName" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>DocumentFile Name</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="documentFileName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="documentFileName"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <th pSortableColumn="fromTime" pResizableColumn 
-                  pTooltip="From Date" tooltipPosition="top">
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    From Date
-                    <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
-                    <p-sortIcon field="fromTime"></p-sortIcon>
-                  </div>
-                </th>
+            <th pSortableColumn="fromTime" pResizableColumn pTooltip="From Date" tooltipPosition="top">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>From Date</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
+                        <p-sortIcon field="fromTime"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <!-- <th pSortableColumn="toTime" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        To Time
-                      <p-columnFilter type="text" field="toTime" display="menu"></p-columnFilter>
-                      <p-sortIcon field="toTime"></p-sortIcon>
-                    </div>      
-                  </th> -->
+            <th pSortableColumn="toTime" pResizableColumn pTooltip="To Date" tooltipPosition="top">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>To Date</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
+                        <p-sortIcon field="toTime"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <th pSortableColumn="toTime" pResizableColumn 
-                  pTooltip="To Date" tooltipPosition="top">
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    To Date
-                    <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
-                    <p-sortIcon field="toTime"></p-sortIcon>
-                  </div>
-                </th>
+            <th pSortableColumn="sentStatus" pResizableColumn style="width: 130px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Sent Status</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="sentStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="sentStatus"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
 
-                  <th pSortableColumn="sentStatus" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        Sent Status
-                      <p-columnFilter type="text" field="sentStatus" display="menu"></p-columnFilter>
-                      <p-sortIcon field="sentStatus"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="recDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                        Rec Date
-                      <p-columnFilter type="text" field="recDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="recDate"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th style="width:7%">
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                       
-                    </div>      
-                  </th>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-data>
-                <tr>
-                  <td>
-                    {{data.vessel?.vesselName}}
-                  </td>
-                  <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom">
-                    {{data.dataFilename}}
-                </td>
-                <td pTooltip="{{data.documentFileName}}" tooltipPosition="bottom">
-                    {{data.documentFileName}}
-                </td>
-                <td>
-                    {{data.fromTime | date:'dd-MMM-yyyy'}}
-                </td>
-                <td>
-                    {{data.toTime | date:'dd-MMM-yyyy'}}
-                </td>
-                <td>
-                    {{data.sentStatus}}
-                </td>
-                <td>
-                    {{data.recDate | date:'dd-MMM-yyyy'}}
-                </td>
-                <td>
-                    <a *ngIf="data.sentStatus!='Success'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export" (click)="exportAgain(data.vesselId,data.rid)" tooltipPosition="bottom" 
-                        aria-label="">
-                    <i
-                    class="fas fa-file-export text-primary"></i>
-                    </a>
-                </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="7" style="text-align: center;">No Data found.</td>
-                </tr>
-              </ng-template>
-            </p-table>
-            <div class="flex justify-content-center">
+            <th pSortableColumn="importStatus" pResizableColumn style="width: 130px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Import Status</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="text" field="importStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="importStatus"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th pSortableColumn="recDate" pResizableColumn>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>Rec Date</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <p-columnFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                        <p-sortIcon field="recDate"></p-sortIcon>
+                    </div>
+                </div>
+            </th>
+
+            <th class="text-center" style="width: 100px;">Actions</th>
+        </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="body" let-data>
+        <tr class="align-middle">
+            <td class=" text-dark ps-3">
+                <i class="fas fa-ship text-primary me-2"></i> {{data.vessel?.vesselName}}
+            </td>
+            
+            <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 160px;">
+                <i class="far fa-file-alt text-muted me-1" ></i> {{data.dataFilename}}
+            </td>
+
+            <td pTooltip="{{data.documentFileName}}" tooltipPosition="bottom" class="text-truncate" style="max-width: 160px;">
+                <i class="far fa-file-alt text-muted me-1" *ngIf="data.documentFileName"></i> {{data.documentFileName}}
+            </td>
+
+            <td>{{data.fromTime | date:'dd-MMM-yyyy'}}</td>
+
+            <td>{{data.toTime | date:'dd-MMM-yyyy'}}</td>
+            
+            <td>
+                <span *ngIf="data.sentStatus === 'Success' || data.sentStatus === 'PASSED'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-check-circle"></i> Success
+                </span>
+                <span *ngIf="data.sentStatus === 'Fail' || data.sentStatus === 'FAILED'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-times-circle"></i> Fail
+                </span>
+                <span *ngIf="data.sentStatus !== 'Success' && data.sentStatus !== 'PASSED' && data.sentStatus !== 'Fail' && data.sentStatus !== 'FAILED'">
+                    {{data.sentStatus || '-'}}
+                </span>
+            </td>
+
+            <td>
+                <span *ngIf="data.importStatus === 'Success' || data.importStatus === 'PASSED'" class="badge badge-soft-success rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-check-circle"></i> Success
+                </span>
+                <span *ngIf="data.importStatus === 'Fail' || data.importStatus === 'FAILED'" class="badge badge-soft-danger rounded-pill px-2 py-1 fs--2">
+                    <i class="fas fa-times-circle"></i> Fail
+                </span>
+                <span *ngIf="data.importStatus !== 'Success' && data.importStatus !== 'PASSED' && data.importStatus !== 'Fail' && data.importStatus !== 'FAILED'">
+                    {{data.importStatus || '-'}}
+                </span>
+            </td>
+            
+            <td class="text-muted">{{data.recDate | date:'dd-MMM-yyyy hh:mm a'}}</td>
+            
+            <td class="text-center">
+                <div class="d-flex justify-content-center gap-1">
+                    <button *ngIf="data.sentStatus !== 'Success'" 
+                            type="button" 
+                            class="btn btn-link text-primary p-1 btn-sm" 
+                            pTooltip="Export Again" 
+                            tooltipPosition="bottom"
+                            (click)="exportAgain(data.vesselId, data.rid)">
+                        <i class="fas fa-file-export"></i>
+                    </button>
+
+                    <button *ngIf="data.importStatus !== 'Success'" 
+                            type="button" 
+                            class="btn btn-link text-success p-1 btn-sm" 
+                            pTooltip="Verify Import" 
+                            tooltipPosition="bottom"
+                            (click)="ChangeImportStatus(data.vesselId, data.rid)">
+                        <i class="fas fa-check-circle"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="9" class="text-center py-4 text-muted">No Data found.</td>
+        </tr>
+    </ng-template>
+</p-table>
+ <div class="flex justify-content-center">
                 <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal2}} entries" (onPageChange)="onPageChange2($event)" [rows]="rows"  [totalRecords]="this.PageTotal2" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
             </div>
-            </div>
         </div>
+
     </div>
-    <div class="tab-pane fade" id="tab3" role="tabpanel">
-      <div class="row">
-        <div class="col-xl-12 col-lg-12">
-          <p-table #dt1 [value]="reportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true"
-          responsiveLayout="stack"
-          styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border"
-          >
-          <ng-template pTemplate="header">
-            <tr>
-              <th pSortableColumn="vesselName" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Vessel Name
-                  <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                  <p-sortIcon field="vesselName"></p-sortIcon>
-                </div>      
-              </th>
-                <th pSortableColumn="importStatus" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Import Status
-                      <p-columnFilter type="text" field="importStatus" display="menu"></p-columnFilter>
-                      <p-sortIcon field="importStatus"></p-sortIcon>
-                    </div>      
-                  </th>
-
-              <th pSortableColumn="exportStatus" pResizableColumn 
-              >
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Export Status
-                <p-columnFilter type="date" field="exportStatus" display="menu"></p-columnFilter>
-                <p-sortIcon field="exportStatus"></p-sortIcon>
-              </div>
-            </th>
-
-              <th pSortableColumn="lastImported" pResizableColumn 
-              >
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Last Imported
-                <p-columnFilter type="date" field="lastImported" display="menu"></p-columnFilter>
-                <p-sortIcon field="lastImported"></p-sortIcon>
-              </div>
-            </th>
-
-              <th pSortableColumn="lastExported" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                  Last Exported
-                  <p-columnFilter type="text" field="lastExported" display="menu"></p-columnFilter>
-                  <p-sortIcon field="lastExported"></p-sortIcon>
-                </div>      
-              </th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-data>
-            <tr>
-              <td>
-              {{data.vesselName}}
-            </td>
-              <td >
-                {{data.importStatus}}
-            </td>
-            <td>
-                {{data.exportStatus}}
-            </td>
-            <td>
-                {{data.lastImported | date:'dd-MMM-yyyy'}}
-            </td>
-            <td>
-                {{data.lastExported | date:'dd-MMM-yyyy'}}
-            </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="7" style="text-align: center;">No Data found.</td>
-            </tr>
-          </ng-template>
-        </p-table>
-        <div class="flex justify-content-center">
-          <h5 style="margin-top: 6px !important; margin-left: 6px !important; text-align: right;">Total - {{PageTotalReport}}</h5>
-            <!-- <p-paginator  ></p-paginator> -->
-          
-        </div>
-        </div>
-      </div>
-    </div>
-
-
-  </div>
 </div>

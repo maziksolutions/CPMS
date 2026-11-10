@@ -14,6 +14,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { environment } from 'src/environments/environment';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
+import { RouteService } from 'src/app/services/route.service';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-spare',
@@ -30,7 +31,7 @@ VesselId: any;targetLoc: string;
  constructor(private fb: FormBuilder,
       private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService,
       private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { super(); }
+      private swal: SwalToastService, private userManagementService: UserManagementService,private activeRoute: RouteService,) { super(); }
 
 ngOnInit(): void {
   $('#shipSpare').addClass('active');
@@ -65,17 +66,26 @@ if (this.targetLoc == 'Vessel') {
       this.searchForm.controls.vesselId.disable();
       this.loadData(0);
     }
-    else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-        this.VesselId = localStorage.getItem('searchVessel');
-        this.loadData(0);
+    else
+    //    {
+    //   if (localStorage.getItem('searchVessel')) {
+    //     this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+    //     this.VesselId = localStorage.getItem('searchVessel');
+    //     this.loadData(0);
+    //   }
+    //   else {
+    //     this.VesselId = null;
+    //   }
+    // }
+  this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.pageNumber = 0;
+        this.first = 0;
+       this.loadData(0);
       }
-      else {
-        this.VesselId = null;
-      }
-    }
-
+    });
 
 }
  get sfm() { return this.searchForm.controls };

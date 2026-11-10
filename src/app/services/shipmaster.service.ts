@@ -1826,5 +1826,28 @@ ExportLastDoneDate(vesselId: number) {
     `${this.linkurl}GetLastDoneDateData?vesselId=${vesselId}`
   );
 }
+saveReleaseNote(payload: any): Observable<any> {
+    return this.httpClient.post(`${this.linkurl}SaveReleaseNote`, payload);
+  }
+getReleaseNotes(): Observable<any> {
+  return this.httpClient.get(`${this.linkurl}GetAllReleaseNotes`,httpOptions);
+}
+getReleaseNoteById(id: number): Observable<any> {
+  return this.httpClient.get(`${this.linkurl}GetReleaseNoteById/${id}`);
+}
+publishReleaseNote(id: number): Observable<any> {
+  return this.httpClient.post(`${this.linkurl}PublishReleaseNote/${id}`, {});
+}
+exportPdf(releaseId: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}ExportPdf/${releaseId}`, {
+      responseType: 'blob'
+    });
+  }
+importExcelPreview(formData: FormData): Observable<any> {
+  return this.httpClient.post(`${this.linkurl}ImportExcelPreview`, formData);
+}
+getFleetaccess(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getFleetaccess/${status}`, httpOptions);
+  }
   //#endregion
 }

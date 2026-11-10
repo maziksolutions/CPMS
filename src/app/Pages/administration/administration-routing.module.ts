@@ -26,12 +26,17 @@ import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
 import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
 import { UseractivelogComponent } from './useractivelog/useractivelog.component';
+import { VesseldataSyncComponent } from './vesseldata-sync/vesseldata-sync.component';
+import { VesselActivityHistoryComponent } from './Vessel/vessel-activity-history/vessel-activity-history.component';
 import { FleetMasterComponent } from './fleet-master/fleet-master.component';
+import { ReleaseNotesComponent } from './release-notes/release-notes.component';
+import { CentralAuditLogComponent } from './central-audit-log/central-audit-log.component';
 const routes: Routes = [
   {path: '', component: AdministrationLayoutComponent,
   children:[
   { path: '', component: UsersComponent ,canActivate:[Guard]},
   { path: 'vesselRegister/:id', component:  VesselRegisterComponent,canActivate:[Guard]},
+  { path: 'vesselActivityHistory/:id', component:  VesselActivityHistoryComponent,canActivate:[Guard]},
   { path: "addvessel/:id", component: AddVesselComponent ,canActivate:[Guard]},
   { path: 'engineType', component:  EngineTypeComponent,canActivate:[Guard]},
   { path: 'engineSubType', component:  EngineSubTypeComponent,canActivate:[Guard]},
@@ -54,9 +59,11 @@ const routes: Routes = [
   { path: "roleAccess", component: RoleBasedAccessRightsComponent,canActivate:[Guard]},
   { path: "userAcess", component: UserBasedAccessRightsComponent,canActivate:[Guard]},
   { path: "dataSynLog", component: DataSyncLogComponent,canActivate:[Guard]},
+   { path: "vesseldata", component: VesseldataSyncComponent,canActivate:[Guard]},
   { path: "UseractiveLog", component: UseractivelogComponent,canActivate:[Guard]},
-  { path: "fleetMasterList", component: FleetMasterComponent,canActivate:[Guard]},
-  
+   { path: 'fleetMasterList', component:  FleetMasterComponent,canActivate:[Guard]},
+    { path: 'releaseNotes', component: ReleaseNotesComponent,canActivate:[Guard]},
+   { path: 'auditLog', component:CentralAuditLogComponent,canActivate:[Guard]},
   ]}
 ];
 

@@ -343,7 +343,7 @@
                   <div class="flex justify-content-center">
                     <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'"
                       [showCurrentPageReport]="true"
-                      currentPageReportTemplate="aws {first} to {last} of {{this.pageTotal}} entries"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries"
                       (onPageChange)="onPageChange($event)" [rows]="pageSize" [totalRecords]="this.pageTotal"
                       [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>

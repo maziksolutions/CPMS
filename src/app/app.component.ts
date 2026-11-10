@@ -77,19 +77,34 @@ export class AppComponent implements OnInit {
       'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial', '/master/', '/PMSmaster/', '/pmsHierarchy/','/library/','/machinery/'
     ].some(path => currentUrl.includes(path));
 
-    const elements = [
-      document.getElementById('headerFleet'),
-      document.getElementById('headerVessel'),
-      document.getElementById('btnRefresh'),
-      document.getElementById('headerLineId')
-    ];
+  //   const elements = [
+  //     document.getElementById('headerFleet'),
+  //     document.getElementById('headerVessel'),
+  //     document.getElementById('btnRefresh'),
+  //     document.getElementById('headerLineId')
+  //   ];
 
-    elements.forEach(el => {
-      if (el) {
-        el.style.display = shouldHide ? 'none' : 'block';
-      }
-    });
-  }
+  //   elements.forEach(el => {
+  //     if (el) {
+  //       el.style.display = shouldHide ? 'none' : 'block';
+  //     }
+  //   });
+  // }
+  const elements = [
+    'headerCompany',
+    'headerFleet',
+    'headerVessel',
+    'btnRefresh'
+  ];
+
+  elements.forEach(id => {
+    const el = document.getElementById(id);
+
+    if (el) {
+      el.style.display = shouldHide ? 'none' : '';
+    }
+  });
+}
 }
 
 

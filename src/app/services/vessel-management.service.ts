@@ -181,7 +181,9 @@ updateVessel(formData): Observable<any> {
   UnArchiveVessel(vessel: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveVessel/`, vessel, httpOptions);
   }
-
+ addVesselChangeActivity(data: any) {
+    return this.httpClient.post(`${this.linkurl}InsertVesselActivity`, data, httpOptions);
+  }
   //#endregion
 
  //#region FleetMaster

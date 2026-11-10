@@ -584,15 +584,27 @@ transformData(data: TemplateTree[]): TreeNode[] {
     this.activeMaker = id;
     this.sfm.pageNumber.setValue(this.currentPageMaker);
     this.sfm.pageSize.setValue(this.makerpageSize);
-    if (this.targetLoc == 'Vessel') {
+    // if (this.targetLoc == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.sfm.vesselId.setValue(environment.vesselId);
+    // }
+    // else if (this.VesselId == undefined || this.VesselId == null) {
+    //   this.sfm.vesselId.setValue(0);
+    // }
+    // else {
+    //   this.sfm.vesselId.setValue(this.VesselId);
+    // }
+    const searchVesselIds = this.getSearchVesselIds();
+
+    if (this.targetLoc === 'Vessel') {
       this.VesselId = environment.vesselId;
       this.sfm.vesselId.setValue(environment.vesselId);
-    }
-    else if (this.VesselId == undefined || this.VesselId == null) {
-      this.sfm.vesselId.setValue(0);
-    }
-    else {
-      this.sfm.vesselId.setValue(this.VesselId);
+    } else if (searchVesselIds.length > 0) {
+      this.sfm.vesselId.setValue(searchVesselIds.join(','));
+    } else {
+      this.sfm.vesselId.setValue(
+        this.VesselId == null ? 0 : this.VesselId
+      );
     }
     this.sfm.type.setValue('component');
     if (this.sfm.fleetId.value == undefined || this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') {
@@ -665,11 +677,23 @@ loadShipComponentList(id, type) {
     this.FleetId = localStorage.getItem('searchFleet');
   }
 
-  if (this.targetLoc == 'Vessel') {
+  // if (this.targetLoc == 'Vessel') {
+  //   this.VesselId = environment.vesselId;
+  //   this.sfm.vesselId.setValue(environment.vesselId);
+  // } else {
+  //   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  // }
+  const searchVesselIds = this.getSearchVesselIds();
+
+  if (this.targetLoc === 'Vessel') {
     this.VesselId = environment.vesselId;
     this.sfm.vesselId.setValue(environment.vesselId);
+  } else if (searchVesselIds.length > 0) {
+    this.sfm.vesselId.setValue(searchVesselIds.join(','));
   } else {
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.vesselId.setValue(
+      this.VesselId == null ? 0 : this.VesselId
+    );
   }
 
   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
@@ -1038,10 +1062,10 @@ loadShipComponentList(id, type) {
         this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
-      if (environment.location == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.ssfm.vesselId.setValue(environment.vesselId)
-      }
+      // if (environment.location == 'Vessel') {
+      //   this.VesselId = environment.vesselId;
+      //   this.ssfm.vesselId.setValue(environment.vesselId)
+      // }
 
       if (localStorage.getItem('searchFleet')) {
         this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
@@ -1052,6 +1076,20 @@ loadShipComponentList(id, type) {
 
       if (this.ssfm.makerId.value > 0) {
         this.activeMaker = this.ssfm.makerId.value;
+      }
+      const searchVesselIds = this.getSearchVesselIds();
+
+      if (this.targetLoc === 'Vessel') {
+        this.ssfm.vessel.setValue(String(environment.vesselId));
+        this.ssfm.vesselId.setValue(environment.vesselId);
+      } else if (searchVesselIds.length > 0) {
+        this.ssfm.vessel.setValue(searchVesselIds.join(','));
+        this.ssfm.vesselId.setValue(0);
+      } else {
+        this.ssfm.vessel.setValue(this.selectVessel.join(','));
+        this.ssfm.vesselId.setValue(
+          this.VesselId == null ? 0 : this.VesselId
+        );
       }
 
 
@@ -1292,30 +1330,49 @@ openMaintenance(id: any) {
 
   }
 
-  filteredVessels(id) {
+  // filteredVessels(id) {
 
-    this.VesselId = localStorage.getItem('searchVessel');
-    var vesselList = localStorage.getItem('vesselList');
+    // this.VesselId = localStorage.getItem('searchVessel');
+    // var vesselList = localStorage.getItem('vesselList');
 
-    if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
-      this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
+    // if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
+    //   this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
+    // }
+
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+    //   const merge1 = this.selectedVessel.flat(1);
+    //   this.selectedVessel = merge1;
+     filteredVessels(id: any) {
+    const vesselList = localStorage.getItem('vesselList');
+
+    if (vesselList && this.fullVesselList) {
+      const allowedIds = vesselList.split(',').map(Number);
+
+      this.vessels = this.fullVesselList.filter(x =>
+        allowedIds.includes(Number(x.vesselId))
+      );
     }
 
-    if (localStorage.getItem('searchVessel')) {
-      this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-      const merge1 = this.selectedVessel.flat(1);
-      this.selectedVessel = merge1;
+    const searchVesselIds = this.getSearchVesselIds();
 
-      this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+    if (searchVesselIds.length > 0) {
+      this.selectedVessel = this.vessels.filter(x =>
+        searchVesselIds.includes(Number(x.vesselId))
+    );
+
+      this.searchForm.controls.vesselId.patchValue(searchVesselIds);
       this.isMultiSelectDisable = true;
 
     }
     else {
+       this.selectedVessel = [];
       this.VesselId = null;
       this.isMultiSelectDisable = false;
     }
 
-    this.page = 1; this.currentPage = 0;
+    this.page = 1;
+     this.currentPage = 0;
 
   }
 
@@ -1622,7 +1679,24 @@ copyCounterComponents(){
   // );
 }
 
+getSearchVesselIds(): number[] {
+  const stored = localStorage.getItem('searchVessel');
 
+  if (!stored) {
+    return [];
+  }
+
+  try {
+    const parsed = JSON.parse(stored);
+    const ids = Array.isArray(parsed) ? parsed : [parsed];
+
+    return ids.map(Number).filter(id => Number.isFinite(id) && id > 0);
+  } catch {
+    return stored.split(',')
+      .map(id => Number(id.trim()))
+      .filter(id => Number.isFinite(id) && id > 0);
+  }
+}
 
 
 

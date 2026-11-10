@@ -707,13 +707,13 @@
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" class="nav-item">
+                <!-- <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" class="nav-item">
                   <a class="nav-link" routerLink="/pmsHierarchy/centralAuditLog" aria-expanded="false">
                      <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Audit Log</span>
                      </div>
                   </a>
-                </li>
+                </li> -->
 
               </ul>
             </li>
@@ -834,7 +834,7 @@
          <li routerLinkActive="active" class="nav-item me-3" *ngIf="targetLoc=='Office'">
   <form [formGroup]="xyzForm" id="headerFilters" class="d-flex align-items-center gap-2">
 
-    <p-dropdown
+    <p-dropdown id="headerCompany"
       styleClass="hdr-control hdr-company"
       panelStyleClass="hdr-panel"
       [options]="companies"
@@ -850,7 +850,7 @@
       <ng-template let-c pTemplate="selectedItem">{{ (c.companyName || '') | titlecase }}</ng-template>
     </p-dropdown>
 
-    <p-dropdown
+    <p-dropdown id="headerFleet"
       styleClass="hdr-control hdr-fleet"
       panelStyleClass="hdr-panel"
       [options]="fleets"
@@ -865,7 +865,7 @@
       <ng-template let-f pTemplate="selectedItem">{{ (f.fleetName || '') | titlecase }}</ng-template>
     </p-dropdown>
 
-    <p-multiSelect
+    <p-multiSelect id="headerVessel"
       styleClass="hdr-control hdr-vessel"
       panelStyleClass="hdr-panel"
       [options]="vessellist"
@@ -887,12 +887,12 @@
 </li>
          
           &nbsp;
-          <li routerLinkActive="active" class="nav-item" *ngIf="targetLoc=='Office'" id="btnRefresh">
-            <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
-              aria-expanded="false" (click)="refreshVessel()">
-              <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
-            </a>
-          </li>
+         <li routerLinkActive="active" class="nav-item" *ngIf="targetLoc=='Office'" id="btnRefresh">
+  <a class="nav-link px-0 fs-2 me-3" href="#" role="button"
+     (click)="$event.preventDefault(); refreshVessel()">
+    <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
+  </a>
+</li>
           <span class="m-r-5" *ngIf="targetLoc=='Office'" id="headerLineId">|</span>
           <li routerLinkActive="active" class="nav-item">
             <div class="theme-control-toggle fa-icon-wait px-2">

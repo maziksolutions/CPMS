@@ -20,6 +20,19 @@ export class RouteService {
     return this.currentRouteSubject.asObservable();
   }
 
+  private vesselSubject = new BehaviorSubject<any>(
+  localStorage.getItem('searchVessel')
+)
+
+setVessel(vesselId: any) {
+  localStorage.setItem('searchVessel', vesselId);
+  this.vesselSubject.next(vesselId);
+}
+
+getVessel() {
+  return this.vesselSubject.asObservable();
+}
+
   getRedirectUrl(module: 'purchase' | 'accounts' | 'qhs' | 'technical'): string {
     const token = localStorage.getItem('jwtToken') || '';
     const userId = localStorage.getItem('userId') || '';

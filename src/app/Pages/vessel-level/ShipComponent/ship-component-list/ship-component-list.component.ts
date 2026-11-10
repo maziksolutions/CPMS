@@ -15,6 +15,7 @@ import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
+import { RouteService } from 'src/app/services/route.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
@@ -41,7 +42,7 @@ export class ShipComponentListComponent extends PaginatedListBase implements OnI
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router: Router,
     private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
-    private swal: SwalToastService, private userManagementService: UserManagementService,
+    private swal: SwalToastService, private userManagementService: UserManagementService,private activeRoute: RouteService,
     private centralAuditLogService: CentralAuditLogService,private pmsHierarchyService: PMSHierarchyService,private loader: NgxUiLoaderService) 
     { super() }
 
@@ -84,19 +85,29 @@ this.loadTemplateTree('Default');
       this.loadTemplateTree('Default');
       this.loadShipComponents(0,0,'component');
     }
-    else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(
-          JSON.parse(localStorage.getItem('searchVessel') as string),
-        );
-        this.VesselId = localStorage.getItem('searchVessel');
+    else 
+    //   {
+    //   if (localStorage.getItem('searchVessel')) {
+    //     this.searchForm.controls.vesselId.patchValue(
+    //       JSON.parse(localStorage.getItem('searchVessel') as string),
+    //     );
+    //     this.VesselId = localStorage.getItem('searchVessel');
         
+    //     this.loadShipComponents(0,0,'component');
+    //   }
+    //   else {
+    //     this.VesselId = null;
+    //   }
+    // }
+    this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.pageNumber = 0;
+        this.first = 0;
         this.loadShipComponents(0,0,'component');
       }
-      else {
-        this.VesselId = null;
-      }
-    }
+    });
   }
 
   get sfm() {

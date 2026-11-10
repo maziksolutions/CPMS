@@ -1,6 +1,6 @@
 .red{
     border-color: red !important;
-  }  
+  }   
   /*SWAL style*/
 .swal2-icon .swal2-icon-content {
     font-size: 2.4rem !important;
@@ -28,3 +28,344 @@
     ::ng-deep .p-dropdown-clear-icon {
     margin-top: -.45rem !important;
     }
+
+    ::ng-deep .custom-dropdown .dropdown-btn {
+      padding: 2px 12px 2px 2px !important;
+    }
+
+    ::ng-deep .custom-dropdown .dropdown-btn .dropdown-multiselect__caret {
+    height: 32px !important;
+  }
+
+  /* Main container */
+.vessel-access {
+  width: 100%;
+  padding: 8px 0 16px;
+  color: #203b5d;
+}
+
+/* Page heading */
+.vessel-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.heading-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf4ff;
+  border-radius: 10px;
+  color: #1769d2;
+  font-size: 22px;
+}
+
+.heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.heading-text h4 {
+  margin: 0 0 5px;
+  color: #203b5d;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.heading-text p {
+  margin: 0;
+  color: #71839a;
+  font-size: 13px;
+}
+
+.select-all-vessels {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 2px 0 12px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: #294361;
+  cursor: pointer;
+}
+
+.select-all-vessels input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1769e0;
+}
+
+/* Company list & groups (Level 1) */
+.company-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.company-group {
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Company header */
+.company-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 16px;
+  background: #e2e8f0;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.company-header::-webkit-details-marker {
+  display: none;
+}
+
+.company-header::marker {
+  content: "";
+}
+
+.company-header-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.company-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #cbd5e1;
+  border-radius: 6px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.company-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.company-count {
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #cbd5e1;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.company-chevron {
+  color: #334155;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.company-group:not([open]) .company-chevron {
+  transform: rotate(180deg);
+}
+
+/* Fleet list (Level 2 container inside Company) */
+.company-group .fleet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.fleet-group {
+  border: 1px solid #e0eaf6;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Fleet header */
+.fleet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 9px 14px;
+  background: #eff6fd;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.fleet-header::-webkit-details-marker {
+  display: none;
+}
+
+.fleet-header::marker {
+  content: "";
+}
+
+.fleet-header-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.fleet-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #dfedfc;
+  border-radius: 6px;
+  color: #1769d2;
+  font-size: 15px;
+}
+
+.fleet-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #203b5d;
+}
+
+.fleet-count {
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #dfedfc;
+  color: #315e94;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fleet-chevron {
+  color: #285c99;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.fleet-group:not([open]) .fleet-chevron {
+  transform: rotate(180deg);
+}
+
+/* Vessel grid */
+.vessel-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+
+/* Individual vessel card */
+.vessel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 35px;
+  padding: 6px 6px;
+  border: 1px solid #dce7f4;
+  border-radius: 7px;
+  background: #fff;
+  transition: border-color 0.15s ease,
+              background-color 0.15s ease,
+              box-shadow 0.15s ease;
+}
+
+.vessel-item:hover {
+  border-color: #91b9ec;
+  background: #f8fbff;
+  box-shadow: 0 2px 6px rgba(38, 88, 145, 0.07);
+}
+
+/* Checkbox */
+.vessel-item .form-check-input {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-color: #a6b9ce;
+  cursor: pointer;
+  accent-color: #1769e0;
+}
+
+/* Vessel label */
+.vessel-label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #294361;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Focus accessibility */
+.vessel-item:focus-within {
+  border-color: #1769e0;
+  box-init: 0 0 0 2px rgba(23, 105, 224, 0.12);
+  box-shadow: 0 0 0 2px rgba(23, 105, 224, 0.12);
+}
+
+.vessel-item input:focus,
+.select-all-vessels input:focus {
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .vessel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .vessel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .vessel-heading {
+    flex-wrap: wrap;
+  }
+
+  .heading-text {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .select-all-vessels {
+    margin: 4px 0 0;
+    width: 100%;
+  }
+
+  .vessel-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .fleet-header,
+  .company-header {
+    min-height: 44px;
+  }
+}

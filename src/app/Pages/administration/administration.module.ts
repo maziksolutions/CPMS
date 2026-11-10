@@ -42,9 +42,12 @@ import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { UseractivelogComponent } from './useractivelog/useractivelog.component';
+import { VesseldataSyncComponent } from './vesseldata-sync/vesseldata-sync.component';
+import { VesselActivityHistoryComponent } from './Vessel/vessel-activity-history/vessel-activity-history.component';
 import { FleetMasterComponent } from './fleet-master/fleet-master.component';
-
-
+import { ReleaseNotesComponent } from './release-notes/release-notes.component';
+import { CentralAuditLogComponent } from './central-audit-log/central-audit-log.component';
+import { PaginationModule } from '../common/pagination/pagination.module'; 
 @NgModule({
   declarations: [
     VesselRegisterComponent,
@@ -71,16 +74,20 @@ import { FleetMasterComponent } from './fleet-master/fleet-master.component';
     UserBasedAccessRightsComponent,
     DataSyncLogComponent,
     UseractivelogComponent,
-    FleetMasterComponent
+    VesseldataSyncComponent,
+    VesselActivityHistoryComponent,
+    FleetMasterComponent, ReleaseNotesComponent, 
+    CentralAuditLogComponent
   ],
   imports: [
     CommonModule,
     AdministrationRoutingModule,
-    TableModule,PaginatorModule,TreeModule,TreeTableModule,
-    MasterRoutingModule,EditorModule ,AccordionModule,TreeSelectModule,
-    TooltipModule,AutoCompleteModule,DynamicDialogModule,
-      FormsModule,HttpClientModule,DialogModule,
-    ReactiveFormsModule,DirectivesModule,NgMultiSelectDropDownModule.forRoot(),
-  ]
+    TableModule, PaginatorModule, TreeModule, TreeTableModule,
+    MasterRoutingModule, EditorModule, AccordionModule, TreeSelectModule,
+    TooltipModule, AutoCompleteModule, DynamicDialogModule,
+    FormsModule, HttpClientModule, DialogModule,
+    ReactiveFormsModule, DirectivesModule, NgMultiSelectDropDownModule.forRoot(),
+    PaginationModule
+]
 })
 export class AdministrationModule { }

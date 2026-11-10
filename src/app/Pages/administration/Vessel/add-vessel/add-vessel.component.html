@@ -1,74 +1,84 @@
 <div class="card mb-3">
     <div class="card-body">
 
-                <form (ngSubmit)="onSubmit(addVesselForm)" [formGroup]="addVesselForm">
+        <form (ngSubmit)="onSubmit(addVesselForm)" [formGroup]="addVesselForm">
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">General Information
-                                        <span class="float-end">
-                                           
-                                            <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
-                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
-                                                <i class="fas fa-save"></i></button>
-                                            <!-- <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">General Information
+                                <span class="float-end">
+
+                                    <button
+                                        *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0"
+                                        class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip"
+                                        data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+                                        [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
+                                        <i class="fas fa-save"></i></button>
+                                    <!-- <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                                                 class="fas fa-ban"></i></button> -->
-                                                <a class="btn  form-small  m-r-4"pTooltip="Add" tooltipPosition="bottom" href="javascript:void(0)" type="button"
-                                                (click)="openModal()"
-                                                data-bs-toggle="modal" *ngIf="VesselId>0" aria-expanded="false"><i class="mb-2 fas fa-cog text-primary" style="font-size: 1.3rem;margin-top: -3px;"></i>
-    
-                                            </a>
-                                            <button type="button" class="btn btn-secondary " data-bs-toggle="tooltip"
-                                            [routerLink]="['/administration/vesselRegister/'+getLink(this.VesselId)]" data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
-                                             aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
-                                              class="fas fa-arrow-left"></i></button></span>
-                                    </h5>
-                                    
-                                </th>
+                                    <a class="btn  form-small  m-r-4" pTooltip="Add" tooltipPosition="bottom"
+                                        href="javascript:void(0)" type="button" (click)="openModal()"
+                                        data-bs-toggle="modal" *ngIf="VesselId>0" aria-expanded="false"><i
+                                            class="mb-2 fas fa-cog text-primary"
+                                            style="font-size: 1.3rem;margin-top: -3px;"></i>
 
-                            </tr>
-                            <tr>
-                                <td width="25%">Vessel Name</td>
-                                <td width="25%"><input type="text" class="form-control"
-                                        formControlName="vesselName" placeholder="" noWhiteSpace required maxlength="100" id="abc" [ngClass]="{ 'is-invalid': submitted && fm.vesselName.errors }"></td>
-                                <td width="25%">Hull Number</td>
-                                <td width="25%"><input type="text" class="form-control"
-                                        formControlName="hullNo" maxlength="10" required noWhiteSpace></td>
-                            </tr>
-                            <tr>
-                                <td>Ex - Names</td>
-                                <td> <input type="text" class="form-control"
-                                        formControlName="previousName" placeholder="" maxlength="100"></td>
-                                <td>Keel Laid Date</td>
-                                <td><input class="form-control" formControlName="keelLaid"
-                                         type="date" placeholder="" >
-                                    <!-- <mat-datepicker touchUi #picker></mat-datepicker> -->
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>IMO Number</td>
-                                <td><input class="form-control" type="number"
-                                        formControlName="imo" placeholder="" required  maxlength="10" [ngClass]="{ 'is-invalid': submitted && fm.imo.errors }"></td>
-                                <td>Launch Date</td>
-                                <td><input class="form-control" formControlName="launched"
-                                    type="date"
-                                        placeholder="" >
-                                    <!-- <mat-datepicker touchUi #picker1></mat-datepicker> -->
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Flag</td>
-                                <td>
-                                    <select formControlName="flagId" class="form-control form-select" required [ngClass]="{ 'is-invalid': submitted && fm.flagId.errors }">
-                                        <option value="" disabled >Select Flag</option>
-                                        <option *ngFor="let country of countries"
-                                            [value]="country.countryId">
-                                            {{country.countryName}}</option>
-                                            
-                                    </select>
-                                    <!-- <div class="dropdownwithset">
+                                    </a>
+                                    <a class="btn form-small m-r-4" pTooltip="Add Activity" tooltipPosition="bottom"
+                                        href="javascript:void(0)" type="button" (click)="openVesselActivityModal()"
+                                        *ngIf="VesselId > 0">
+                                        <i class="mb-2 fas fa-file-signature text-primary"
+                                            style="font-size: 1.3rem; margin-top: -3px;"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-secondary " data-bs-toggle="tooltip"
+                                        [routerLink]="['/administration/vesselRegister/'+getLink(this.VesselId)]"
+                                        data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
+                                        aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
+                                            class="fas fa-arrow-left"></i></button></span>
+                            </h5>
+
+                        </th>
+
+                    </tr>
+                    <tr>
+                        <td width="25%">Vessel Name</td>
+                        <td width="25%"><input type="text" class="form-control" formControlName="vesselName"
+                                placeholder="" noWhiteSpace required maxlength="100" id="abc"
+                                [ngClass]="{ 'is-invalid': submitted && fm.vesselName.errors }"></td>
+                        <td width="25%">Hull Number</td>
+                        <td width="25%"><input type="text" class="form-control" formControlName="hullNo" maxlength="10"
+                                required noWhiteSpace></td>
+                    </tr>
+                    <tr>
+                        <td>Ex - Names</td>
+                        <td> <input type="text" class="form-control" formControlName="previousName" placeholder=""
+                                maxlength="100"></td>
+                        <td>Keel Laid Date</td>
+                        <td><input class="form-control" formControlName="keelLaid" type="date" placeholder="">
+                            <!-- <mat-datepicker touchUi #picker></mat-datepicker> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>IMO Number</td>
+                        <td><input class="form-control" type="number" formControlName="imo" placeholder="" required
+                                maxlength="10" [ngClass]="{ 'is-invalid': submitted && fm.imo.errors }"></td>
+                        <td>Launch Date</td>
+                        <td><input class="form-control" formControlName="launched" type="date" placeholder="">
+                            <!-- <mat-datepicker touchUi #picker1></mat-datepicker> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Flag</td>
+                        <td>
+                            <select formControlName="flagId" class="form-control form-select" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.flagId.errors }">
+                                <option value="" disabled>Select Flag</option>
+                                <option *ngFor="let country of countries" [value]="country.countryId">
+                                    {{country.countryName}}</option>
+
+                            </select>
+                            <!-- <div class="dropdownwithset">
                                         <p-dropdown 
                                         [options]="countries"
                                         optionLabel="countryName"
@@ -91,17 +101,15 @@
                                     </ng-template>        
                                       </p-dropdown>
                                   </div> -->
-                                </td>
-                                <td>Delivery Date</td>
-                                <td><input class="form-control" formControlName="delivery"
-                                     type="date"
-                                    placeholder="" >
-                                <!-- <mat-datepicker touchUi #delivery></mat-datepicker> -->
-                            </td>
-            
-                            </tr>
-                            <tr>
-                                <!-- <td>Port of Registry</td>
+                        </td>
+                        <td>Delivery Date</td>
+                        <td><input class="form-control" formControlName="delivery" type="date" placeholder="">
+                            <!-- <mat-datepicker touchUi #delivery></mat-datepicker> -->
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <!-- <td>Port of Registry</td>
                                 <td>
                                     <select formControlName="portOfRegistry" class="form-control form-select">
                                         <option value="" disabled>Port Of Registry</option>
@@ -109,31 +117,26 @@
                                             {{port.locationName}}</option>
                                     </select>
                                 </td> -->
-                                <td>Builder Name</td>
-                                <td><select formControlName="builderId" class="form-control form-select">
-                                    <option value="0" disabled>Select Builder Name</option>
-                                        <option *ngFor="let builder of builders"
-                                            [value]="builder.companyId">
-                                            {{builder.companyName}}</option>
-                                    </select></td>
-                            </tr>         
-                            
-                            <tr>
-                                <td>Call Sign</td>
-                                <td><input type="text" class="form-control" formControlName="callSign"
-                                        placeholder=""></td>
-                                <td>Takeover Date </td>
-                                <td><input class="form-control" formControlName="takeoverDate"
-                                         type="date"
-                                        placeholder="" >
-                                    <!-- <mat-datepicker touchUi #takeoverDate></mat-datepicker> -->
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Official Number</td>
-                                <td> <input type="text" class="form-control" formControlName="official"
-                                        placeholder=""></td>
-                                <!-- <td>Takeover Port </td>
+                        <td>Builder Name</td>
+                        <td><select formControlName="builderId" class="form-control form-select">
+                                <option value="0" disabled>Select Builder Name</option>
+                                <option *ngFor="let builder of builders" [value]="builder.companyId">
+                                    {{builder.companyName}}</option>
+                            </select></td>
+                    </tr>
+
+                    <tr>
+                        <td>Call Sign</td>
+                        <td><input type="text" class="form-control" formControlName="callSign" placeholder=""></td>
+                        <td>Takeover Date </td>
+                        <td><input class="form-control" formControlName="takeoverDate" type="date" placeholder="">
+                            <!-- <mat-datepicker touchUi #takeoverDate></mat-datepicker> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Official Number</td>
+                        <td> <input type="text" class="form-control" formControlName="official" placeholder=""></td>
+                        <!-- <td>Takeover Port </td>
                                 <td>
                                     <select formControlName="portOfTakeover" class="form-control form-select">                                        
                                             <option value="0" disabled>Port Of Takeover</option>
@@ -141,38 +144,40 @@
                                                 {{port.locationName}}</option>
                                     </select>
                                 </td> -->
-                            </tr>
-                
-                            <tr>
-                                <td>MMSI Number</td>
-                                <td><input type="text" class="form-control" formControlName="mmsi"
-                                        placeholder="" ></td>
-                                <td>Handover Date </td>
-                                <td><input class="form-control" formControlName="handoverDate"
-                                         type="date"
-                                        placeholder="" >
-                                    <!-- <mat-datepicker touchUi #handoverDate></mat-datepicker> -->
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Vessel Short Code</td>
-                                <td><input type="text" class="form-control" formControlName="vesselCode"
-                                        placeholder="" required [ngClass]="{ 'is-invalid': submitted && fm.vesselCode.errors }" noWhiteSpace></td>
-                                <td>Operating Area</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="operatingArea" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Ship Type</td>
-                                <td>
-                                    <select formControlName="shipId" class="form-control form-select" required [ngClass]="{ 'is-invalid': submitted && fm.shipId.errors }">
-                                        <option value="" disabled>Ship Type</option>
-                                        <option *ngFor="let shiptype of shipTypes"
-                                            [value]="shiptype.shipId">
-                                            {{shiptype.type}}</option>
-                                    </select>
-                                </td>
-                                <td>Fleet</td>
+                    </tr>
+
+                    <tr>
+                        <td>MMSI Number</td>
+                        <td><input type="text" class="form-control" formControlName="mmsi" placeholder=""></td>
+                        <td>Handover Date </td>
+                        <td><input class="form-control" formControlName="handoverDate" type="date" placeholder="">
+                            <!-- <mat-datepicker touchUi #handoverDate></mat-datepicker> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Vessel Short Code</td>
+                        <td><input type="text" class="form-control" formControlName="vesselCode" placeholder="" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.vesselCode.errors }" noWhiteSpace></td>
+                        <!-- <td>Handover Port </td>
+                                <td><select formControlName="portOfHandover" class="form-control form-select">                                      
+                                            <option value="0" disabled>Handover Port</option>
+                                            <option *ngFor="let port of seaports" [value]="port.locationId">
+                                                {{port.locationName}}</option>
+                                    </select></td> -->
+                        <td>Operating Area</td>
+                        <td><input type="text" class="form-control" formControlName="operatingArea" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Ship Type</td>
+                        <td>
+                            <select formControlName="shipId" class="form-control form-select" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.shipId.errors }">
+                                <option value="" disabled>Ship Type</option>
+                                <option *ngFor="let shiptype of shipTypes" [value]="shiptype.shipId">
+                                    {{shiptype.type}}</option>
+                            </select>
+                        </td>
+                        <td>Fleet</td>
                         <td>
                             <select formControlName="fleetId" class="form-control form-select" required
                                 [ngClass]="{ 'is-invalid': submitted && fm.fleetId.errors }">
@@ -181,224 +186,214 @@
                                     {{fleet.fleetName}}</option>
                             </select>
                             </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Principal Dimensions</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">LOA</td>
-                                <td ><input type="text" class="form-control"
-                                        formControlName="loa" placeholder="" noWhiteSpace required [ngClass]="{ 'is-invalid': submitted && fm.loa.errors }"></td>
-                           
-                                <td width="25%">LBP</td>
-                                <td> <input type="text" class="form-control" formControlName="lbp"
-                                        placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Breadth (Extreme)</td>
-                                <td><input type="number"  min="0" class="form-control" formControlName="breadth"
-                                        placeholder="" required [ngClass]="{ 'is-invalid': submitted && fm.breadth.errors }"></td>
-                           
-                                <td>Depth (Molded)</td>
-                                <td><input type="number"  min="0" class="form-control" formControlName="depth"
-                                        placeholder="" ></td>
-                            </tr>
-                            <tr>
-                                <td>Height (Maximum)</td>
-                                <td> <input type="number"  min="0" class="form-control" formControlName="height"
-                                        placeholder=""></td>
-                           
-                                <td>Bridge Front - BOW</td>
-                                <td> <input type="text" class="form-control" formControlName="bow"
-                                        placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Bridge Front - Stern</td>
-                                <td> <input type="text" class="form-control" formControlName="stern"
-                                        placeholder=""></td>
-                            </tr>
-                                
-                        </tbody>
-                    </table>
+                    </tr>
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Principal Dimensions</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">LOA</td>
+                        <td><input type="text" class="form-control" formControlName="loa" placeholder="" noWhiteSpace
+                                required [ngClass]="{ 'is-invalid': submitted && fm.loa.errors }"></td>
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Communication</h5>
-                                </th>
-                            </tr>
+                        <td width="25%">LBP</td>
+                        <td> <input type="text" class="form-control" formControlName="lbp" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Breadth (Extreme)</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="breadth" placeholder=""
+                                required [ngClass]="{ 'is-invalid': submitted && fm.breadth.errors }"></td>
 
-                            <tr>
-                                <td width="25%">Vessel E-mail*</td>
-                                <td >
-                                        <input class="form-control" required type="email" placeholder=""
-                                            formControlName="email" >
-                                </td>
-                           
-                                <td width="25%">Phone Number 1</td>
-                                <td><input class="form-control" placeholder=" " 
-                                        type="number"  min="0" formControlName="satBPhone"></td>
-                            </tr>
-                            <tr>
-                                <td>Phone Number 2</td>
-                                <td> <input class="form-control" placeholder=" " 
-                                        type="number"  min="0" formControlName="fleet77Phone"></td>
-                           
-                                <td>Phone Number 3</td>
-                                <td> <input class="form-control" placeholder=" " 
-                                        type="number"  min="0" formControlName="vsatPhone"></td>
-                            </tr>
-                            <tr>
-                                <td>Mobile Number</td>
-                                <td>
-                                    <input class="form-control" placeholder=" Mobile No 1" 
-                                        type="number"  min="0" formControlName="mobileNo1">
-                                </td>
-                                <td>ISP</td>
-                                <td>
-                                    <input type="text" class="form-control" placeholder="ISP"  formControlName="isp">
-                                </td>
-                            </tr>    
-                             <tr>
-                                <td width="25%">TSI Email*</td>
-                                <td >
-                                        <input class="form-control" required type="email" placeholder=""
-                                            formControlName="tsiEmail" >
-                                </td>
-                           
-                                <td width="25%">TSI Phone Number</td>
-                                <td><input class="form-control" placeholder=" " 
-                                        type="number"  min="0" formControlName="tsiPhone"></td>
-                            </tr>            
+                        <td>Depth (Molded)</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="depth" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Height (Maximum)</td>
+                        <td> <input type="number" min="0" class="form-control" formControlName="height" placeholder="">
+                        </td>
 
-                        </tbody>
-                    </table>
+                        <td>Bridge Front - BOW</td>
+                        <td> <input type="text" class="form-control" formControlName="bow" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Bridge Front - Stern</td>
+                        <td> <input type="text" class="form-control" formControlName="stern" placeholder=""></td>
+                    </tr>
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Owners</h5>
-                                </th>
-                            </tr>
+                </tbody>
+            </table>
 
-                            <tr>
-                                <td width="25%">Registered Owner</td>
-                                <td> <select formControlName="ownerId" class="form-control form-select"
-                                        required [ngClass]="{ 'is-invalid': submitted && fm.ownerId.errors }">
-                                        <option value="">Registered Owner</option>
-                                        <option *ngFor="let builder of owners"
-                                        [value]="builder.companyId">
-                                        {{builder.companyName}}</option>
-                                        <!-- <option *ngFor="let owner of owners" [value]="owner.ownerId">
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Communication</h5>
+                        </th>
+                    </tr>
+
+                    <tr>
+                        <td width="25%">Vessel E-mail*</td>
+                        <td>
+                            <input class="form-control" required type="email" placeholder="" formControlName="email">
+                        </td>
+
+                        <td width="25%">Phone Number 1</td>
+                        <td><input class="form-control" placeholder=" " type="number" min="0"
+                                formControlName="satBPhone"></td>
+                    </tr>
+                    <tr>
+                        <td>Phone Number 2</td>
+                        <td> <input class="form-control" placeholder=" " type="number" min="0"
+                                formControlName="fleet77Phone"></td>
+
+                        <td>Phone Number 3</td>
+                        <td> <input class="form-control" placeholder=" " type="number" min="0"
+                                formControlName="vsatPhone"></td>
+                    </tr>
+                    <tr>
+                        <td>Mobile Number</td>
+                        <td>
+                            <input class="form-control" placeholder=" Mobile No 1" type="number" min="0"
+                                formControlName="mobileNo1">
+                        </td>
+                        <td>ISP</td>
+                        <td>
+                            <input type="text" class="form-control" placeholder="ISP" formControlName="isp">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="25%">TSI Email*</td>
+                        <td>
+                            <input class="form-control" required type="email" placeholder="" formControlName="tsiEmail">
+                        </td>
+
+                        <td width="25%">TSI Phone Number</td>
+                        <td><input class="form-control" placeholder=" " type="number" min="0"
+                                formControlName="tsiPhone"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Owners</h5>
+                        </th>
+                    </tr>
+
+                    <tr>
+                        <td width="25%">Registered Owner</td>
+                        <td> <select formControlName="ownerId" class="form-control form-select" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.ownerId.errors }">
+                                <option value="">Registered Owner</option>
+                                <option *ngFor="let builder of owners" [value]="builder.companyId">
+                                    {{builder.companyName}}</option>
+                                <!-- <option *ngFor="let owner of owners" [value]="owner.ownerId">
                                             {{owner.ownerName}}</option> -->
-                                    </select></td>
-                            
-                                <td width="25%">Disponent Owner</td>
-                                <td>
-                                    <select formControlName="disponentOwnerId" class="form-control form-select">
-                                        <option value="0">Disponent Owner</option>
-                                        <option *ngFor="let builder of disponentOwners"
-                                        [value]="builder.companyId">
-                                        {{builder.companyName}}</option>
-                                        <!-- <option *ngFor="let disponentowner of disponentowner"
+                            </select></td>
+
+                        <td width="25%">Disponent Owner</td>
+                        <td>
+                            <select formControlName="disponentOwnerId" class="form-control form-select">
+                                <option value="0">Disponent Owner</option>
+                                <option *ngFor="let builder of disponentOwners" [value]="builder.companyId">
+                                    {{builder.companyName}}</option>
+                                <!-- <option *ngFor="let disponentowner of disponentowner"
                                             [value]="disponentowner.disponentOwnerId">
                                             {{disponentowner.disponentOwners}}</option> -->
-                                    </select>
-                                </td>
-                            </tr>
+                            </select>
+                        </td>
+                    </tr>
 
 
-                        </tbody>
-                    </table>
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Managers</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">Technical Manager</td>
-                                <td><select formControlName="techManager1"
-                                        class="form-control form-select">
-                                        <option value="0">Technical Manager</option>
-                                        <option *ngFor="let builder of managers"
-                                        [value]="builder.companyId">
-                                        {{builder.companyName}}</option>
-                                        <!-- <option *ngFor="let manager of managers"
-                                            [value]="manager.managerId">
-                                            {{manager.managers}}</option> -->
-                                    </select></td>
-                          
-                                <td width="25%">Crewing Manager</td> 
-                                <td><select formControlName="crewmanager1" class="form-control form-select">
-                                    <option value="0">Crewing Manager</option>
-                                    <option *ngFor="let builder of managers"
-                                    [value]="builder.companyId">
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Managers</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Technical Manager</td>
+                        <td><select formControlName="techManager1" class="form-control form-select">
+                                <option value="0">Technical Manager</option>
+                                <option *ngFor="let builder of managers" [value]="builder.companyId">
                                     {{builder.companyName}}</option>
-                                        <!-- <option *ngFor="let manager of managers"
+                                <!-- <option *ngFor="let manager of managers"
                                             [value]="manager.managerId">
                                             {{manager.managers}}</option> -->
-                                    </select></td>
-                            </tr>
-                
-                        </tbody>
-                    </table>
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Classification</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">Classification Society
-                                </td>
-                                <td width="25%"><select formControlName="classificationId"
-                                        class="form-control form-select" required [ngClass]="{ 'is-invalid': submitted && fm.classificationId.errors }">
-                                        <option value="" disabled>Classification Society</option>
-                                        <option *ngFor="let classficat of classifications"
-                                            [value]="classficat.classificationId">
-                                            {{classficat.classificationName}}</option>
-                                    </select></td>
-                           
-                                <td width="25%">Class Number</td>
-                                <td width="25%"> <input type="text" class="form-control" formControlName="classNo"
-                                        placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Class Notation</td>
-                                <td> <input type="text" class="form-control"
-                                        formControlName="classNotation" placeholder=""></td>
-                           
-                                <td>Ice Class</td>
-                                <td>
-                                    <select formControlName="iceClass" class="form-control form-select">
-                                        <option value="Yes">Yes</option>
-                                        <option value="No">No</option>
-                                        <option value="NA">NA</option>
-                                    </select>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                            </select></td>
 
-                    <!-- <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                        <td width="25%">Crewing Manager</td>
+                        <td><select formControlName="crewmanager1" class="form-control form-select">
+                                <option value="0">Crewing Manager</option>
+                                <option *ngFor="let builder of managers" [value]="builder.companyId">
+                                    {{builder.companyName}}</option>
+                                <!-- <option *ngFor="let manager of managers"
+                                            [value]="manager.managerId">
+                                            {{manager.managers}}</option> -->
+                            </select></td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Classification</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Classification Society
+                        </td>
+                        <td width="25%"><select formControlName="classificationId" class="form-control form-select"
+                                required [ngClass]="{ 'is-invalid': submitted && fm.classificationId.errors }">
+                                <option value="" disabled>Classification Society</option>
+                                <option *ngFor="let classficat of classifications"
+                                    [value]="classficat.classificationId">
+                                    {{classficat.classificationName}}</option>
+                            </select></td>
+
+                        <td width="25%">Class Number</td>
+                        <td width="25%"> <input type="text" class="form-control" formControlName="classNo"
+                                placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Class Notation</td>
+                        <td> <input type="text" class="form-control" formControlName="classNotation" placeholder="">
+                        </td>
+
+                        <td>Ice Class</td>
+                        <td>
+                            <select formControlName="iceClass" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
                         <tbody>
                             <tr style="color: #ffffff; background: var(--pms-body-bg)">
                                 <th colspan="4">
                                     <h5 class="mb-3 mt-3">Insurance</h5>
                                 </th>
                             </tr> -->
-                            <!-- <tr>
+            <!-- <tr>
                                 <td width="50%">P &amp; I Club</td>
                                 <td width="50%">
                                     <select class="form-control" formControlName="pi">
@@ -408,7 +403,7 @@
                                     </select>
                                 </td>
                             </tr> -->
-                            <!-- <tr>
+            <!-- <tr>
                                 <td>H&amp;M</td>
                                 <td>
                                     <select formControlName="hm" class="form-control">
@@ -418,7 +413,7 @@
                                     </select>
                                 </td>
                             </tr> -->
-                            <!-- <tr>
+            <!-- <tr>
                                 <td>Qualified Individual</td>
                                 <td><input type="text" class="form-control"
                                         formControlName="qualifiedIndividual" placeholder=""></td>
@@ -427,38 +422,38 @@
                         </tbody>
                     </table> -->
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Tonnage</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">NRT</td>
-                                <td>
-                                    <input type="text" class="form-control" formControlName="net"
-                                        placeholder="">
-                                </td>
-                           
-                                <td width="25%">GRT</td>
-                                <td>
-                                    <input type="text" class="form-control" formControlName="gross"
-                                        placeholder="" noWhiteSpace required [ngClass]="{ 'is-invalid': submitted && fm.gross.errors }">
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>DWT</td>
-                                <td>
-                                    <input type="text" class="form-control"
-                                        formControlName="summerDeadWeight" placeholder="" noWhiteSpace required [ngClass]="{ 'is-invalid': submitted && fm.summerDeadWeight.errors }">
-                                </td>
-                            </tr>
-                
-                        </tbody>
-                    </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Tonnage</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">NRT</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="net" placeholder="">
+                        </td>
 
-                    <!-- <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                        <td width="25%">GRT</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="gross" placeholder="" noWhiteSpace
+                                required [ngClass]="{ 'is-invalid': submitted && fm.gross.errors }">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>DWT</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="summerDeadWeight" placeholder=""
+                                noWhiteSpace required
+                                [ngClass]="{ 'is-invalid': submitted && fm.summerDeadWeight.errors }">
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <!-- <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
                         <tbody>
                             <tr style="color: #ffffff; background: var(--pms-body-bg)">
                                 <th colspan="4">
@@ -481,568 +476,898 @@
                     </table> -->
 
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                           
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Main Engine</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">Model,Maker</td>
-                                <td  width="25%">
-                                    <select class="form-control form-select" formControlName="engineModelId">
-                                        <option *ngFor="let engine of engineModels"
-                                            [value]="engine.engineModelId">
-                                            {{engine.model}}, {{engine.maker}}</option>
-                                    </select>
-                                </td>
-                            
-                                <td width="25%">Type</td>
-                                <td >
-                                    <select class="form-control form-select" formControlName="engineTypeId">
-                                        <option *ngFor="let enginetype of engineTypes"
-                                            [value]="enginetype.engineTypeId">
-                                            {{enginetype.engineTypeName}}</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td width="25%">M.C.R. KW</td>
-                                <td width="25%"> <input type="text" class="form-control"
-                                        formControlName="kw" placeholder=""></td>
-                           
-                                <td width="25%">Number of Main Engines</td>
-                                <td width="25%"><input type="number"  min="0" class="form-control"
-                                        formControlName="mainEngineCount" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td><strong>CPP</strong></td>
-                                <td>
-                                    <select formControlName="cpp" class="form-control form-select">
-                                        <option value="Yes">Yes</option>
-                                        <option value="No">No</option>
-                                        <option value="NA">NA</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Auxiliary Engine</h5>
-                                </th>
-                            </tr>       
-                            <tr>
-                                <th>&nbsp;</th>
-                                <th>Number 1</th>
-                                <th>Number 2</th>
-                                <th>Number 3</th>
-                            </tr>
-                            <tr>
-                                <td>Make</td>
-                                <td><input type="text" class="form-control" formControlName="auxMake1"
-                                        placeholder=""></td>
-                                <td> <input type="text" class="form-control" formControlName="auxMake2"
-                                        placeholder=""></td>
-                                <td> <input type="text" class="form-control" formControlName="auxMake3"
-                                        placeholder=""></td>
-                            </tr>            
-                            
-                            <tr>
-                                <td>Model</td>
-                                <td> <input type="text" class="form-control" formControlName="auxModel1"
-                                        placeholder=""></td>
-                                <td> <input type="text" class="form-control" formControlName="auxModel2"
-                                        placeholder=""></td>
-                                <td> <input type="text" class="form-control" formControlName="auxModel3"
-                                        placeholder=""></td>
-                            </tr>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">Boilers</th>
-                            </tr>
-                            <tr>
-                                <td width="25%">Make</td>
-                                <td width="25%"> <input type="text" class="form-control"
-                                        formControlName="auxMake4" placeholder=""></td>
-                           
-                                <td width="25%">Model</td>
-                                <td width="25%"> <input type="text" class="form-control"
-                                        formControlName="auxModel4" placeholder=""></td>
-                                    </tr>
-                                    <tr>
-                                <td>No of Boilers</td>
-                                <td width="25%"> <input type="number"  min="0" class="form-control"
-                                        formControlName="auxBoiler" placeholder="" ></td>
-                            </tr>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
 
-                        </tbody>
-                    </table>
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="2">
-                                    <h5 class="mb-3 mt-3">Other Equipments (Tankers)</h5>
-                                </th>
-                                <th colspan="2">
-                                    <h5 class="mb-3 mt-3">Other Equipments (Bulk Carrier)</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">&nbsp;</td>
-                                <td width="25%">&nbsp;</td>
-                                <td width="25%">&nbsp;</td>
-                                <td width="25%">&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Cargo Tanks</strong></td>
-                                <td>&nbsp;</td>
-                                <td><strong>Cargo Holds</strong></td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td>Number of Tanks</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="cargoTanks" placeholder="" ></td>
-                                <td>Number of Holds</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="cargoHolds" placeholder="" ></td>
-                            </tr>
-                            <tr>
-                                <td>Coating</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="cargoCoating" placeholder=""></td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Cargo Pumps</strong></td>
-                                <td></td>
-                                <td><strong>Cargo Cranes</strong></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>No of Pumps</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="cargoPump" placeholder="" ></td>
-                                <td>Make</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="cargoCranesMaker" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Type of Pumps</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="cargoPumpType" placeholder=""></td>
-                                <td>Model</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="cranesModel" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Capacity of Pumps</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="pumpCapacity" placeholder=""></td>
-                                <td>Capacity </td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="cranesCapacity" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td>Number of Cranes</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="cranesNumber" placeholder="" ></td>
-                            </tr>
-                            <tr>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Ballast Pumps</strong></td>
-                                <td></td>
-                                <td><strong>Grabs</strong></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>Number of Pumps</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="ballastPump" placeholder=""></td>
-                                <td>Make</td>
-                                <td><input type="text" class="form-control" formControlName="grabMaker"
-                                        placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Type of Pumps</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="ballastPumpType" placeholder=""></td>
-                                <td>Capacity</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="grabCapacity" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Ballast Eductor</td>
-                                <td><select formControlName="ballastEductor" class="form-control form-select">
-                                        <option value="Yes">Yes</option>
-                                        <option value="No">No</option>
-                                        <option value="NA">NA</option>
-                                    </select> </td>
-                                <td>Number of Grabs</td>
-                                <td><input type="number"  min="0" class="form-control"
-                                        formControlName="grabsNumber" placeholder=""></td>
-                            </tr>
-                                                                                                                
-                        </tbody>
-                    </table>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Main Engine</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Model,Maker</td>
+                        <td width="25%">
+                            <select class="form-control form-select" formControlName="engineModelId">
+                                <option *ngFor="let engine of engineModels" [value]="engine.engineModelId">
+                                    {{engine.model}}, {{engine.maker}}</option>
+                            </select>
+                        </td>
+
+                        <td width="25%">Type</td>
+                        <td>
+                            <select class="form-control form-select" formControlName="engineTypeId">
+                                <option *ngFor="let enginetype of engineTypes" [value]="enginetype.engineTypeId">
+                                    {{enginetype.engineTypeName}}</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="25%">M.C.R. KW</td>
+                        <td width="25%"> <input type="text" class="form-control" formControlName="kw" placeholder="">
+                        </td>
+
+                        <td width="25%">Number of Main Engines</td>
+                        <td width="25%"><input type="number" min="0" class="form-control"
+                                formControlName="mainEngineCount" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPP</strong></td>
+                        <td>
+                            <select formControlName="cpp" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Auxiliary Engine</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>&nbsp;</th>
+                        <th>Number 1</th>
+                        <th>Number 2</th>
+                        <th>Number 3</th>
+                    </tr>
+                    <tr>
+                        <td>Make</td>
+                        <td><input type="text" class="form-control" formControlName="auxMake1" placeholder=""></td>
+                        <td> <input type="text" class="form-control" formControlName="auxMake2" placeholder=""></td>
+                        <td> <input type="text" class="form-control" formControlName="auxMake3" placeholder=""></td>
+                    </tr>
+
+                    <tr>
+                        <td>Model</td>
+                        <td> <input type="text" class="form-control" formControlName="auxModel1" placeholder=""></td>
+                        <td> <input type="text" class="form-control" formControlName="auxModel2" placeholder=""></td>
+                        <td> <input type="text" class="form-control" formControlName="auxModel3" placeholder=""></td>
+                    </tr>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">Boilers</th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Make</td>
+                        <td width="25%"> <input type="text" class="form-control" formControlName="auxMake4"
+                                placeholder=""></td>
+
+                        <td width="25%">Model</td>
+                        <td width="25%"> <input type="text" class="form-control" formControlName="auxModel4"
+                                placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>No of Boilers</td>
+                        <td width="25%"> <input type="number" min="0" class="form-control" formControlName="auxBoiler"
+                                placeholder=""></td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="2">
+                            <h5 class="mb-3 mt-3">Other Equipments (Tankers)</h5>
+                        </th>
+                        <th colspan="2">
+                            <h5 class="mb-3 mt-3">Other Equipments (Bulk Carrier)</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">&nbsp;</td>
+                        <td width="25%">&nbsp;</td>
+                        <td width="25%">&nbsp;</td>
+                        <td width="25%">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cargo Tanks</strong></td>
+                        <td>&nbsp;</td>
+                        <td><strong>Cargo Holds</strong></td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>Number of Tanks</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="cargoTanks"
+                                placeholder=""></td>
+                        <td>Number of Holds</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="cargoHolds"
+                                placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Coating</td>
+                        <td><input type="text" class="form-control" formControlName="cargoCoating" placeholder=""></td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cargo Pumps</strong></td>
+                        <td></td>
+                        <td><strong>Cargo Cranes</strong></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>No of Pumps</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="cargoPump"
+                                placeholder=""></td>
+                        <td>Make</td>
+                        <td><input type="text" class="form-control" formControlName="cargoCranesMaker" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Type of Pumps</td>
+                        <td><input type="text" class="form-control" formControlName="cargoPumpType" placeholder=""></td>
+                        <td>Model</td>
+                        <td><input type="text" class="form-control" formControlName="cranesModel" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Capacity of Pumps</td>
+                        <td><input type="text" class="form-control" formControlName="pumpCapacity" placeholder=""></td>
+                        <td>Capacity </td>
+                        <td><input type="text" class="form-control" formControlName="cranesCapacity" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>Number of Cranes</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="cranesNumber"
+                                placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ballast Pumps</strong></td>
+                        <td></td>
+                        <td><strong>Grabs</strong></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Number of Pumps</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="ballastPump"
+                                placeholder=""></td>
+                        <td>Make</td>
+                        <td><input type="text" class="form-control" formControlName="grabMaker" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Type of Pumps</td>
+                        <td><input type="text" class="form-control" formControlName="ballastPumpType" placeholder="">
+                        </td>
+                        <td>Capacity</td>
+                        <td><input type="text" class="form-control" formControlName="grabCapacity" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Ballast Eductor</td>
+                        <td><select formControlName="ballastEductor" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select> </td>
+                        <td>Number of Grabs</td>
+                        <td><input type="number" min="0" class="form-control" formControlName="grabsNumber"
+                                placeholder=""></td>
+                    </tr>
+
+                </tbody>
+            </table>
 
 
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">ECDIS</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th width="25%">&nbsp;</th>
-                                <th width="25%">ECDIS 1</th>
-                                <th width="25%">ECDIS 2</th>
-                                <th width="25%">ECDIS 3</th>
-                            </tr>
-                            <tr>
-                                <td>Model,Maker</td>
-                                <td>
-                                    <select formControlName="ecdisId1" class="form-control form-select">
-                                        <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
-                                            {{ec.model}}, {{ec.maker}}</option>
-                                    </select>
-                                </td>
-                                <td> <select formControlName="ecdisId2" class="form-control form-select">
-                                        <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
-                                            {{ec.model}}, {{ec.maker}}</option>
-                                    </select></td>
-                                <td>
-                                    <select formControlName="ecdisId3" class="form-control form-select">
-                                        <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
-                                            {{ec.model}}, {{ec.maker}}</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Type</td>
-                                <td><input type="text" class="form-control" formControlName="ecdisType1"
-                                        placeholder="ECDIS Type"></td>
-                                <td><input type="text" class="form-control" formControlName="ecdisType2"
-                                        placeholder="ECDIS Type"></td>
-                                <td><input type="text" class="form-control" formControlName="ecdisType3"
-                                        placeholder="ECDIS Type"></td>
-                            </tr>
-                                
-                        </tbody>
-                    </table>
-                    <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
-                        <tbody>
-                            <tr style="color: #ffffff; background: var(--pms-body-bg)">
-                                <th colspan="4">
-                                    <h5 class="mb-3 mt-3">Other Details</h5>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td width="25%">Principal</td>
-                                <td>
-                                    <select formControlName="principalId" class="form-control form-select" required [ngClass]="{ 'is-invalid': submitted && fm.principalId.errors }">
-                                        <option value="" disabled>Select Principal</option>
-                                        <option *ngFor="let builder of principals"
-                                        [value]="builder.companyId">
-                                        {{builder.companyName}}</option>
-                                        <!-- <option *ngFor="let principals of principal"
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">ECDIS</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th width="25%">&nbsp;</th>
+                        <th width="25%">ECDIS 1</th>
+                        <th width="25%">ECDIS 2</th>
+                        <th width="25%">ECDIS 3</th>
+                    </tr>
+                    <tr>
+                        <td>Model,Maker</td>
+                        <td>
+                            <select formControlName="ecdisId1" class="form-control form-select">
+                                <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
+                                    {{ec.model}}, {{ec.maker}}</option>
+                            </select>
+                        </td>
+                        <td> <select formControlName="ecdisId2" class="form-control form-select">
+                                <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
+                                    {{ec.model}}, {{ec.maker}}</option>
+                            </select></td>
+                        <td>
+                            <select formControlName="ecdisId3" class="form-control form-select">
+                                <option *ngFor="let ec of ecdis" [value]="ec.ecdisId">
+                                    {{ec.model}}, {{ec.maker}}</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Type</td>
+                        <td><input type="text" class="form-control" formControlName="ecdisType1"
+                                placeholder="ECDIS Type"></td>
+                        <td><input type="text" class="form-control" formControlName="ecdisType2"
+                                placeholder="ECDIS Type"></td>
+                        <td><input type="text" class="form-control" formControlName="ecdisType3"
+                                placeholder="ECDIS Type"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Other Details</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Principal</td>
+                        <td>
+                            <select formControlName="principalId" class="form-control form-select" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.principalId.errors }">
+                                <option value="" disabled>Select Principal</option>
+                                <option *ngFor="let builder of principals" [value]="builder.companyId">
+                                    {{builder.companyName}}</option>
+                                <!-- <option *ngFor="let principals of principal"
                                             [value]="principals.principalId">
                                             {{principals.principal}}</option> -->
-                                    </select>
-                                </td>
-                                <td width="25%">Vessel Image</td>
-                                <td>
-                                    <input type="file" class="form-control" (change)="onImageFileSelect($event)"  accept="image/png, image/gif, image/jpeg">
-                                </td>
-                                    <!-- <input type="file" accept="image/jpeg, image/jpg, image/png"
+                            </select>
+                        </td>
+                        <td width="25%">Vessel Image</td>
+                        <td>
+                            <input type="file" class="form-control" (change)="onImageFileSelect($event)"
+                                accept="image/png, image/gif, image/jpeg, image/webp">
+                        </td>
+                        <!-- <input type="file" accept="image/jpeg, image/jpg, image/png"
                                         (change)="fileChange($event.target.files)"
                                         formControlName="vesselImage" /> -->
-                                    
-                
-                            </tr>
-                            
-                            <tr>
-                                <td width="25%">P&I Deductible Amount</td>
-                                <td> <input type="number"  min="0" class="form-control"
-                                        formControlName="deductible1" placeholder="" ></td>
-                                <td width="25%">Propulsion</td>
-                                <td> <input type="text" class="form-control"
-                                        formControlName="propulsion" placeholder=""></td>
-                            </tr>
-                            <tr>
-                                <td>Number of Life Boats</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control" formControlName="lifeBoat"
-                                        placeholder="" >
-                                </td>
-                                <td>Life Boat Capacity</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control" formControlName="capacity"
-                                        placeholder="" >
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Safety equipment capacity</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="seqCapacity" placeholder="" >
-                                </td>
-                                <td>Life Raft1 (Capacity)</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="lifeRaft1" placeholder="" >
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Life Raft2 (Capacity)</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="lifeRaft2" placeholder="" >
-                                </td>
-                                <td>Life Raft3 (Capacity)</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="lifeRaft3" placeholder="" >
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Accomodation Berth</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="accommodationBerth" placeholder="" >
-                                </td>
-                                <td>Hospital Berth</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="hospitalBerth" placeholder="" >
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Suez Cabin Berths</td>
-                                <td>
-                                    <input type="number"  min="0" class="form-control"
-                                        formControlName="suezCabinBerth" placeholder="" >
-                                </td>
-                                <td>GT Hour</td>
-                                <td>
-                                    <input type="number" min="0" class="form-control" formControlName="gtHour"
-                                        placeholder="">
-                                </td>
-                               
-                            </tr>
-                          <tr>
-                                <td>Syncthing Device Id</td>
-                                <td>
-                                    <input min="0" class="form-control"
-                                        formControlName="syncthingCode" placeholder="" >
-                                </td>
-                                <td>Syncthing API Key</td>
-                                <td>
-                                    <input min="0" class="form-control" formControlName="syncthingAPIKey"
-                                        placeholder="">
-                                </td>
-                               
-                            </tr>
-                    </table>
-                   
-                     
-                   
-                </form>
+
+
+                    </tr>
+
+                    <tr>
+                        <td width="25%">P&I Deductible Amount</td>
+                        <td> <input type="number" min="0" class="form-control" formControlName="deductible1"
+                                placeholder=""></td>
+                        <td width="25%">Propulsion</td>
+                        <td> <input type="text" class="form-control" formControlName="propulsion" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <td>Number of Life Boats</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="lifeBoat" placeholder="">
+                        </td>
+                        <td>Life Boat Capacity</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="capacity" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Safety equipment capacity</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="seqCapacity"
+                                placeholder="">
+                        </td>
+                        <td>Life Raft1 (Capacity)</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="lifeRaft1"
+                                placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Life Raft2 (Capacity)</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="lifeRaft2"
+                                placeholder="">
+                        </td>
+                        <td>Life Raft3 (Capacity)</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="lifeRaft3"
+                                placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Accomodation Berth</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="accommodationBerth"
+                                placeholder="">
+                        </td>
+                        <td>Hospital Berth</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="hospitalBerth"
+                                placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Suez Cabin Berths</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="suezCabinBerth"
+                                placeholder="">
+                        </td>
+                        <td>GT Hour</td>
+                        <td>
+                            <input type="number" min="0" class="form-control" formControlName="gtHour" placeholder="">
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>Syncthing Device Id</td>
+                        <td>
+                            <input min="0" class="form-control" formControlName="syncthingCode" placeholder="">
+                        </td>
+                        <td>Syncthing API Key</td>
+                        <td>
+                            <input min="0" class="form-control" formControlName="syncthingAPIKey" placeholder="">
+                        </td>
+
+                    </tr>
+            </table>
+
+            <table width="100%" class="table table-bordered mb-0 crew-table table-striped">
+                <tbody>
+                    <tr style="color: #ffffff; background: var(--pms-body-bg)">
+                        <th colspan="4">
+                            <h5 class="mb-3 mt-3">Ship specific component list</h5>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="25%">Fixed firefighting system - Deck</td>
+                        <td> <input type="text" class="form-control" formControlName="fireFightingDeck" placeholder="">
+                        </td>
+                        <td>Fixed firefighting system - Engine Room</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="firefightingEngineRoom"
+                                placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Deck Crane</td>
+                        <td>
+                            <select formControlName="deckCrane" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                        <td>Elevator</td>
+                        <td>
+                            <select formControlName="elevator" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Bow Thruster</td>
+                        <td>
+                            <select formControlName="bowThruster" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                        <td>Inert Gas System</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="inertGasSystem" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>For Oil Tankers</td>
+                        <td>
+                            <input type="text" class="form-control" formControlName="forOilTankers" placeholder="">
+                        </td>
+                        <td>LNG Bunker System</td>
+                        <td>
+                            <select formControlName="lngBunkerSystem" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>UMS System</td>
+                        <td>
+                            <select formControlName="umsSystem" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                        <td>COW System</td>
+                        <td>
+                            <select formControlName="cowSystem" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Helicopter</td>
+                        <td>
+                            <select formControlName="helicopter" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                        <td>Hatch Cover</td>
+                        <td>
+                            <select formControlName="hatchCover" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>AMP System</td>
+                        <td>
+                            <select formControlName="ampSystem" class="form-control form-select">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="NA">NA</option>
+                            </select>
+                        </td>
+                        <td>Scrubber System</td>
+                        <td>
+                            <input class="form-control" formControlName="scrubberSystem" placeholder="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Steering Gear System</td>
+                        <td>
+                            <input class="form-control" formControlName="steeringGearSystem" placeholder="">
+                        </td>
+                    </tr>
+            </table>
+
+        </form>
     </div>
 </div>
 
 
 <div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-aria-hidden="true">
+    aria-hidden="true">
 
-<div class="modal-dialog mt-6 model-xl" role="document" style="min-width: 70%;">
-  <div class="modal-content border-0">
-    <form [formGroup]="updateVesselForm" (ngSubmit)="onupdateVesselForm()">
-      <div class="modal-header">
+    <div class="modal-dialog mt-6 model-xl" role="document" style="min-width: 70%;">
+        <div class="modal-content border-0">
+            <form [formGroup]="updateVesselForm" (ngSubmit)="onupdateVesselForm()">
+                <div class="modal-header">
 
-       <h4 style="font-weight: bold;">Other Details</h4>
+                    <h4 style="font-weight: bold;">Other Details</h4>
 
-      </div>
-      <div class="modal-body" style="font-weight: 400;">
-        <div class="form">
+                </div>
+                <div class="modal-body" style="font-weight: 400;">
+                    <div class="form">
 
-          
+
                         <div class="row">
                             <div class="col-sm">
                                 <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Transit Wages</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="transitWageApplicable">
-                                    
-                                  </div>
-                                </div>
-                              </div>
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Transit Wages</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="transitWageApplicable">
 
-                              <div class="col-sm">
-                                <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Allow Temporary Requisition Item</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="allowTempItems">
-                                    
-                                  </div>
+                                    </div>
                                 </div>
-                              </div>
-                              <div class="col-sm">
+                            </div>
+
+                            <div class="col-sm">
                                 <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Is Active?</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isActive">
-                                    
-                                  </div>
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Allow Temporary Requisition
+                                            Item</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="allowTempItems">
+
+                                    </div>
                                 </div>
-                              </div>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Is Active?</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isActive">
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-sm">
                                 <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Is Operational for documentation?</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isOperational">
-                                    
-                                  </div>
-                                </div>
-                              </div>
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Is Operational for
+                                            documentation?</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isOperational">
 
-                              <div class="col-sm">
-                                <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Is PMS Completed?</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isPMSCompleted">
-                                    
-                                  </div>
+                                    </div>
                                 </div>
-                              </div>
-                              <div class="col-sm">
+                            </div>
+
+                            <div class="col-sm">
                                 <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Certificate Renewal Lock on Vessel</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isCertificateLocked">
-                                    
-                                  </div>
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Is PMS Completed?</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isPMSCompleted">
+
+                                    </div>
                                 </div>
-                              </div>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Certificate Renewal Lock on
+                                            Vessel</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isCertificateLocked">
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="row">
                             <div class="col-sm-4">
                                 <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">QHSE Activated</label>
-                                    <input class="form-check-input" type="checkbox" formControlName="qhseActivated">   
-                                  </div>
-                                </div>
-                              </div>
-
-                                <div class="col-sm-4">
-                                <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Is on Parallel Run</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isParallelRun">
-                                    
-                                  </div>
-                                </div>
-                              </div>
-
-<div class="col-sm-4">
-                                <div class="form-group mb-0">
-                                  <div class="form-check form-switch">
-                                    <label class="form-check-label text-bold-600" for="">Is PO Enabled ?</label>
-                                    <input class="form-check-input" id="" type="checkbox"
-                                      formControlName="isPOEnabled">
-                                    
-                                  </div>
-                                </div>
-                              </div>
-
-                                <div class="col-sm" *ngIf="updateVesselForm.get('isParallelRun')?.value">
-                                    <div class="d-flex gap-3">
-                                        <label class="text-bold-600 text-nowrap">Email</label>
-                                        <input class="form-control" type="email" formControlName="isParallelEmail" />
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">QHSE Activated</label>
+                                        <input class="form-check-input" type="checkbox" formControlName="qhseActivated">
                                     </div>
-                              </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <div class="form-group mb-0">
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Is on Parallel Run</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isParallelRun">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <div class="form-group mb-0">
+                                    <div class="form-check form-switch">
+                                        <label class="form-check-label text-bold-600" for="">Is PO Enabled ?</label>
+                                        <input class="form-check-input" id="" type="checkbox"
+                                            formControlName="isPOEnabled">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm" *ngIf="updateVesselForm.get('isParallelRun')?.value">
+                                <div class="d-flex gap-3">
+                                    <label class="text-bold-600 text-nowrap">Email</label>
+                                    <input class="form-control" type="email" formControlName="isParallelEmail" />
+                                </div>
+                            </div>
                         </div>
 
-          </div>
-        </div>
-      
-      
-<hr>
-      <div class="row mt-2">
-        <div class="col-xl-6 col-lg-12 ">
-          <h4 class="card-title proper-case" style="margin-left: 14px !important;">Module Access</h4>
-        </div>
-       
-      </div>
-      <hr>
-      <div class="row mt-2 "style="margin-left: 2px;">
-        <div class="col ">
-          <span *ngFor="let item of selectedAccess">
-            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
-            <label class="m-r-20">{{item}}</label>
-             </span>
-        </div>
-      </div>
+                    </div>
+                </div>
 
-      <div class="row mt-2">
-        <div class="col-xl-6 col-lg-12 ">
-          <h4 class="card-title proper-case" style="margin-left: 14px !important;">Purchase Access</h4>
-        </div>
-       
-      </div>
-      <hr>
-      <div class="row mt-2 "style="margin-left: 2px;">
-        <div class="col ">
-          <span *ngFor="let item of purchaseAccess">
-            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
-            <label class="m-r-20">{{item}}</label>
-             </span>
-        </div>
-      </div>
 
-      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
-  
-      <div class="col-xl-12 col-lg-12">
-        <div class="float-end">
-          <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-    data-bs-original-title="Save" aria-label="" style="width: 50px;"  [disabled]="updateVesselForm.invalid">Save</button>                               
-    
-    <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModal()" data-mdb-dismiss="modal">
-      Cancel
-    </button>
-        </div>
-      </div>
-    </div> 
+                <hr>
+                <div class="row mt-2">
+                    <div class="col-xl-6 col-lg-12 ">
+                        <h4 class="card-title proper-case" style="margin-left: 14px !important;">Module Access</h4>
+                    </div>
 
-    </form>
-    
-  </div>
+                </div>
+                <hr>
+                <div class="row mt-2 " style="margin-left: 2px;">
+                    <div class="col ">
+                        <span *ngFor="let item of selectedAccess">
+                            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;"
+                                (change)="updateCheckbox($event)" [value]="item" [checked]="getChecked(item)"
+                                class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+                            <label class="m-r-20">{{item}}</label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-xl-6 col-lg-12 ">
+                        <h4 class="card-title proper-case" style="margin-left: 14px !important;">Purchase Access</h4>
+                    </div>
+
+                </div>
+                <hr>
+                <div class="row mt-2 " style="margin-left: 2px;">
+                    <div class="col ">
+                        <span *ngFor="let item of purchaseAccess">
+                            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;"
+                                (change)="updateCheckbox($event)" [value]="item" [checked]="getChecked(item)"
+                                class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+                            <label class="m-r-20">{{item}}</label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+
+                    <div class="col-xl-12 col-lg-12">
+                        <div class="float-end">
+                            <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                                data-bs-placement="top" data-bs-original-title="Save" aria-label="" style="width: 50px;"
+                                [disabled]="updateVesselForm.invalid">Save</button>
+
+                            <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModal()"
+                                data-mdb-dismiss="modal">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
 </div>
+
+<div class="modal fade" id="vesselActivityModal" tabindex="-1" role="dialog" aria-labelledby="vesselActivityModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog mt-6 model-xl" role="document" style="min-width: 70%;">
+        <div class="modal-content border-0">
+            <form [formGroup]="shipfrm" (ngSubmit)="onSubmitVesselActivity()">
+
+                <div class="modal-header d-flex flex-column align-items-start">
+                    <h4 style="font-weight: bold; margin-bottom: 0;">
+                        Vessel Name/Flag change Activity
+                    </h4>
+                </div>
+
+                <div class="modal-body" style="font-weight: 400;">
+                    <div class="form">
+
+                        <div class="row mb-3">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Vessel</label>
+                                    <select class="form-select form-control" formControlName="vesselId"
+                                        style="pointer-events: none; background-color: #e9ecef;" required>
+                                        <option value="" disabled selected>Select Vessel</option>
+                                        <option *ngFor="let vessel of vessels" [value]="vessel.vesselId">
+                                            {{vessel.vesselName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Take Over Date </label>
+                                    <input type="date" class="form-control" formControlName="takeOverDate"
+                                        [min]="avoidPrevious" required>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Port of Take Over </label>
+                                    <select class="form-select form-control" formControlName="takeOverPort" required>
+                                        <option value="" disabled selected>Select Port</option>
+                                        <option *ngFor="let port of seaports" [value]="port.locationId">
+                                            {{port.locationName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div> -->
+<div class="col-sm">
+      <div class="form-group mb-0">
+                                    <label class="text-bold-600">Port of Take Over </label>
+<fieldset class="form-group mb-0">                    
+                    <p-autoComplete field="locationName" formControlName="searchvalue" [minLength]="3" placeholder="Search Location"
+                    styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="search($event)"
+                    (onSelect)="getEngPosts($event.value)">
+                    <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                            <div>
+                                {{selected.locationName}}({{selected.location}}),&nbsp;
+                                {{selected.countryMaster?.countryName}}({{selected.countryMaster?.countryCode}})
+                            </div>
+                        </div>
+                    </ng-template>
+                </p-autoComplete>
+
+                  </fieldset>
+                  </div>
 </div>
 
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Previous Take Over Date</label>
+                                    <input type="date" class="form-control" formControlName="previousTakeOverDate"
+                                        readonly required>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row  mt-2">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" formControlName="isName"
+                                            id="vesselNameChange" (change)="NameChange()">
+                                        <label class="form-check-label text-bold-600" for="vesselNameChange">Vessel Name
+                                            Change</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" formControlName="isFlag"
+                                            id="flagChange" (change)="FlagChange()">
+                                        <label class="form-check-label text-bold-600" for="flagChange">Flag
+                                            Change</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" formControlName="isManager"
+                                            id="managerChange" (change)="ManagerChange()">
+                                        <label class="form-check-label text-bold-600" for="managerChange">Manager
+                                            Change</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" formControlName="isowner"
+                                            id="ownerChange" (change)="OwnerChange()">
+                                        <label class="form-check-label text-bold-600" for="ownerChange">Owner
+                                            Change</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">New Vessel Name </label>
+                                    <input type="text" class="form-control" placeholder="New Vessel Name"
+                                        formControlName="newVesselName" required>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Flag </label>
+                                    <select class="form-select form-control" formControlName="newFlagId" required>
+                                        <option [ngValue]="null" disabled selected>Select Flag</option>
+                                        <option *ngFor="let country of countries" [value]="country.countryId">
+                                            {{country.countryName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Manager </label>
+                                    <select class="form-select form-control" formControlName="newManagerId" required>
+                                        <option [ngValue]="null" disabled selected>Select Manager</option>
+                                        <option *ngFor="let manager of managers" [value]="manager.companyId">
+                                            {{manager.companyName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Owner </label>
+                                    <select class="form-select form-control" formControlName="newOwnerId" required>
+                                        <option [ngValue]="null" disabled selected>Select Owner</option>
+                                        <option *ngFor="let owner of owners" [value]="owner.companyId">
+                                            {{owner.companyName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Vessel Code</label>
+                                    <input type="text" class="form-control" placeholder="Vessel Code"
+                                        formControlName="vesselCode" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">New Vessel Code</label>
+                                    <input type="text" class="form-control" placeholder="New Vessel Code"
+                                        formControlName="newVesselCode">
+                                </div>
+                            </div>
+                            <div class="col-sm"></div>
+                            <div class="col-sm"></div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="form-group mb-0">
+                                    <label class="text-bold-600">Remarks</label>
+                                    <textarea class="form-control" placeholder="Remarks" formControlName="remarks"
+                                        rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+                    <div class="col-xl-12 col-lg-12">
+                        <div class="float-end">
+                            <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                                data-bs-placement="top" data-bs-original-title="Save" aria-label="" style="width: 50px;"
+                                [disabled]="shipfrm.invalid">Save</button>
+                            <button type="button" class="btn btn-danger form-small m-r-5"
+                                (click)="closeVesselActivityModal()" data-mdb-dismiss="modal">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

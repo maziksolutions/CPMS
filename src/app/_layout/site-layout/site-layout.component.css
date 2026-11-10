@@ -54,3 +54,126 @@
     overflow: auto; 
     resize: horizontal; 
 }
+
+
+
+:host {
+  --hf-bg: #f4f6fa;
+  --hf-hover: #eaeff7;
+  --hf-border: #e0e6ef;
+  --hf-text: #2d3b50;
+  --hf-muted: #8a94a6;
+  --hf-accent: #2c7be5;
+}
+:host-context([data-bs-theme="dark"]) {
+  --hf-bg: #1b2a44;
+  --hf-hover: #223452;
+  --hf-border: #2d4063;
+  --hf-text: #e3e8f0;
+  --hf-muted: #8fa0bd;
+  --hf-accent: #5b9bff;
+}
+
+/* one look for dropdown + multiselect */
+#headerFilters ::ng-deep .p-dropdown.hdr-control,
+#headerFilters ::ng-deep .p-multiselect.hdr-control {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  background: var(--hf-bg);
+  border: 1px solid var(--hf-border);
+  border-radius: 18px;
+  box-shadow: none;
+  transition: background .15s, border-color .15s;
+}
+#headerFilters ::ng-deep .hdr-control:not(.p-disabled):hover { background: var(--hf-hover); }
+#headerFilters ::ng-deep .hdr-control.p-focus,
+#headerFilters ::ng-deep .hdr-control.p-inputwrapper-focus {
+  border-color: var(--hf-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hf-accent) 20%, transparent);
+}
+
+#headerFilters ::ng-deep .hdr-company { width: 280px; }
+#headerFilters ::ng-deep .hdr-fleet   { width: 150px; }
+#headerFilters ::ng-deep .hdr-vessel  { width: 170px; }
+
+/* text */
+#headerFilters ::ng-deep .hdr-control .p-dropdown-label,
+#headerFilters ::ng-deep .hdr-control .p-multiselect-label {
+  padding: 0 0 0 14px !important;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--hf-text);
+  line-height: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#headerFilters ::ng-deep .hdr-control .p-placeholder { color: var(--hf-muted); }
+#headerFilters ::ng-deep .hdr-control .p-multiselect-label-container { padding: 0; }
+
+/* chevron */
+#headerFilters ::ng-deep .hdr-control .p-dropdown-trigger,
+#headerFilters ::ng-deep .hdr-control .p-multiselect-trigger {
+  width: 30px;
+  background: transparent;
+  color: var(--hf-muted);
+}
+#headerFilters ::ng-deep .hdr-control .p-dropdown-trigger-icon,
+#headerFilters ::ng-deep .hdr-control .p-multiselect-trigger-icon { font-size: .7rem; }
+
+/* disabled (vessel login) */
+#headerFilters ::ng-deep .hdr-control.p-disabled { opacity: .6; }
+
+
+/* remove the boxed look from the trigger, same chevron on all three */
+#headerFilters ::ng-deep .hdr-control .p-dropdown-trigger,
+#headerFilters ::ng-deep .hdr-control .p-multiselect-trigger {
+  width: 30px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%238a94a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* hide PrimeNG's own icon (span or svg) so only our chevron shows */
+#headerFilters ::ng-deep .hdr-control .p-dropdown-trigger > *,
+#headerFilters ::ng-deep .hdr-control .p-multiselect-trigger > * {
+  display: none !important;
+}
+
+/* left-align the multiselect text like the other two */
+#headerFilters ::ng-deep .hdr-vessel .p-multiselect-label-container {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+#headerFilters ::ng-deep .hdr-vessel .p-multiselect-label {
+  text-align: left !important;
+  justify-content: flex-start !important;
+  padding: 0 0 0 14px !important;
+}
+
+/* same left padding for the dropdown labels */
+#headerFilters ::ng-deep .hdr-control .p-dropdown-label {
+  flex: 1;
+  text-align: left !important;
+  padding: 0 0 0 14px !important;
+}
+
+#headerFilters ::ng-deep .hdr-vessel .p-multiselect-label-container,
+#headerFilters ::ng-deep .hdr-vessel .p-multiselect-label {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+#headerFilters ::ng-deep .hdr-vessel .p-multiselect-label-container {
+  padding-left: 14px !important;
+}

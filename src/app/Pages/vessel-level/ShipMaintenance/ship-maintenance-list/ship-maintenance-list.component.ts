@@ -16,6 +16,7 @@ import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { finalize } from 'rxjs/operators';
+import { RouteService } from 'src/app/services/route.service';
 
 declare let Swal: any, $: any;
 @Component({
@@ -44,7 +45,7 @@ export class ShipMaintenanceListComponent
     private swal: SwalToastService,
     private userManagementService: UserManagementService,
     private centralAuditLogService: CentralAuditLogService,
-    private loader: NgxUiLoaderService
+    private loader: NgxUiLoaderService,private activeRoute: RouteService,
   ) {
     super(); //Normalization Pagination Gurmani
   }
@@ -83,17 +84,27 @@ export class ShipMaintenanceListComponent
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       this.loadData(0);
-    } else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(
-          JSON.parse(localStorage.getItem('searchVessel') as string),
-        );
-        this.VesselId = localStorage.getItem('searchVessel');
+    } else
+    //    {
+    //   if (localStorage.getItem('searchVessel')) {
+    //     this.searchForm.controls.vesselId.patchValue(
+    //       JSON.parse(localStorage.getItem('searchVessel') as string),
+    //     );
+    //     this.VesselId = localStorage.getItem('searchVessel');
+    //     this.loadData(0);
+    //   } else {
+    //     this.VesselId = null;
+    //   }
+    // }
+      this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.pageNumber = 0;
+        this.first = 0;
         this.loadData(0);
-      } else {
-        this.VesselId = null;
       }
-    }
+    });
   }
 
   get sfm() {

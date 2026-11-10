@@ -8,6 +8,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let $: any;
 @Component({
   selector: 'app-add-vessel',
@@ -17,6 +18,8 @@ declare let $: any;
 export class AddVesselComponent implements OnInit{
   addVesselForm: FormGroup; flag; pkey: number = 0;
   updateVesselForm:FormGroup;
+  shipfrm:FormGroup;vessels: any;
+  avoidPrevious: string;vesselsName: any;
   submitted = false;
   VesselId: any;
   status: number = 0;
@@ -32,15 +35,17 @@ export class AddVesselComponent implements OnInit{
   disponentOwners: any;
   managers: any;
   principals: any;
-  builders: any;fleetList: any[] = [];
-  rights: RightsModel;private selectedAccessModules: any[] = [];
+  builders: any;selected: any[];
+  rights: RightsModel;private selectedAccessModules: any[] = []; fleetList: any[] = [];
   VesselImageFile: File; imageName: string = '';uploadImg: string = "Choose Image";
   selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];
   purchaseAccess: string[] = ['Create Requisition Temporary Spare Allow' ,'Create Requisition Temporary Store Allow'];
-  constructor(private fb: FormBuilder,
+  constructor(private fb: FormBuilder,private typemasterService: TypemasterService, 
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private vesselManagementService: VesselManagementService,
     private unitMasterService: UnitmasterService, private route: ActivatedRoute, private router: Router, private administrationService: UserManagementService,
-    private userManagementService: UserManagementService) { }
+    private userManagementService: UserManagementService,) { 
+    const today = new Date();
+    this.avoidPrevious = today.toISOString().split('T')[0];}
     ngOnDestroy() {
       $('#vesselRegister').removeClass('active');
     }
@@ -242,6 +247,21 @@ export class AddVesselComponent implements OnInit{
         isParallelEmail:[''],
         tsiPhone:[''],
         tsiEmail: ['', Validators.email],
+        fireFightingDeck:[''],
+        firefightingEngineRoom:[''],
+        deckCrane:[''],
+        elevator:[''],
+        bowThruster:[''],
+        inertGasSystem:[''],
+        forOilTankers:[''],
+        lngBunkerSystem:[''],
+        umsSystem:[''],
+        cowSystem:[''],
+        helicopter:[''],
+        hatchCover:[''],
+        ampSystem:[''],
+        scrubberSystem:[''],
+        steeringGearSystem:[''],
         
       });
       this.updateVesselForm = this.fb.group({
@@ -258,6 +278,24 @@ export class AddVesselComponent implements OnInit{
         isParallelEmail:[''],
         moduleAccess: [''],
       });
+      this.shipfrm=this.fb.group({
+        vesselId: [''],
+        isName: [true],
+        isFlag: [false],
+        isManager: [false],
+        isowner: [false],
+        newVesselName: ['', Validators.required],
+        newFlagId: [{ value: null, disabled: true }, Validators.required],
+        newManagerId: [{ value: null, disabled: true }, Validators.required],
+        newOwnerId: [{ value: null, disabled: true }, Validators.required],
+        takeOverDate:[''],
+        previousTakeOverDate:[''],
+        takeOverPort: [''],
+        isActivityReversed: [''],
+        remarks: [''],
+        newVesselCode:[''],
+        vesselCode:[''],
+      })
       this.loadRights();   
       this.loadCompany(); 
       this.loadShipTypes();
@@ -266,8 +304,10 @@ export class AddVesselComponent implements OnInit{
       // this.loadEngineModels();
       this.loadECDISs();
       this.loadCountry();
-      // this.loadSeaport(); 
-this.getFleetList();
+      this.loadVessels();
+      this.loadSeaport(); 
+      this. getFleetList()
+
 
  this.updateVesselForm.get('isParallelRun')?.valueChanges.subscribe(run => {
     const emailControl = this.updateVesselForm.get('isParallelEmail');
@@ -555,6 +595,7 @@ this.getFleetList();
     // (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
+        console.log(response.data) ;
         if (response.status) {
           if (response.data.moduleAccess != null) {
             this.selectedAccessModules = response.data.moduleAccess.split(',');
@@ -567,10 +608,18 @@ this.getFleetList();
           this.updateVesselForm.patchValue(response.data);
           this.pkey = response.data.vesselId;
           this.addVesselForm.controls.delivery.setValue(response.data.delivery != null ? response.data.delivery.split('T')[0] : '');
-this.addVesselForm.controls.takeoverDate.setValue(response.data.takeoverDate != null ? response.data.takeoverDate.split('T')[0] : '');
-this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != null ? response.data.handoverDate.split('T')[0] : '');
-        }
-      },
+          this.addVesselForm.controls.takeoverDate.setValue(response.data.takeoverDate != null ? response.data.takeoverDate.split('T')[0] : '');
+          this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != null ? response.data.handoverDate.split('T')[0] : '');
+          const TakeOverDate = response.data.takeoverDate ? response.data.takeoverDate.split('T')[0] : '';
+          const PreviousvesselCode = response.data.vesselCode ? response.data.vesselCode : '';
+
+          this.shipfrm.patchValue({
+            vesselId: response.data.vesselId, 
+            previousTakeOverDate: TakeOverDate,
+            vesselCode:PreviousvesselCode
+          });
+            }
+        },
         (error) => {
 
         });
@@ -627,7 +676,135 @@ this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != 
 
   }
 }
-getFleetList() {
+  loadVessels() {
+    this.vesselManagementService.getVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data;
+          this.vesselsName = response.data.vesselName;
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  openVesselActivityModal() {
+    const currentVesselId = this.shipfrm.get('vesselId')?.value;
+    const currentTakeOverDate = this.shipfrm.get('takeOverDate')?.value;
+    const currentPrevDate = this.shipfrm.get('previousTakeOverDate')?.value;
+    const currentVesselCode = this.shipfrm.get('vesselCode')?.value;
+
+    this.shipfrm.reset({
+      vesselId: currentVesselId,
+      takeOverDate: currentTakeOverDate,
+      previousTakeOverDate: currentPrevDate,
+      vesselCode: currentVesselCode,
+
+      isName: true,
+      isFlag: false,
+      isManager: false,
+      isowner: false,
+      newVesselName: '',
+      newFlagId: null,
+      newManagerId: null,
+      newOwnerId: null,
+      takeOverPort: '',
+      isActivityReversed: '',
+      remarks: ''
+    });
+
+    this.shipfrm.get('newVesselName')?.enable();
+    this.shipfrm.get('newFlagId')?.disable();
+    this.shipfrm.get('newManagerId')?.disable();
+    this.shipfrm.get('newOwnerId')?.disable();
+
+    $("#vesselActivityModal").modal('show');
+  }
+
+  closeVesselActivityModal() {
+    $("#vesselActivityModal").modal('hide');
+  }
+
+ onSubmitVesselActivity() {
+    if (this.shipfrm.invalid) {
+      return;
+    }
+    
+    const formData = this.shipfrm.getRawValue();
+    const payload = {
+      vesselId: formData.vesselId,
+      takeOverDate: formData.takeOverDate, 
+      takeOverPort: formData.takeOverPort, 
+      remarks: formData.remarks,
+      newVesselCode: formData.newVesselCode,
+      isActivityReversed: formData.isActivityReversed ? true : false,
+      newVesselName: formData.isName ? formData.newVesselName : null,
+      newFlagId: formData.isFlag ? formData.newFlagId : null,
+      newManagerId: formData.isManager ? formData.newManagerId : null,
+      newOwnerId: formData.isowner ? formData.newOwnerId : null
+    };
+
+    this.vesselManagementService.addVesselChangeActivity(payload).subscribe({
+      next: (res: any) => {
+        if (res.status || res.success || res[0]?.Success === 1) { 
+          this.swal.success("Activity Saved Successfully!");
+          this.closeVesselActivityModal();
+          this.Updatedata(formData.vesselId); 
+        } else {
+          this.swal.info("Error saving activity.");
+        }
+      },
+      error: (err) => {
+        console.error("API Error", err);
+        this.swal.error("An error occurred while saving.");
+      }
+    });
+  }
+
+  NameChange() {
+    if (this.shipfrm.get('isName')?.value === true) {
+      this.shipfrm.get('newVesselName')?.reset('');
+      this.shipfrm.get('newVesselName')?.enable();
+    } else {
+      this.shipfrm.get('newVesselName')?.reset('');
+      this.shipfrm.get('newVesselName')?.disable();
+    }
+  }
+
+  FlagChange() {
+    if (this.shipfrm.get('isFlag')?.value === true) {
+      this.shipfrm.get('newFlagId')?.reset(null);
+      this.shipfrm.get('newFlagId')?.enable();
+    } else {
+      this.shipfrm.get('newFlagId')?.reset(null);
+      this.shipfrm.get('newFlagId')?.disable();
+    }
+  }
+
+  ManagerChange() {
+    if (this.shipfrm.get('isManager')?.value === true) {
+      this.shipfrm.get('newManagerId')?.reset(null);
+      this.shipfrm.get('newManagerId')?.enable();
+    } else {
+      this.shipfrm.get('newManagerId')?.reset(null);
+      this.shipfrm.get('newManagerId')?.disable();
+    }
+  }
+
+  OwnerChange() {
+    if (this.shipfrm.get('isowner')?.value === true) {
+      this.shipfrm.get('newOwnerId')?.reset(null);
+      this.shipfrm.get('newOwnerId')?.enable();
+    } else {
+      this.shipfrm.get('newOwnerId')?.reset(null);
+      this.shipfrm.get('newOwnerId')?.disable();
+    }
+  }
+
+  getFleetList() {
   this.vesselManagementService.getActiveFleetMaster()
     .subscribe((response) => {
 
@@ -637,4 +814,19 @@ getFleetList() {
 
     });
 }
+
+ // select crew
+  getEngPosts(City) {
+    this.addVesselForm.controls.takeOverPort.setValue(City.locationId);   
+  }
+
+  search($event: any) {
+    this.typemasterService.loadautodata($event.query).subscribe(
+      (response) => {
+        this.selected = response;
+      }
+    );
+  }
+
+
 }

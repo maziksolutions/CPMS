@@ -1,0 +1,649 @@
+<div *ngIf="!showAddForm && !showPreview">
+    <div class="card px-3 py-2 mb-2" style="background-color: #ffffff;">
+        <div class="d-flex flex-wrap justify-content-between align-items-start ">
+            <div>
+                <h4 class="mb-0 fw-bold" style="color: #1C4978;">Release Notes</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0" style="font-size: 13px;">
+                        <li class="breadcrumb-item text-muted"><i class="fas fa-home"></i></li>
+                        <li class="breadcrumb-item text-muted">PMS Setup</li>
+                        <li class="breadcrumb-item active fw-medium text-dark">Release Notes</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="mt-2 mt-md-0">
+                <button class="btn btn-primary fw-medium rounded-3 px-4 shadow-sm" (click)="openNewForm()"
+                    style="padding: 10px 20px;">
+                    <i class="fas fa-plus me-2"></i> Add Release Note
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card px-3 py-2 mb-2" style="background-color: #ffffff;">
+        <div class="row g-3 mb-2">
+            <!-- <div class="col-xl-4 col-lg-12 d-flex gap-2">
+                <div class="input-group shadow-sm custom-input-wrapper">
+                    <span class="input-group-text bg-transparent border-0 text-muted px-3">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <input type="text" class="form-control border-0 ps-0 shadow-none bg-transparent"
+                        placeholder="Search version,title..." [(ngModel)]="searchTerm" (input)="applyFilters()">
+                </div>
+            </div> -->
+
+            <div class="col-xl-12 col-lg-12 d-flex flex-wrap gap-2 justify-content-xl-end align-items-center">
+
+                <div class="position-relative shadow-sm custom-input-wrapper">
+                    <i class="far fa-calendar-alt text-muted position-absolute"
+                        style="top: 50%; left: 14px; transform: translateY(-50%);"></i>
+                    <select
+                        class="form-select border-0 bg-transparent shadow-none fw-medium text-dark custom-select-padded"
+                        [(ngModel)]="selectedYear" (change)="applyFilters()">
+                        <option value="All Years" selected>All Years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+
+                <div class="position-relative shadow-sm custom-input-wrapper">
+                    <i class="fas fa-tags text-muted position-absolute"
+                        style="top: 50%; left: 14px; transform: translateY(-50%);"></i>
+                    <select
+                        class="form-select border-0 bg-transparent shadow-none fw-medium text-dark custom-select-padded"
+                        [(ngModel)]="selectedType" (change)="applyFilters()">
+                        <option value="All Types" selected>All Types</option>
+                        <option value="Feature">Feature Enhancements</option>
+                        <option value="Bug">Bug Fixes</option>
+                    </select>
+                </div>
+
+                <div class="position-relative shadow-sm custom-input-wrapper">
+                    <i class="fas fa-cubes text-muted position-absolute"
+                        style="top: 50%; left: 14px; transform: translateY(-50%);"></i>
+                    <select
+                        class="form-select border-0 bg-transparent shadow-none fw-medium text-dark custom-select-padded"
+                        [(ngModel)]="selectedModule" (change)="applyFilters()">
+                        <option value="All Modules" selected>All Modules</option>
+                        <option value="PMS">PMS</option>
+                    </select>
+                </div>
+
+                <button
+                    class="btn fw-medium text-dark bg-white shadow-sm custom-btn-outline d-flex align-items-center gap-2 px-3"
+                    (click)="clearFilters()">
+                    <i class="fas fa-sync-alt"></i> Clear
+                </button>
+            </div>
+        </div>
+        <div class="release-list-container mt-2">
+            <div *ngIf="isLoading" class="text-center p-3 mt-3">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; opacity: 0.5;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted mt-3 small">Loading Release Notes...</p>
+            </div>
+            <div *ngIf="!isLoading && allReleaseNotes.length === 0" class="text-center p-3 bg-light shadow-sm rounded-4 mt-3 border" style="border-radius: 6px!important;">
+                <i class="far fa-folder-open text-muted mb-0" style="font-size: 40px; opacity: 0.3;"></i>
+                <h5 class="text-dark mt-2 fw-bold">No Release Notes Added Yet</h5>
+                <p class="text-muted small mb-0">Click the "Add Release Note" button above to create your first release note.</p>
+            </div>
+                <div *ngIf="!isLoading && allReleaseNotes.length > 0 && groupedReleaseNotes.length === 0" class="text-center p-3 bg-light shadow-sm rounded-4 mt-3 border" style="border-radius: 6px!important;">
+                <i class="fas fa-list-ul text-muted mb-0" style="font-size: 30px; opacity: 0.3;"></i>
+                <h5 class="text-dark mt-2 fw-bold">No Release Notes Found</h5>
+                <p class="text-muted small mb-3">We couldn't find any data matching your selected filters.</p>
+                <button class="btn btn-primary btn-sm px-4" (click)="clearFilters()">
+                    <i class="fas fa-sync-alt me-2"></i> Clear Filters
+                </button>
+            </div>
+            <ng-container *ngFor="let group of groupedReleaseNotes; let i = index">
+                <div class="release-year-row shadow-sm mb-2" data-bs-toggle="collapse"
+                    [attr.data-bs-target]="'#collapse' + group.year" [attr.aria-expanded]="i === 0 ? 'true' : 'false'"
+                    style="cursor: pointer;">
+                    <div class="d-flex align-items-center justify-content-between p-2">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-chevron-right text-muted mx-3 transition-icon"></i>
+                            <div class="icon-box-lg me-3"
+                                [ngClass]="'bg-' + themeColors[i % 4] + '-soft text-' + themeColors[i % 4]">
+                                <i class="far fa-calendar-alt fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 fw-bold text-dark">{{ group.year }}</h5>
+                                <div class="text-muted small mt-0">Release notes and updates for the year {{ group.year
+                                    }}</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center pe-3">
+                            <span class="badge-custom me-1"
+                                [ngClass]="'bg-' + themeColors[i % 4] + '-soft text-' + themeColors[i % 4]">
+                                {{ group.notes.length }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div [id]="'collapse' + group.year" class="collapse mb-2" [class.show]="i === 0">
+                    <div class="ms-3 ps-3 pe-3 border-start border-2 ms-4">
+                        <div class="d-flex align-items-center bg-white border rounded mb-2 shadow-sm"
+                            *ngFor="let note of group.notes; let isFirstNote = first" style="padding: 10px 15px;">
+
+                            <div class="d-flex align-items-center pe-3" style="color: #1C4978; width: 50px;">
+                                <i class="far fa-file-alt fs-4"></i>
+                            </div>
+
+                            <div style="border-left: 1px solid #dee2e6; height: 24px; margin-right: 15px;"></div>
+                            <div class="d-flex align-items-center pe-3" style="width: 160px; flex-shrink: 0;">
+                                <span *ngIf="note.status === 'Draft'" class="fw-bold text-primary me-2"
+                                    style="font-size: 16px; cursor: pointer;" (click)="openEditForm(note.releaseId)"
+                                    pTooltip="Click to edit" tooltipPosition="top">
+                                    {{ note.version }} <i class="fas fa-edit ms-1" style="font-size: 12px;"></i>
+                                </span>
+
+                                <span *ngIf="note.status !== 'Draft'" class="fw-bold text-dark me-2"
+                                    style="font-size: 16px;">
+                                    {{ note.version }}
+                                </span>
+                                <span *ngIf="note.status === 'Draft'"
+                                    class="badge text-white rounded-pill px-2 py-1 fw-normal"
+                                    style="font-size: 11px; background-color: #8a94a6;">
+                                    Draft
+                                </span>
+                                <span *ngIf="note.status === 'Published'"
+                                    class="badge text-white rounded-pill px-2 py-1 fw-normal"
+                                    style="font-size: 11px; background-color: #20C997;">
+                                    Published
+                                </span>
+                            </div>
+
+                            <div style="border-left: 1px solid #dee2e6; height: 24px; margin-right: 15px;"></div>
+                            <div class="d-flex align-items-center pe-3" style="width: 130px; flex-shrink: 0;">
+                                <i class="far fa-calendar-alt text-dark me-2"></i>
+                                <span class="fw-bold text-dark" style="font-size: 13.5px;">{{ note.releaseDate |
+                                    date:'dd MMM yyyy' }}</span>
+                            </div>
+
+                            <div style="border-left: 1px solid #dee2e6; height: 24px; margin-right: 15px;"></div>
+                            <div class="d-flex align-items-center pe-3" style="width: 230px; flex-shrink: 0;">
+                                <i class="fas fa-database text-dark me-2"></i>
+                                <span class="rounded-circle me-2"
+                                    [ngStyle]="{'background-color': note.environment === 'Production' ? '#20c997' : '#0d6efd'}"
+                                    style="width: 8px; height: 8px; display: inline-block; flex-shrink: 0;"></span>
+                                <span class="text-muted me-1" style="font-size: 13.5px;">Environment:</span>
+                                <span class="fw-bold text-dark text-truncate" style="font-size: 13.5px;">{{
+                                    note.environment }}</span>
+                            </div>
+
+                            <div style="border-left: 1px solid #dee2e6; height: 24px; margin-right: 15px;"></div>
+                            <div class="d-flex align-items-center pe-3" style="width: 340px; flex-shrink: 0;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center me-2"
+                                    [ngStyle]="{
+                                        'background-color': note.releaseType === 'Bug Fixes' ? 'rgba(220, 53, 69, 0.1)' : 'rgba(13, 110, 253, 0.1)', 
+                                        'color': note.releaseType === 'Bug Fixes' ? '#dc3545' : '#0d6efd'
+                                    }" style="width: 24px; height: 24px; flex-shrink: 0;">
+                                    <i class="fas fa-tags" style="font-size: 11px;"></i>
+                                </div>
+                                <span class="text-muted me-1" style="font-size: 13.5px; flex-shrink: 0;">Release
+                                    Type:</span>
+                                <span class="fw-bold text-dark text-truncate" style="font-size: 13.5px;"
+                                    [pTooltip]="note.releaseType" tooltipPosition="top">
+                                    {{ note.releaseType }}
+                                </span>
+                            </div>
+
+                            <div style="border-left: 1px solid #dee2e6; height: 24px; margin-right: 15px;"></div>
+                            <div class="d-flex align-items-center flex-grow-1 text-truncate pe-3">
+                                <i class="fas fa-list-ul text-dark me-2 flex-shrink: 0;"></i>
+                                <span class="text-muted me-1" style="font-size: 13.5px; flex-shrink: 0;">Modules:</span>
+                                <span class="fw-bold text-dark text-truncate" style="font-size: 13.5px;"
+                                    [pTooltip]="note.modules" tooltipPosition="top">
+                                    {{ note.modules }}
+                                </span>
+                            </div>
+
+                            <div class="ms-auto ps-2 d-flex align-items-center gap-2" style="flex-shrink: 0;">
+                                <button *ngIf="note.status === 'Draft'"
+                                    class="btn btn-sm btn-outline-success px-3 rounded-pill fw-medium d-flex align-items-center"
+                                    (click)="publishRelease(note.releaseId)" style="white-space: nowrap;">
+                                    <i class="fas fa-upload me-2"></i> Publish
+                                </button>
+
+                                <button
+                                    class="btn btn-sm btn-outline-primary px-3 rounded-pill fw-medium d-flex align-items-center"
+                                    (click)="openPreview(note.releaseId)" style="white-space: nowrap;">
+                                    <i class="far fa-eye me-2"></i> Preview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+<div *ngIf="showAddForm && !showPreview">
+    <div class="card px-3 py-2 mb-2" style="background-color: #ffffff;">
+        <div class="d-flex flex-wrap justify-content-between align-items-start mb-0">
+            <div>
+                <h4 class="mb-0 fw-bold " style="color: #1C4978;">Add Release Note</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0" style="font-size: 13px;">
+                        <li class="breadcrumb-item text-muted">PMS Setup</li>
+                        <li class="breadcrumb-item text-muted">Release Notes</li>
+                        <li class="breadcrumb-item active fw-medium text-primary">Add Release Note</li>
+                    </ol>
+                </nav>
+            </div>
+            <div
+                class="mt-3 mt-md-0 d-none d-md-flex align-items-center  bg-opacity-10 border  border-opacity-25 rounded-3 p-2">
+                <i class="far fa-lightbulb text-warning fs-3 me-3"></i>
+                <span class="text-dark small fw-medium" style="line-height: 1.4;">Document what's new, improved or
+                    fixed in this release.</span>
+            </div>
+        </div>
+    </div>
+    <div class="card px-3 py-2 mb-2" style="background-color: #ffffff;">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center me-3 shadow-sm"
+                    style="width: 40px; height: 40px;">
+                    <i class="fas fa-file-alt fs-3"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1 text-dark">Release Information</h5>
+                    <div class="text-muted small">Basic details about this release.</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <input type="file" id="excelInput" #excelInput style="display: none;" (change)="uploadExcel($event)"
+                    accept=".xlsx, .xls">
+                <button *ngIf="editingReleaseId === 0" type="button" class="btn btn-success fw-medium px-4"
+                    (click)="excelInput.click()">
+                    <i class="fas fa-file-excel me-2"></i> Import from Excel
+                </button>
+                <button class="btn btn-outline-secondary px-4 fw-semibold rounded-3 shadow-sm"
+                    style="border-color: #d1d5db;" (click)="showAddForm = false">
+                    <i class="fas fa-arrow-left me-2"></i>
+                </button>
+            </div>
+        </div>
+        <div [formGroup]="releaseForm" class="row g-4 mb-2 pb-2 border-bottom">
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Version <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="far fa-file"></i></span>
+                    <input type="text" class="form-control border-start-0 ps-1" placeholder="e.g. v1.3.0"
+                        formControlName="version">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Release Date <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="far fa-calendar-alt"></i></span>
+                    <input type="date" class="form-control border-start-0 ps-1 text-muted"
+                        formControlName="releaseDate">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Environment <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="fas fa-server"></i></span>
+                    <select class="form-select border-start-0 ps-1 text-dark" formControlName="environment">
+                        <option value="Production">Production</option>
+                        <option value="Staging">Staging</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Release Type <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="fas fa-tag"></i></span>
+                    <select class="form-select border-start-0 ps-1 text-dark" formControlName="releaseType">
+                        <option value="Feature Enhancements & Improvements">Feature Enhancements & Improvements</option>
+                        <option value="Bug Fixes">Bug Fixes</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Module <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="far fa-file-alt"></i></span>
+                    <input type="text" class="form-control border-start-0 ps-1" placeholder=""
+                        formControlName="modules">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-dark fw-medium small mb-1">Title <span
+                        class="text-danger">*</span></label>
+                <div class="input-group shadow-sm custom-input-group">
+                    <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                            class="far fa-file-alt"></i></span>
+                    <input type="text" class="form-control border-start-0 ps-1" placeholder="Enter release note title"
+                        formControlName="title">
+                </div>
+            </div>
+            <div class="col-12 mt-2">
+                <label class="form-label text-dark fw-medium small mb-1">Description <span
+                        class="text-danger">*</span></label>
+                <div class="border rounded-3 shadow-sm custom-editor-box">
+                    <!-- <div class="bg-white border-bottom p-2 d-flex flex-wrap gap-1 text-muted rounded-top-3">
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-bold"></i></button>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-italic"></i></button>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-underline"></i></button>
+                        <div class="vr mx-1"></div>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-list-ul"></i></button>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-list-ol"></i></button>
+                        <div class="vr mx-1"></div>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-link"></i></button>
+                        <button class="btn btn-sm btn-light border-0"><i class="far fa-image"></i></button>
+                        <div class="vr mx-1"></div>
+                        <button class="btn btn-sm btn-light border-0"><i class="fas fa-code"></i></button>
+                    </div> -->
+                    <textarea class="form-control border-0 shadow-none p-3" rows="3"
+                        placeholder="Enter detailed description of the release note..."
+                        formControlName="description"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-start mb-2 mt-2">
+            <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center me-3 shadow-sm"
+                style="width: 40px; height: 40px;">
+                <i class="fas fa-file-alt fs-3"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-0 text-dark">Add Section</h5>
+                <div class="text-muted small">Choose a section type to add details about this release.</div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-2 pb-2">
+            <div class="col-auto">
+                <div class="border rounded-3 px-3 py-2 text-center add-section-btn" style="cursor: pointer;"
+                    [class.active]="sectionForm.get('sectionType')?.value === 'Feature'"
+                    (click)="selectSectionType('Feature')">
+                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-2 shadow-sm"
+                        style="width: 32px; height: 32px;">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="fw-bold text-dark small mb-0">Feature</div>
+                    <div class="text-muted" style="font-size: 0.7rem;">New features and functionality</div>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="border rounded-3 px-3 py-2 text-center add-section-btn" style="cursor: pointer;"
+                    [class.active]="sectionForm.get('sectionType')?.value === 'Improvement'"
+                    (click)="selectSectionType('Improvement')">
+                    <div class="mb-2"><i class="fas fa-arrow-up text-success fs-3"></i></div>
+                    <div class="fw-bold text-dark small mb-0">Improvement</div>
+                    <div class="text-muted" style="font-size: 0.7rem;">Enhancements to existing features</div>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="border rounded-3 px-3 py-2 text-center add-section-btn" style="cursor: pointer;"
+                    [class.active]="sectionForm.get('sectionType')?.value === 'Bug Fix'"
+                    (click)="selectSectionType('Bug Fix')">
+                    <div class="mb-2"><i class="fas fa-bug text-danger fs-3"></i></div>
+                    <div class="fw-bold text-dark small mb-0">Bug Fix</div>
+                    <div class="text-muted" style="font-size: 0.7rem;">Fixes for reported issues</div>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="border rounded-3 px-3 py-2 text-center add-section-btn" style="cursor: pointer;"
+                    [class.active]="sectionForm.get('sectionType')?.value === 'Other'"
+                    (click)="selectSectionType('Other')">
+                    <div class="mb-2"><i class="fas fa-ellipsis-h text-secondary fs-3"></i></div>
+                    <div class="fw-bold text-dark small mb-0">Other</div>
+                    <div class="text-muted" style="font-size: 0.7rem;">Other changes and updates</div>
+                </div>
+            </div>
+        </div>
+
+        <div [formGroup]="sectionForm" class="row g-0 border rounded-4 overflow-hidden mb-2 shadow-sm">
+            <div class="col-md-6 p-3 bg-white border-end">
+                <div class="d-flex align-items-start mb-2">
+                    <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center me-3 shadow-sm"
+                        style="width: 32px; height: 32px;">
+                        <i class="fas fa-align-left"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1 text-dark">Feature / Section Details</h6>
+                        <div class="text-muted" style="font-size: 0.75rem;">Provide details for the selected section.
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label text-dark fw-medium small mb-1">Section Title <span
+                            class="text-danger">*</span></label>
+                    <div class="input-group shadow-sm custom-input-group">
+                        <span class="input-group-text bg-white text-muted border-end-0 pe-2"><i
+                                class="far fa-file-alt"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-1" placeholder="Enter section title"
+                            formControlName="sectionTitle">
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label text-dark fw-medium small mb-1">Description <span
+                            class="text-danger">*</span></label>
+                    <div class="border rounded-3 shadow-sm custom-editor-box">
+
+                        <textarea class="form-control border-0 shadow-none p-3" rows="3"
+                            placeholder="Enter section details..." formControlName="description"></textarea>
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label text-dark fw-medium small mb-1">Impact <span
+                            class="text-danger">*</span></label>
+                    <div class="border rounded-3 shadow-sm custom-editor-box">
+
+                        <textarea class="form-control border-0 shadow-none p-3" rows="3"
+                            placeholder="Enter impact details..." formControlName="impact"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 p-3 bg-white">
+                <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center me-3 shadow-sm"
+                        style="width: 32px; height: 32px;">
+                        <i class="fas fa-list-ul"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1 text-dark">Section Points</h6>
+                        <div class="text-muted" style="font-size: 0.75rem;">Add features, includes, or any points here.
+                        </div>
+                    </div>
+                </div>
+                <div class="border rounded-3 shadow-sm custom-editor-box ">
+
+                    <textarea class="form-control border-0 shadow-none p-3" rows="15"
+                        placeholder="Enter section points..." formControlName="sectionPoints"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mb-3 mt-2">
+            <button class="btn btn-outline-primary fw-semibold px-3 py-1 rounded-3 shadow-sm d-flex align-items-center"
+                (click)="addSectionToList()">
+                <i class="fas me-2"
+                    [ngClass]="{'fa-plus': editingSectionIndex === -1, 'fa-save': editingSectionIndex !== -1}"></i>
+
+                {{ editingSectionIndex !== -1 ? 'Update Section' : 'Add Section to List' }}
+            </button>
+        </div>
+
+        <div class="bg-light border rounded-3 p-3 mb-3" *ngIf="addedSections.length > 0">
+            <h6 class="fw-bold text-dark mb-3" style="font-size: 14px;">Sections Added ({{ addedSections.length }})</h6>
+
+            <div class="d-flex align-items-center justify-content-between bg-white border p-2 rounded-3 mb-2 shadow-sm"
+                *ngFor="let item of addedSections; let i = index">
+                <div class="d-flex align-items-center">
+                    <span
+                        class="badge bg-primary rounded-circle me-3 p-2 d-flex align-items-center justify-content-center"
+                        style="width: 26px; height: 26px;">{{ i + 1 }}</span>
+                    <div>
+                        <div class="fw-bold text-dark" style="font-size: 13.5px;">{{ item.sectionTitle }}</div>
+                        <div class="text-muted" style="font-size: 11.5px;">{{ item.sectionType }}</div>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-link text-primary px-2" (click)="editSection(i)"><i
+                            class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-link text-danger px-2" (click)="deleteSection(i)"><i
+                            class="far fa-trash-alt"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-3 pt-3 border-top">
+            <button class="btn btn-outline-secondary px-4 fw-semibold rounded-3 shadow-sm"
+                style="border-color: #d1d5db;" (click)="showAddForm = false">Cancel</button>
+            <button class="btn btn-primary px-4 fw-semibold rounded-3 shadow-sm d-flex align-items-center"
+                (click)="saveFinalReleaseNote()">
+                <i class="far fa-save me-2"></i> Save Release Note
+            </button>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="showPreview && selectedPreviewData">
+    <div class="card px-3 py-2 mb-2" style="background-color: #f8f9fa;">
+        <div class="mb-2 mt-2 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold" style="color: #1C4978;">Release Notes Preview</h4>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary px-4 fw-semibold rounded-3 shadow-sm"
+                    style="border-color: #d1d5db;" (click)="showPreview = false">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card px-3 py-2 mb-2" style="background-color: #f8f9fa;">
+        <div class="card shadow-sm border-0 p-3 p-lg-3" style="border-radius: 10px;">
+
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                    <div class="d-flex align-items-center mb-1">
+                        <h4 class="mb-0 fw-bold text-dark me-3">Release {{ selectedPreviewData.version }}</h4>
+                        <span *ngIf="selectedPreviewData.status === 'Published'"
+                            class="badge bg-success bg-opacity-10 border border-success rounded-pill px-3 py-1 fw-normal">
+                            Published
+                        </span>
+                        <span *ngIf="selectedPreviewData.status === 'Draft'"
+                            class="badge bg-secondary bg-opacity-10 border border-secondary  rounded-pill px-3 py-1 fw-normal">
+                            Draft
+                        </span>
+                    </div>
+                    <p class="text-muted small mb-0">{{ selectedPreviewData.title }}</p>
+                </div>
+                <div class="d-flex gap-2 mt-1">
+                    <button class="btn btn-primary fw-medium px-4"
+                        (click)="exportToPDF(selectedPreviewData.releaseId, selectedPreviewData.version)">
+                        <i class="fas fa-download me-2"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="row text-muted mb-2 border rounded p-2 bg-white g-0 mx-0 shadow-sm"
+                style="border-color: #eaedf1 !important;">
+                <div class="col-md-3 border-end ps-3">
+                    <div class="small d-flex align-items-center"><i class="far fa-calendar-alt me-2 fs-2"></i> Release
+                        Date</div>
+                    <div class="fw-bold text-dark mt-1 ps-3">{{ selectedPreviewData.releaseDate | date:'dd MMMM yyyy' }}
+                    </div>
+                </div>
+                <div class="col-md-3 border-end ps-4">
+                    <div class="small d-flex align-items-center"><i class="fas fa-server me-2 fs-2"></i> Environment
+                    </div>
+                    <div class="fw-bold text-dark mt-1 ps-4">{{ selectedPreviewData.environment }}</div>
+                </div>
+                <div class="col-md-3 border-end ps-4">
+                    <div class="small d-flex align-items-center"><i class="fas fa-tags me-2 fs-2"></i> Release Type
+                    </div>
+                    <div class="fw-bold text-dark mt-1 ps-4 text-truncate">{{ selectedPreviewData.releaseType }}</div>
+                </div>
+                <div class="col-md-3 ps-4">
+                    <div class="small d-flex align-items-center"><i class="fas fa-cubes me-2 fs-2"></i> Module(s)</div>
+                    <div class="fw-bold text-dark mt-1 ps-4 text-truncate">{{ selectedPreviewData.modules }}</div>
+                </div>
+            </div>
+
+            <div class="mb-2 p-2 rounded" style="background-color: #f4f7fe; border: 1px solid #e2e8f0;"
+                *ngIf="selectedPreviewData.description">
+                <h5 class="text-primary mb-1 fw-bold d-flex align-items-center">
+                    <i class="far fa-file-alt me-2 fs-3"></i> Overview
+                </h5>
+                <div class="text-secondary mb-0 ps-4" style="line-height: 1.7; font-size: 14px;"
+                    [innerHTML]="selectedPreviewData.description"></div>
+            </div>
+
+            <div class="d-flex align-items-start my-2">
+                <i class="fas fa-star me-3" style="font-size: 30px; color: #1C4978; margin-top: 2px;"></i>
+                <div>
+                    <h5 class="fw-bold mb-1" style="color: #1C4978;">New Features & Improvements</h5>
+                    <p class="text-secondary mb-0" style="font-size: 13.5px;">List of new features, improvements and
+                        changes in this release.</p>
+                </div>
+            </div>
+
+            <div class="accordion" id="previewFeaturesAccordion">
+                <div class="accordion-item mb-2 border rounded shadow-sm"
+                    *ngFor="let detail of selectedPreviewData.details; let j = index">
+                    <h4 class="accordion-header" [id]="'previewHeading' + j">
+                        <button class="accordion-button" [ngClass]="{'collapsed': j !== 0}" type="button"
+                            data-bs-toggle="collapse" [attr.data-bs-target]="'#previewCollapse' + j"
+                            [attr.aria-expanded]="j === 0 ? 'true' : 'false'"
+                            [attr.aria-controls]="'previewCollapse' + j">
+                            <div class="d-flex align-items-center">
+                                <span
+                                    class="badge bg-primary rounded-circle me-3 p-2 d-flex align-items-center justify-content-center"
+                                    style="width: 28px; height: 28px;">{{ j + 1 }}</span>
+                                <span class="fw-bold text-dark" style="font-size: 15px;">{{ detail.sectionTitle
+                                    }}</span>
+                                <span class="badge bg-opacity-10 border ms-3 me-2 px-3 py-1 rounded-pill fw-normal"
+                                    [ngClass]="getBadgeClass(detail.sectionType)" style="font-size: 0.75rem;">
+                                    {{ detail.sectionType }}
+                                </span>
+                            </div>
+                            <i class="fas fa-chevron-down text-muted transition-icon ms-auto"></i>
+                        </button>
+                    </h4>
+
+                    <div [id]="'previewCollapse' + j" class="accordion-collapse collapse" [ngClass]="{'show': j === 0}"
+                        [attr.aria-labelledby]="'previewHeading' + j" data-bs-parent="#previewFeaturesAccordion">
+                        <div class="accordion-body bg-white pt-1 pb-2 px-5">
+                            <div class="text-muted ms-4 mb-2" style="font-size: 14.5px;"
+                                [innerHTML]="detail.description"></div>
+                            <div class="row ms-4">
+                                <div class="col-md-6 border-end pe-4" *ngIf="detail.sectionPoints">
+                                    <h6 class="text-primary fw-bold mb-2"><i class="fas fa-check-circle me-2"></i>
+                                        Includes/Features</h6>
+                                    <div class="ms-4 text-muted" style="font-size: 14px; white-space: pre-line;"
+                                        [innerHTML]="detail.sectionPoints"></div>
+                                </div>
+                                <div class="col-md-6 ps-4" *ngIf="detail.impact">
+                                    <h6 class="text-primary fw-bold mb-2"><i class="fas fa-bullseye me-2"></i> Impact
+                                    </h6>
+                                    <div class="text-muted ms-4" style="font-size: 14px; line-height: 1.6;"
+                                        [innerHTML]="detail.impact"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

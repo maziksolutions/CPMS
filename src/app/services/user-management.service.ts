@@ -6,7 +6,7 @@ import { environment } from 'src/environments/environment';
 import { UserModel } from '../Pages/Models/user-model';
 import { Observable, catchError, throwError } from 'rxjs';
 import { AuthResponse } from '../Pages/Models/auth-response';
-import { PrincipalListTree, response } from '../Pages/Models/response-model';
+import { PrincipalListTree,FleetTree, response } from '../Pages/Models/response-model';
 import { Keys } from '../Pages/Shared/localKeys';
 const httpOptions = {
   headers: new HttpHeaders({
@@ -237,6 +237,7 @@ export class UserManagementService {
     return this.httpClient.get<any[]>(`${this.linkurl}ParentDepartmentss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
   &Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
+ 
   addDepartment(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addDepartment', formData, httpOptions)
       .pipe(catchError(this.handleError));
@@ -258,7 +259,16 @@ export class UserManagementService {
     return this.httpClient.get<any[]>(`${this.linkurl}ParentDepartmentsBysiteDepartment/${siteDepartment}`, httpOptions);
   }
   //#endregion
-
+  getvesselActivityHistory(formData): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}vesselActivityHistory?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+    &Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    }
+    archiveVesselActivityHistory(jobType: any[]): Observable<string> {
+      return this.httpClient.post<string>(`${this.linkurl}archiveVesselActivityHistory/`, jobType, httpOptions);
+    }
+    unArchiveVesselActivityHistory(jobType: any[]): Observable<string> {
+      return this.httpClient.post<string>(`${this.linkurl}unArchiveVesselActivityHistory/`, jobType, httpOptions);
+    }
 
   //#region  Company
 
@@ -381,6 +391,11 @@ export class UserManagementService {
   getPrincipalTree(): Observable<PrincipalListTree[]> {
     return this.httpClient.get<PrincipalListTree[]>(this.linkurl + 'PrincipalListTree');
   }
+  getFleetTree(): Observable<FleetTree[]> {
+    return this.httpClient.get<FleetTree[]>(this.linkurl + 'FleetTree');
+  }
+
+  
   vesselMap(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'vesselMap', formData, httpOptions).pipe(catchError(this.handleError));
   }
@@ -390,7 +405,6 @@ export class UserManagementService {
   }
 
   //#region  User Fleet
-
   addUserFleet(formData): Observable<any> {
     return this.httpClient.post(this.linkurl + 'addUserFleet', formData).pipe(catchError(this.handleError));
   }
@@ -403,6 +417,14 @@ export class UserManagementService {
     return this.httpClient.get<any>(this.linkurl + 'UserFleet/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+
+
+getUserVesselHierarchy(): Observable<any> {
+  return this.httpClient.get<any>(
+    `${this.vlinkurl}GetUserVesselHierarchy/`
+  );
+}
+
   //#endregion
 
 
@@ -554,9 +576,31 @@ export class UserManagementService {
     return this.httpClient.get<any[]>(`${this.linkurl}ReportdataDetails`, httpOptions);
   }
 
+  ChangeImportStatus(data: any) {
+  return this.httpClient.post<any>(
+    `${this.linkurl}ChangeImportStatus`,
+    data
+  );
+}
+
+  VesselChangeImportStatus(data: any) {
+  return this.httpClient.post<any>(
+    `${this.linkurl}VesselChangeImportStatus`,
+    data
+  );
+}
+
   //#endregion
+//#region  Vessel Sync
 
+getVesselImportdata(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}vesselImportdata?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Excel=${formData.excel}&VesselId=${formData.vesselId}&DataImportStatus=${formData.dataImportStatus}&FromTime=${formData.fromTime}&ToTime=${formData.toTime}`, httpOptions);
+  }
+  getVesselExportdata(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}vesselExportdata?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Excel=${formData.excel}&VesselId=${formData.vesselId}&DataImportStatus=${formData.dataImportStatus}&FromTime=${formData.fromTime}&ToTime=${formData.toTime}`, httpOptions);
+  }
 
+  //#endregion
 
   //#region Hartbeat
   startHeartbeat() {
@@ -583,9 +627,27 @@ export class UserManagementService {
 
 
   //#endregion
-getUserVesselHierarchy(): Observable<any> {
-  return this.httpClient.get<any>(
-    `${this.vlinkurl}GetUserVesselHierarchy/`
-  );
+/* function created to read the last response recevied from the vessel */
+readlastreponse(vesselsname : string)
+{
+  return this.httpClient.get<any[]>(environment.apiurl + `replication/readlastresponse/${vesselsname}`, httpOptions);
+}
+/* function created to read the last backup recevied from the vessel */
+readlastbackup(vesselsname : string)
+{
+  return this.httpClient.get<any[]>(environment.apiurl + `replication/readlastbackup/${vesselsname}`, httpOptions);
+}
+
+
+
+/* function created to read the last response recevied from the vessel */
+vesselreadLastBackup(vesselsname : string)
+{
+  return this.httpClient.get<any[]>(environment.apiurl + `replication/vesselreadLastBackup/${vesselsname}`, httpOptions);
+}
+/* function created to read the last backup recevied from the vessel */
+VesselReadLastResponse(vesselsname : string)
+{
+  return this.httpClient.get<any[]>(environment.apiurl + `replication/VesselReadLastResponse/${vesselsname}`, httpOptions);
 }
 }

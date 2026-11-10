@@ -348,26 +348,6 @@ this.xyzForm.get('vesselId')!.valueChanges.subscribe(() => this.filteredData());
 
       localStorage.setItem('searchVessel', environment.vesselId.toString());
     }
-    else {
-      this.loadUserFleetDatas();
-      if (localStorage.getItem('searchVessel')) {
-        this.xyzForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));
-        this.VesselId = localStorage.getItem('searchVessel');
-      }
-      else {
-        this.xyzForm.controls.vesselId.setValue(0);
-        this.VesselId = null;
-      }
-    }
-  }
-
-  refreshVessel() {
-    // this.loadUserFleetDatas();
-    this.vesselNull = '0';
-    localStorage.removeItem('searchVessel');
-    this.xyzForm.controls.vesselId.setValue(0);
-    this.VesselId = null;
-    window.location.reload();
   }
 
   loadSepValidation() {
@@ -376,93 +356,6 @@ this.xyzForm.get('vesselId')!.valueChanges.subscribe(() => this.filteredData());
     }
   }
 
-  filteredData() {
-    localStorage.removeItem('searchCompany');
-    this.VesselId = this.sfm.vesselId.value;
-    localStorage.setItem('searchVessel', this.sfm.vesselId.value);
-    window.location.reload();
-  }
-
-  loadUserFleetDatas() {
-    this.userManagementService.loadUserFleet(0, parseInt(this.userId)).subscribe({
-      next: response => {
-        this.myFleet = response.data;
-        if (localStorage.getItem('searchFleet')) {
-          this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-          this.VesselId = null;
-          var Ids = localStorage.getItem('searchFleet');
-          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
-          if (vesselList != null && vesselList != undefined) {
-            if (this.fullVesselList != null && this.fullVesselList != undefined) {
-              localStorage.setItem('vesselList', vesselList);
-              this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-            }
-            else {
-              this.vesselManagementService.getVessels(0).subscribe((response) => {
-                if (response.status) {
-                  this.vessels = response.data.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-                  this.fullVesselList = response.data;
-                }
-              });
-            }
-          }
-        }
-        else {
-          if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
-            this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-            var Id = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-            this.sfm.fleetId.setValue(Id);
-            localStorage.setItem('searchFleet', Id);
-            this.VesselId = null;
-            var vesselList = this.myFleet.filter(x => x.userFleetId == Id)[0]["vessels"];
-            if (vesselList != null && vesselList != undefined) {
-              localStorage.setItem('vesselList', vesselList);
-              this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-            }
-          }
-        }
-      },
-      error: (error) => {
-        console.log(error)
-      }
-    });
-  }
-
-  filteredVessels(id) {
-    localStorage.removeItem('searchCompany');
-    this.sfm.fleetId.setValue(id);
-    localStorage.setItem('searchFleet', id);
-    localStorage.removeItem('searchVessel');
-    this.VesselId = null;
-    var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-    if (vesselList != null && vesselList != undefined && this.fullVesselList.length > 0) {
-      localStorage.setItem('vesselList', vesselList);
-      this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-    }
-    window.location.reload();
-  }
-  loadVesselss() {
-    if (localStorage.getItem('vessels')) {
-      this.vessels = localStorage.getItem('vessels');
-    }
-    else {
-      this.vesselManagementService.getVessels(0).subscribe({
-        next: (response) => {
-          if (response.status) {
-            this.vessels = response.data;
-            localStorage.setItem('vessels', response.data);
-            this.fullVesselList = response.data;
-          } else {
-            this.vessels = [];
-            this.fullVesselList = [];
-          }
-        },
-        error: (error) => {
-          console.log(error);
-        }
-      })
-    }
-  }
   loadRights() {
     var masterUrls = this.masterMenus.join(',');
     this.userManagementService.registerAccess().subscribe({
@@ -1178,5 +1071,42 @@ private distinct<T extends Record<string, any>>(
     }
   });
   return Array.from(map.values());
+}
+filteredData() {
+  const selected: number[] = this.sfm.vesselId.value ?? [];
+
+  if (selected.length === 1) {
+    this.VesselId = selected[0];                 // single vessel: plain number, as before
+  } else if (selected.length > 1) {
+    this.VesselId = selected.join(',');          // multiple: "1,2,3"
+  } else {
+    this.VesselId = this.vessellist.map(v => v.vesselId).join(',');   // none = all in fleet
+  }
+
+  this.saveSelection();
+  this.activeRoute.setVessel(this.VesselId);
+}
+
+private saveSelection() {
+  const companyId = this.sfm.companyId.value;
+  const fleetId   = this.sfm.fleetId.value;
+  const vesselIds: number[] = this.sfm.vesselId.value ?? [];
+
+  if (companyId) localStorage.setItem('searchCompany', String(companyId));
+  else localStorage.removeItem('searchCompany');
+
+  if (fleetId) localStorage.setItem('searchFleet', String(fleetId));
+  else localStorage.removeItem('searchFleet');
+
+  if (vesselIds.length > 0) localStorage.setItem('searchVessel', vesselIds.join(','));
+  else localStorage.removeItem('searchVessel');
+
+  localStorage.setItem('vesselList', this.vessellist.map(v => v.vesselId).join(','));
+}
+
+refreshVessel() {
+  const first = this.vessellist.length > 0 ? [this.vessellist[0].vesselId] : [];
+  this.xyzForm.patchValue({ vesselId: first }, { emitEvent: false });
+  this.filteredData();
 }
 }
