@@ -457,9 +457,9 @@ getMachineryComponentsByMacId(macId): Observable<any> {
 }
 
 GetShipPmslist(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    // var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &Status=${formData.status}&VesselId=${vesselId}&ComponentId=${formData.componentId}
+      &Status=${formData.status}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}
       &FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
 

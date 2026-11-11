@@ -20,6 +20,7 @@ import { MaintenanceDetailsComponent } from '../maintenance-details/maintenance-
 import { saveAs } from 'file-saver';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
+import { RouteService } from 'src/app/services/route.service';
 declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview-central',
@@ -114,10 +115,10 @@ searchForm: FormGroup; CounterNameData: any;
   selectedOption: string | null = null; vesselsName: any;vesselss: any;selected: any[];cms:boolean =false;showSidebar: boolean = false;
 
 constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
-    private unitmasterService: UnitmasterService,private machineryService: MachineryService,
+    private unitmasterService: UnitmasterService,private machineryService: MachineryService,private activeRoute: RouteService,
     private pmsHierarchyService: PMSHierarchyService,public dialog: DialogService,public vesselLevelService:VesselLevelService,
     private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
-  ) { }
+  ) {}
 
 ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
@@ -294,13 +295,18 @@ if (environment.location == 'Vessel') {
       }
       else {    
        this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
-       this.searchForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));   
-       this.VesselId = localStorage.getItem('searchVessel');
+        this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.loadShipComponentList(1, 'component');
+      }
+    });
       }
     this.loadVessels();
     this.loadReference();
     this.loadTemplateTree('Default');
-    this.loadShipComponentList(1, 'component');
+    // this.loadShipComponentList(1, 'component');
   }
 get fm() { return this.shipComponentForm.controls };
   get sfm() { return this.searchForm.controls };
@@ -667,15 +673,15 @@ loadShipComponentList(id, type) {
   this.sfm.pageNumber.setValue(this.currentPage);
   this.sfm.pageSize.setValue(this.pageSize);
 
-  if (localStorage.getItem('searchVessel')) {
-    this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
+  // if (localStorage.getItem('searchVessel')) {
+  //   this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+  //   this.VesselId = localStorage.getItem('searchVessel');
+  // }
 
-  if (localStorage.getItem('searchFleet')) {
-    this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-    this.FleetId = localStorage.getItem('searchFleet');
-  }
+  // if (localStorage.getItem('searchFleet')) {
+  //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+  //   this.FleetId = localStorage.getItem('searchFleet');
+  // }
 
   // if (this.targetLoc == 'Vessel') {
   //   this.VesselId = environment.vesselId;
@@ -683,18 +689,18 @@ loadShipComponentList(id, type) {
   // } else {
   //   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
   // }
-  const searchVesselIds = this.getSearchVesselIds();
+  // const searchVesselIds = this.getSearchVesselIds();
 
-  if (this.targetLoc === 'Vessel') {
-    this.VesselId = environment.vesselId;
-    this.sfm.vesselId.setValue(environment.vesselId);
-  } else if (searchVesselIds.length > 0) {
-    this.sfm.vesselId.setValue(searchVesselIds.join(','));
-  } else {
-    this.sfm.vesselId.setValue(
-      this.VesselId == null ? 0 : this.VesselId
-    );
-  }
+  // if (this.targetLoc === 'Vessel') {
+  //   this.VesselId = environment.vesselId;
+  //   this.sfm.vesselId.setValue(environment.vesselId);
+  // } else if (searchVesselIds.length > 0) {
+  //   this.sfm.vesselId.setValue(searchVesselIds.join(','));
+  // } else {
+  //   this.sfm.vesselId.setValue(
+  //     this.VesselId == null ? 0 : this.VesselId
+  //   );
+  // }
 
   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
   this.sfm.excel.setValue('False');
