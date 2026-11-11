@@ -12,6 +12,9 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
+import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-pages',
@@ -19,10 +22,10 @@ declare let Swal, $: any;
   styleUrls: ['./pages.component.css'],
   providers: [DialogService]
 })
-export class PagesComponent implements OnInit{
+export class PagesComponent extends PaginatedListBase implements OnInit{
   pageCategory: any;html: ''; page: number = 1;
   pageAlertNoti: number = 1; pageAlert: number = 1;
-  pageForm: FormGroup; flag; pkey: number = 0; flagalarmNotif;
+  pageForm: FormGroup; pkey: number = 0; flagalarmNotif;
   dataSource:any[]; deletetooltipss: any;
   notificationDataSource:any[];
   alertDataSource:any[];
@@ -30,7 +33,7 @@ export class PagesComponent implements OnInit{
   notificationSelection:any[];
   alertSelection:any[];
   rights: RightsModel; searchFormAlarmNotif: FormGroup;
-  PageTotal: any; PageTotalAlert: any;
+  PageTotalAlert: any;
   PageTotalNotification: any;
   searchForm: FormGroup; alertFrm: FormGroup; pageAlertFrm: FormGroup; searchAlertFrm: FormGroup;
   flagNoti;
@@ -40,15 +43,16 @@ export class PagesComponent implements OnInit{
   pageAlerts: any;
   allAlerts: any;
   selectedIndex: any;
-  userName: any;pageNumber: number = 0; alertNotipageNumber: number = 0;alertpageNumber: number = 0;
+  userName: any; alertNotipageNumber: number = 0;alertpageNumber: number = 0;
   deletetooltip: any;
-  rows: number = 200;
+  // rows: number = 200; pageNumber: number = 0; first: number = 0; PageTotal: any; flag;
   rowsAlarmNotif: number = 20;
   rowsAlarm: number = 20;
-  first: number = 0;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private router: Router, private loader: NgxUiLoaderService,) { }
+    private unitmasterService: UnitmasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private router: Router, private loader: NgxUiLoaderService,) { 
+      super();
+    }
     ngOnInit(): void {
       this.userName = localStorage.getItem(Keys.userName);
       this.pageForm = this.fb.group({
@@ -140,14 +144,17 @@ loadData(status: number) {
   this.sfm.pageNumber.setValue(this.pageNumber);
   this.sfm.pageSize.setValue(this.rows)
   this.sfm.excel.setValue('False');
+  this.loader.start();
   this.unitmasterService.getPages(this.searchForm.value)
+   .pipe(finalize(() => this.loader.stop()))
     .subscribe(response => {
       this.flag = status;
       this.dataSource = response.data;
       this.PageTotal = response.total;
       this.clear();
       if (response.total == 0) {
-          this.first = -1;
+          this.first = 0;
+          // this.first = -1;
         }
       // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
@@ -384,6 +391,7 @@ openModal() {
         // this.notificationDataSource.paginator = this.notificationPaginator;
       });
   }
+
   onPageChangeNotificationData(event: any) {
     if (event == undefined) {
 
@@ -804,9 +812,9 @@ this.sfman.keyword.setValue('');
 
 //#region Pagination 22.07.2025
 
-onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+// onChangePage(event: PaginatorState) {
+//     this.first = event.first ?? 0;
+//   }
   
 
   loadDataPagesToStatus(value: number) {

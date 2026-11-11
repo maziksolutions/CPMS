@@ -253,11 +253,12 @@ applyFilter() {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-     VesselName:item.vesselName, Name: item.inventoryName, Code: item.inventoryCode, MachinerySpare: item.macInventoryName,
+     VesselName:item.vesselName, Name: item.inventoryName, Code: item.inventoryCode, MachinerySpare: item.macInventoryName, LinkedVessels: item.linkedVessels,
        SpareAssembly: item.spareAssembly,ROB: item.rob,PositionName: item.positionName,PartNo: item.partNo, Critical: item.isCritical == true ? 'Yes' : 'No'
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Ship Spare', 'Ship Spare');
   }
+
 // onPageChange(event: any) {
 //     if (event == undefined) {
 
@@ -268,6 +269,7 @@ applyFilter() {
 //       this.loadData(this.flag);
 //     }
 //   }
+
   getLink(Id) {
  return `${btoa(Id)}`;
   }
