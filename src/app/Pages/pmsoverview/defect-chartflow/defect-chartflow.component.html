@@ -27,19 +27,22 @@
         <ul class="nav nav-tabs bg-white shadow rounded-3" id="myTab" role="tablist">
 
           <li class="nav-item" *ngIf="categoryrights?.viewRight">
-            <a class="nav-link" [class.active]="activeTab === 'tab1'" data-bs-toggle="tab" href="#tab1" role="tab">
+            <a class="nav-link" [class.active]="activeTab === 'tab1'" (click)="activeTab = 'tab1'" data-bs-toggle="tab"
+              href="#tab1" role="tab">
               Category Chart
             </a>
           </li>
 
           <li class="nav-item" *ngIf="reasonrights?.viewRight">
-            <a class="nav-link" [class.active]="activeTab === 'tab2'" data-bs-toggle="tab" href="#tab2" role="tab">
+            <a class="nav-link" [class.active]="activeTab === 'tab2'" (click)="activeTab = 'tab2'" data-bs-toggle="tab"
+              href="#tab2" role="tab">
               Reason Chart
             </a>
           </li>
 
           <li class="nav-item" *ngIf="trendrights?.viewRight">
-            <a class="nav-link" [class.active]="activeTab === 'tab3'" data-bs-toggle="tab" href="#tab3" role="tab">
+            <a class="nav-link" [class.active]="activeTab === 'tab3'" (click)="activeTab = 'tab3'" data-bs-toggle="tab"
+              href="#tab3" role="tab">
               Trend Chart
             </a>
           </li>
@@ -55,10 +58,9 @@
             <div class="d-flex mb-3 mt-3">
               <div class="col">
                 <h5 class="mb-0 text-primary position-relative">
-                  <span
-                    class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
-                    By
-                    Category</span>
+                  <span class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">
+                  Defect By Category
+                  </span>
                   <span
                     class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
 
@@ -141,7 +143,8 @@
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Reset"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-eraser" aria-hidden="true"></i>
                             Reset</button>
-                             <button class="btn btn-primary" (click)="generateCategoryChartPdf()"><i class="fas fa-file-pdf "></i></button>
+                          <button class="btn btn-primary" (click)="generateCategoryChartPdf()"><i
+                              class="fas fa-file-pdf "></i></button>
                         </div>
                       </div>
                       <!-- </div> -->
@@ -153,7 +156,7 @@
 
 
 
-            <p-table #dt1 [value]="datasource1" [rowHover]="true"  [scrollable]="true" scrollHeight="calc(100vh - 295px)"
+            <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)"
               dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
               <ng-template pTemplate="header">
@@ -225,11 +228,13 @@
                 <div class="col-lg-4">
                   <div class="card h-lg-100">
                     <div class="table-responsive scrollbar" style="height: 30rem;">
-                      <table id="summaryTable" class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                      <table id="summaryTable"
+                        class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
                         <thead>
                           <tr>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">{{this.textCategoryName}}</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">{{this.textCategoryName}}
+                            </th>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
                             <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
                           </tr>
@@ -317,7 +322,8 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                             (click)="clearSearchInputPieChart()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
                             Reset</button>
-                            <button class="btn btn-primary" (click)="generateReasonChartPdf()"><i class="fas fa-file-pdf "></i></button>
+                          <button class="btn btn-primary" (click)="generateReasonChartPdf()"><i
+                              class="fas fa-file-pdf "></i></button>
                         </div>
                       </div>
                     </form>
@@ -467,7 +473,8 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                             (click)="clearSearchInputPieChart1()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
                             Reset</button>
-                            <button class="btn btn-primary" (click)="generateTrendChartPdf()"><i class="fas fa-file-pdf "></i> </button>
+                          <button class="btn btn-primary" (click)="generateTrendChartPdf()"><i
+                              class="fas fa-file-pdf "></i> </button>
                         </div>
                       </div>
                     </form>
@@ -594,4 +601,88 @@
     </div>
   </div>
 
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" [ngClass]="{'show d-block': isPopupVisible}"
+  style="background: rgba(0,0,0,0.5);">
+
+  <div class="modal-dialog modal-dialog-scrollable" role="document" style="max-width: 95%;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Defect Details - {{ selectedCategory }}</h5>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-success btn-sm" (click)="exportToExcel()"
+            *ngIf="popupDefectData.length > 0"> <i class="fa fa-file-excel"></i>&nbsp; Export to Excel
+          </button>
+
+          <button type="button" class="btn-close" aria-label="Close" (click)="closePopup()"></button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="table-responsive" style="max-height: 60vh; overflow-y: auto;">
+          <table class="table table-bordered table-striped table-hover text-nowrap" *ngIf="popupDefectData.length > 0">
+            <thead style="background-color: #c0c2c4; color: #303030; position: sticky; top: 0; ">
+              <tr>
+                <th style="width: 140px;">Vessel Name</th>
+                <th style="width: 220px;">Defect Number</th>
+                <th style="width: 130px;">Status</th>
+                <th style="width: 220px;">Defect Category</th>
+                <th style="width: 180px;">Defect Classification</th>
+                <th style="width: 150px;">Reason/Cause</th>
+                <th style="width: 180px;">Ship Component</th>
+                <th style="width: 220px;">Description</th>
+                <th style="width: 150px;">Identified Date</th>
+                <th style="width: 150px;">Target Date</th>
+                <th style="width: 150px;">Rectified Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of popupDefectData">
+                <td>{{ item.vesselName }}</td>
+                <td>
+                  {{ item.reference }}
+                </td>
+                <td>{{ item.status }}</td>
+                <td>
+                  <div class="text-truncate" [pTooltip]="item.defectCategory" tooltipPosition="top"
+                    style="cursor: pointer;">
+                    {{ item.defectCategory }}
+                  </div>
+                </td>
+                <td>{{ item.defectClassification }}</td>
+                <td>{{ item.reasonCause }}</td>
+                <td>
+                  <div class="text-truncate" [pTooltip]="item.shipComponent" tooltipPosition="top"
+                    style="cursor: pointer;">
+                    {{ item.shipComponent }}
+                  </div>
+                </td>
+                <td>
+                  <div class="text-truncate" [pTooltip]="item.bdd" tooltipPosition="top" style="cursor: pointer;">
+                    {{ item.bdd }}
+                  </div>
+                </td>
+                <td>{{ item.identifiedDate | date:'dd-MMM-yyyy' }}</td>
+                <td>{{ item.targetDate | date:'dd-MMM-yyyy' }}</td>
+                <td>{{ item.rectifiedDate | date:'dd-MMM-yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div *ngIf="popupDefectData.length === 0" class="alert alert-warning mt-3">
+          No records found for {{ selectedCategory }}.
+        </div>
+
+      </div>
+      <div class="modal-footer d-flex align-items-center">
+        <span class="fw-bold text-muted" *ngIf="popupDefectData.length > 0">
+          Total Records: {{ totalDefectCount }}
+        </span>
+        <span *ngIf="popupDefectData.length === 0"></span>
+      </div>
+    </div>
+  </div>
 </div>

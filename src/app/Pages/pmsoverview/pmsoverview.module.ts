@@ -75,6 +75,7 @@ import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview
 import { SidebarModule } from 'primeng/sidebar';
 import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
 import { PaginationModule } from '../common/pagination/pagination.module';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -159,7 +160,7 @@ import { PaginationModule } from '../common/pagination/pagination.module';
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
-    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),
+    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),ProgressSpinnerModule
   ],
   providers: [
     SideNavService,

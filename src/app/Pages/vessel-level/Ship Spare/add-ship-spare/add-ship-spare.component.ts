@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs';
+import { PageChangeEvent } from 'src/app/Pages/common/pagination/table-paginator/table-paginator.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
 import { LibraryService } from 'src/app/services/library.service';
@@ -25,6 +27,7 @@ isMultiSelectDisable: boolean;spareName:string;VesselName:string;pkey: number = 
 IsChildSpareDisable: boolean;otherfrm: FormGroup;rights: RightsModel;inventoryName:string;spareMachineries:any[];
 selected: any[];priorities:any[];positions:any[];categories:any[];Hazardoustoggle: boolean = false;Inactivetoggle: boolean = false;componentSearchForm: FormGroup;rows: number = 200;page: number = 1;pageNumber: number = 0;dataSource:any[];Assettoggle:boolean=false;
 Instrumenttoggle: boolean = false;AutoReOrder: boolean = false;OwnerEssential: boolean = false;componentPageTotal:number=0;
+componentRows: number = 200; componentPageNumber: number = 0; firstComponent: number = 0;
 
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typeservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,private loader: NgxUiLoaderService,) { }
 
@@ -42,7 +45,7 @@ $('#shipSpare').addClass('active');
 this.shipSpareForm = this.fb.group({
       shipSpareId: [0],
       vesselId: [this.VesselId],
-      macSpareId: [0,, [Validators.required]],
+      macSpareId: [0, [Validators.required]],  
       spareId: [''],
       inventoryCode: [''],
       inventoryName: ['', [Validators.required]],
@@ -86,7 +89,7 @@ this.shipSpareForm = this.fb.group({
     });
 this.componentSearchForm = this.fb.group({
       pageNumber: [''],
-      pageSize: [this.rows],
+      pageSize: [this.componentRows],
       status: ['0'],
       keyword: [''],
       shipSpareId: [this.ShipSpareId],
@@ -185,6 +188,8 @@ this.loadCategory();
 this.loadPosition();
 }
 if(tab=='tab2'){
+  this.componentPageNumber = 0;
+  this.firstComponent = 0;
   this.loadSpareComponent();
 }
 }
@@ -268,17 +273,23 @@ this.vesselLevelService.GetShipSparebyid(id)
     this.loader.stop();
   }
   loadLibSpares() {
-    this.machineryService.getSpareMachineriess(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.spareMachineries = response.data;
-        } else {
-          this.spareMachineries = [];
-        }
-      },
-        (error) => {
+    this.loader.start('libSpares');
+    this.machineryService
+      .getSpareMachineriess(0)
+      .pipe(finalize(() => this.loader.stop('libSpares')))
+      .subscribe({
+        next: (response) => {
+          if (response.status) {
+            this.spareMachineries = response.data;
+          } else {
+            this.spareMachineries = [];
+          }
+        },
+        error: (error) => {
           console.log(error);
-        })
+          this.spareMachineries = [];
+        },
+      });
   }
    fillSpareCode(id){
 this.machineryService.GetSpareMachineryById(id)
@@ -344,17 +355,27 @@ searchSpareAssembly($event: any) {
 
 
  loadSpareComponent() {
-    this.cfm.pageNumber.setValue(this.pageNumber);
-    this.cfm.pageSize.setValue(this.rows);
+    this.cfm.pageNumber.setValue(this.componentPageNumber);
+    this.cfm.pageSize.setValue(this.componentRows);
     this.cfm.shipSpareId.setValue(this.ShipSpareId);
     this.cfm.vesselId.setValue(this.VesselId);
+    this.loader.start('spareComp');
     this.vesselLevelService.GetShipComponentSpareLink(this.componentSearchForm.getRawValue())
-      .subscribe(response => {
-        // this.inventoryName = this.fm.inventoryName.value;
+    .pipe(finalize(() => this.loader.stop('spareComp')))
+     .subscribe({
+      next: (response) => {
         this.dataSource = response.data;
         this.componentPageTotal = response.total;
-      });
-  }
+        if (response.total == 0) {
+          this.firstComponent = 0;
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.componentPageTotal = 0;
+      }
+    });
+}
 ComponentfilteredData() {
     this.page = 1; this.pageNumber = 0;
     this.loadSpareComponent();
@@ -363,17 +384,25 @@ ComponentfilteredData() {
     this.cfm.keyword.setValue('');
     this.ComponentfilteredData()
   }
-    onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadSpareComponent();
-    }
-  }
+  onPageChangeComponent(event: PageChangeEvent) {
+  if (event == undefined) return;
+  this.firstComponent = event.first;
+  this.componentRows = event.rows;
+  this.componentPageNumber = event.page;
+  this.loadSpareComponent();
+}
+  
+  //   onPageChange(event: any) {
+  //   if (event == undefined) {
 
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadSpareComponent();
+  //   }
+  // }
 
 //#endregion
   onSubmitOther(form: any) {
