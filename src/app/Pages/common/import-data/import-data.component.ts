@@ -416,6 +416,31 @@ if(response.data.length >0)
         this.swal.error('Import Failed: ' + error.message);
       });
     }
+      else if (this.config.data.tablename == "tblDefect") {
+      this.unitmasterService.ImportDefects(formData).subscribe(response => {
+        const contentType = response.headers.get('content-type');
+        if (contentType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+
+          const blob = new Blob([response.body], { type: contentType });
+          const url = window.URL.createObjectURL(blob);
+
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = 'Invalid_Items_Report.xlsx';
+          anchor.click();
+
+          window.URL.revokeObjectURL(url);
+          this.swal.info('Data processed. An Excel file containing the invalid records and missing details has been downloaded.');
+          this.dialogRef.close('success');
+
+        } else {
+          this.swal.success('The data has been imported successfully to the selected vessels.');
+          this.dialogRef.close('success');
+        }
+      }, error => {
+        this.swal.error('Import Failed: ' + error.message);
+      });
+    }
 
    else if (this.config.data.importType === "LastDoneDate") {
 

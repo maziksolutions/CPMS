@@ -27,6 +27,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
+import { RouteService } from 'src/app/services/route.service';
 
 interface EventGroupMeta {
   type: string;
@@ -195,7 +196,7 @@ significantOverdueDefectCount: number = 0;
 significantOpenDefect: number = 0;
   significantCloseDefectCount: number = 0; significantCompletedDefectCount: number = 0; totalsignificantDefectCount: number = 0;
 
-  constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+  constructor(private activeRoute: RouteService, private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
     // this.setTimeout();
@@ -297,10 +298,23 @@ significantOpenDefect: number = 0;
     this.loadPriority();
            this.defectForm.controls.defectStatus.setValue('All');
     this.defectForm.controls.dueStatus.setValue('All');
-    this.defectForm.controls.significant.setValue('All');
-    this.loadDefectData(0);
+    this.defectForm.controls.significant.setValue('All'); 
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
+
+
+     this.activeRoute.getVessel().subscribe(vesselId => {
+      if (this.targetLoc != 'Vessel' && vesselId) {
+
+        this.VesselId = vesselId;
+
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.defectForm.controls.vesselId.setValue(vesselId);
+
+        // Reload only required data
+        this.loadDefectData(0);
+      }
+    });
  
   }
 
@@ -907,7 +921,7 @@ this.significantOverdueDefectCount = response.total.significantOverdueDefectCoun
         if (response.data.length == 0)
           this.swal.info('No data to Export');
         else
-          debugger
+          
           this.exportAsXLSXSEP(JSON.parse(JSON.stringify(response.data)));
       });
   }
@@ -1338,8 +1352,6 @@ this.significantOverdueDefectCount = response.total.significantOverdueDefectCoun
     this.sfm.pageSize.setValue(this.rowsDefectPostpone)
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    
-    debugger
 
     if (this.PaginationDefectPO == 'Yes') {
       this.sfm.excel.setValue('True');

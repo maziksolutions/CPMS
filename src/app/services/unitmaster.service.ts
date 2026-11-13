@@ -19,6 +19,7 @@ const httpOptions = {
 export class UnitmasterService {
   baseUrl = environment.apiurl;
   private linkurl = this.baseUrl + 'unit/';  private linkurl1 = this.baseUrl + 'ImportExcel/';
+  private templateurl = this.baseUrl + 'templateLibrary/'; 
   constructor(private httpClient: HttpClient) { }
 //#region Unit Master
 
@@ -711,8 +712,15 @@ UnArchiveDefectChartConfiguration(defectType: any[]): Observable < string > {
 //#endregion
 
 
+getTemplates(): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.templateurl}GetActiveTemplates`, httpOptions);
+}
 
-
+ImportDefects(formData: any): Observable<any> {
+  return this.httpClient.post(this.linkurl + 'ImportDefects', formData, {
+    responseType: 'blob' as 'json', observe: 'response' })
+   .pipe(catchError(this.handleError));
+}
 
 
 

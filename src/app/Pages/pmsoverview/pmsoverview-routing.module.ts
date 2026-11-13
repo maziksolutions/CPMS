@@ -44,12 +44,12 @@ const routes: Routes = [
       { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent, canActivate: [Guard] },
       { path: 'completedMaintenances', component: CompletedMaintenanceCentralComponent, canActivate: [Guard] },
       { path: 'maintenanceForecast', component: MaintenanceForecastComponent, canActivate: [Guard] },
-      { path: 'defect/:id', component: DefectComponent, canActivate: [Guard] },
+      { path: 'defect/:id/:isSEP', component: DefectComponent, canActivate: [Guard] },
       { path: 'FileExplorer', component: FileExplorerComponent, canActivate: [Guard] },
       { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent, canActivate: [Guard] },
       { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent, canActivate: [Guard] },
       { path: 'pmsOverview', component: PmsOverviewComponent, canActivate: [Guard] },
-      { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent, canActivate: [Guard] },
+      { path: 'addDefectManagement/:id/:vesselId/:isSEP', component: AddDefectManagementComponent, canActivate: [Guard] },
       { path: 'certificateExplorer/:id', component: CertificateExplorerComponent, canActivate: [Guard] },
       { path: 'certificateDetail/:id', component: CertificateDetailComponent, canActivate: [Guard] },
       { path: 'dashboard', component: DashboardComponent, canActivate: [Guard] },
@@ -71,7 +71,7 @@ const routes: Routes = [
       { path: 'maintenanceForecastCentral', component: MaintenanceForecastCentralComponent, canActivate: [Guard] },
       { path: 'jobCompletionCentral/:shipComponentJobLinkId/:id', component: JobCompletionCentralComponent, canActivate: [Guard] },
       { path: 'PMSOverviewCentral', component: PMSOverviewCentralComponent, canActivate: [Guard] },
-      
+       { path: 'maintenenceHistory', component: CompletedMaintenancesComponent, canActivate: [Guard] },
     ]
   }
 ];

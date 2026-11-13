@@ -76,6 +76,7 @@ import { SidebarModule } from 'primeng/sidebar';
 import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
 import { PaginationModule } from '../common/pagination/pagination.module';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { OverlayPanelModule } from "primeng/overlaypanel";
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -160,7 +161,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
-    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),ProgressSpinnerModule
+    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),ProgressSpinnerModule,OverlayPanelModule
   ],
   providers: [
     SideNavService,

@@ -61,6 +61,8 @@ export class SepAddComponent implements OnInit {
   isSignificant: boolean;
   isCritical: any;
   maxTargetDate: any;
+  isIdentifiedDisabled: boolean;
+  isTargetDisabled: boolean;
 
 
 
@@ -273,6 +275,15 @@ if(this.targetLoc=='Vessel'){
     // this.CheckStatus();
     $("#btnBack").attr("disabled", false);
 
+
+if(this.isIdentifiedDisabled==true){
+ $("#identified").attr("disabled", true);
+}
+if(this.isTargetDisabled==true){
+$("#target").attr("disabled", true);
+}
+
+
     if(this.DefectId>0){
     $("#vesselIdd").attr("disabled", true);
   }
@@ -373,6 +384,18 @@ fillTargetDate() {
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
+
+        if(response.data.defectId>0 && response.data.identifiedDate!=null){
+            $("#identified").attr("disabled", true);
+            this.isIdentifiedDisabled=true;
+          }
+          if(response.data.defectId>0 && response.data.targetDate!=null){
+            $("#target").attr("disabled", true);
+            this.isTargetDisabled=true;
+          }
+
+
+
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
           this.defectStatus = response.data.defectStatus;
@@ -540,11 +563,11 @@ this.shipmasterService.DefectStatusOpen(id)
   this.submitIdentifiedDate= moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
 //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-if(this.dfm.targetDate.value>this.submitIdentifiedDate)
-  {
-this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
-return;
-}
+// if(this.dfm.targetDate.value>this.submitIdentifiedDate)
+//   {
+// this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
+// return;
+// }
 // alert(this.dfm.targetDate.value)
 // alert(this.dfm.identifiedDate.value)
 if(this.dfm.targetDate.value<this.dfm.identifiedDate.value)

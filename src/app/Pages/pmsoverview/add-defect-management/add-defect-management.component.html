@@ -46,10 +46,16 @@
             <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
             <button
-              *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
+              *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.isSEP=='false'   && this.targetLoc=='Office' && this.sepValid === true"
               type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
               aria-label="" pTooltip="Move to SEP" tooltipPosition="bottom" (click)="ChangeToSEP()"><i
                 class="fas fa-sign-out-alt"></i></button>
+
+
+                <button
+          *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.isSEP=='true'  && this.targetLoc=='Office' && this.sepValid === true"
+          type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Move to Defect" tooltipPosition="bottom"
+          aria-label="" pTooltip="Move to Defect" tooltipPosition="bottom" (click)="ChangeToDefect()"><i class="fas fa-sign-out-alt"></i></button>
 
 
             <button
@@ -90,7 +96,7 @@
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()">
             <i class="fas fa-plus-square text-white"></i></a> -->
 
-            <div class="dropdown" *ngIf="rights.ammendRight && this.DefectId > 0 && isAddReqButton">
+            <div class="dropdown" *ngIf="rights?.ammendRight && this.DefectId > 0 && isAddReqButton">
               <a class="btn btn-primary" type="button" id="dropdownMenuButton" pTooltip="Add Requisition"
                 tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-plus-square text-white"></i>
@@ -102,7 +108,7 @@
               </ul>
             </div>
             <button type="button" id="btnBack" class="btn btn-secondary ms-1" data-bs-toggle="tooltip"
-              [routerLink]="['/pmsOverview/defect/'+getLink(DefectId)]" data-bs-placement="top"
+              [routerLink]="['/pmsOverview/defect/'+getLink(DefectId)+'/'+getLink(this.isSEP.toString()) ]" data-bs-placement="top"
               pTooltip="Go to defect list" tooltipPosition="bottom" aria-label=""
               style="line-height: 1rem; font-size: 1rem"><i class="fas fa-arrow-left"></i></button>
 
@@ -311,14 +317,14 @@
           <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Identified Date</h6>
             <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" (change)="fillTargetDate()" placeholder=""
+              <input type="date" id="identified" class="form-control form-small identified" (change)="fillTargetDate()" placeholder=""
                 formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
             </fieldset>
           </div>
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-1">Target Date</h6>
             <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate"
+              <input type="date" id="target" class="form-control form-small" placeholder="" formControlName="targetDate"
                 [max]="maxTargetDate | date:'yyyy-MM-dd'" onkeydown="return false;">
             </fieldset>
           </div>
@@ -449,7 +455,7 @@
       <div class="row mb-2">
         <div class="d-flex justify-content-left align-items-center">
           <h6 class="text-900 mb-0 me-2">Linked Requisition Details </h6>
-          <a *ngIf="rights.ammendRight && isAddReqButton && DefectId > 0" class="btn btn-primary" type="button"
+          <a *ngIf="rights?.ammendRight && isAddReqButton && DefectId > 0" class="btn btn-primary" type="button"
             pTooltip="Linked Requisition" tooltipPosition="top" style="padding: 0.0rem 0.099rem !important;"
             (click)="showRequisitions()">
             <i class="fas fa-plus-square text-white"></i>
@@ -523,7 +529,7 @@
             <ng-template pTemplate="body" let-data let-i="rowIndex">
               <tr [pReorderableRow]="i">
                 <td style="min-width: 200px; max-width: 400px;">
-                  <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
+                  <a *ngIf="rights?.ammendRight" [ngClass]="{'red': data.isDeleted}"
                     (click)="editRequisition(data.requisitionId)" type="button" pTooltip="{{data.documentHeader}}"
                     tooltipPosition="left">
                     <span [innerHTML]="data.documentHeader"></span>
@@ -666,7 +672,7 @@
                                   </li>
 
                                   <li
-                                    *ngIf="this.CommentEditButton==true && (item.userId==userId ||  rights.editDefectComment == true)"
+                                    *ngIf="this.CommentEditButton==true && (item.userId==userId ||  rights?.editDefectComment == true)"
                                     class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip"
                                       href="javascript:void(0)" pTooltip="Edit"
                                       (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)"
@@ -1675,7 +1681,7 @@
       <div class="col-lg mb-3">
         <div style="display: flex; align-items: center; gap: 10px;">
           <h6 class="text-900 mb-0" style="white-space: nowrap;">Type</h6>
-          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights.ammendRight">
+          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights?.ammendRight">
             <select class="form-control form-small form-select" [(ngModel)]="projectNameCodeId"
               (change)="selectProjectCode()" required>
               <option [value]="null" disabled>Select Type</option>
@@ -1698,7 +1704,7 @@
       <div class="col-lg mb-3">
         <div style="display: flex; align-items: center; gap: 10px;">
           <h6 class="text-900 mb-0" style="white-space: nowrap;">Category</h6>
-          <fieldset class="form-group mb-0" [disabled]="!rights.ammendRight">
+          <fieldset class="form-group mb-0" [disabled]="!rights?.ammendRight">
             <select class="form-control form-small form-select" [(ngModel)]="orderTypeId" (change)="LoadheadorderType()"
               required>
               <option value="0" selected disabled>Select Order</option>
