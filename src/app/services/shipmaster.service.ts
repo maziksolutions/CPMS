@@ -1878,5 +1878,113 @@ importExcelPreview(formData: FormData): Observable<any> {
 getFleetaccess(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getFleetaccess/${status}`, httpOptions);
   }
+      MaintenanceHistorySearchV1(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySPV1?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&ClosedAsOverdue=${formData.closedAsOverdue}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}&Excel=${formData.excel}&UnPlanned=${formData.unPlanned}&Breakdown=${formData.breakdown}&historyAttachments=${formData.historyAttachments}`, httpOptions);
+  }
+
+   GetattachmentByOperationalProcedure(tablePkeyIds: string): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}GetAttachmentsByTablePkeyIds?tablePkeyIds=${tablePkeyIds}`);
+  }
+
+   GetJobMaintenanceHistory(filter: any): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}GetJobMaintenanceHistory`, {
+      ...httpOptions,
+      params: filter
+    });
+  }
+
+   downloadWorkorderReport(WorkOrderId: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}download-workorder-report/${WorkOrderId}`, {
+      responseType: 'blob'
+    });
+  }
+
+  archivePostponeDefect(defectPostponeId: number) {
+    return this.httpClient.post(`${this.linkurl}archivePostponeDefect?defectPostponeId=${defectPostponeId}`, httpOptions);
+  }
+
+  extendDefectPostponeDate(data: any): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'extendDefectPostponeDate', data)
+      .pipe(catchError(this.handleError));
+  }
+
+   getGuaranteeDefectClaimList(formData: any): Observable<any> {
+    formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any>(this.linkurl + 'GuaranteeDefectClaimPaginate', { params: formData })
+      .pipe(catchError(this.handleError));
+  }
+ DefectSideSearch(filterData: any): Observable<any> {
+  const vesselId =
+    environment.location === 'Vessel'
+      ? environment.vesselId
+      : (filterData.vesselId ?? '');
+
+  let params = new HttpParams()
+    .set('VesselIds', vesselId)
+    .set('FleetId', filterData.fleetId ?? '')
+    .set('DefectClassificationId', filterData.defectClassificationId ?? '')
+    .set('ReasonId', filterData.reasonId ?? '')
+    .set('DefectCategoryId', filterData.defectCategoryId ?? '')
+    .set('DefectTypeId', filterData.defectTypeId ?? '')
+    .set('PageNumber', filterData.pageNumber ?? 1)
+    .set('PageSize', filterData.pageSize ?? 10)
+    .set('Excel', filterData.excel ?? 'False')
+    .set('DefectStatus', filterData.defectStatus ?? '')
+    .set('DueStatus', filterData.dueStatus ?? '')
+    .set('Type', filterData.type ?? 'Defect')
+    .set('Significant', filterData.significant ?? '')
+    .set('Status', filterData.status ?? filterData.Status ?? '')
+    .set('KeyWord', filterData.keyword ?? filterData.KeyWord ?? '')
+    .set('FilterType', filterData.filterType ?? filterData.FilterType ?? '')
+    .set('IsGC', filterData.IsGC ?? 'False')
+    .set('IsVIRLinked', filterData.isVIRLinked == null ? 'False' : filterData.isVIRLinked.toString())
+    .set('TemplateId', filterData.templateId ?? '');
+  
+    if (filterData.fromDate) {
+    params = params.set('FromDate', filterData.fromDate);
+    }
+
+  
+    if (filterData.toDate) {
+    params = params.set('ToDate', filterData.toDate);
+  }
+
+  return this.httpClient.get<any>(
+    `${this.linkurl}DefectSideSearch`,
+    {
+      ...httpOptions,
+      params: params
+    }
+  );
+}
+ GetCompletedWorkOrderListV1(formData): Observable<any> {
+
+  const vesselId = environment.location === 'Vessel'
+    ? environment.vesselId
+    : formData.vesselId;
+
+  const params = new HttpParams()
+    .set('PageNumber', String(formData.pageNumber).trim())
+    .set('FromDate', formData.fromDate || '')
+    .set('ToDate', formData.toDate || '')
+    .set('PageSize', String(formData.pageSize))
+    .set('Status', String(formData.status))
+    .set('Type', formData.type || 'All')
+    .set('KeyWord', formData.keyword || '')
+    .set('VesselId', vesselId || '0')
+    .set('FleetId', String(formData.fleetId))
+    .set('Excel', String(formData.excel))
+    .set('SortField', formData.sortField || '')
+    .set('SortOrder', formData.sortOrder || 'asc');
+
+  return this.httpClient.get<any>(
+    `${this.linkurl}CompletedWorkOrderListBySPV1`,
+    {
+      ...httpOptions,
+      params: params
+    }
+  );
+}
   //#endregion
 }

@@ -69,7 +69,8 @@ export class AddDefectManagementComponent implements OnInit {
     { id: 1, name: 'Service Requisition' },
   ]
   defectClassification: any;
-
+isIdentifiedDisabled:boolean=false;isTargetDisabled:boolean=false;
+  isSEP: string;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService,
     private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService,
     private shipmasterService: ShipmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,
@@ -90,6 +91,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.workflow = environment.workflow;
     this.targetVesselId = environment.vesselId;
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.isSEP = atob(this.route.snapshot.paramMap.get('isSEP')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     this.currentDate = moment(new Date()).format('YYYY-MM-DDTHH:mm');
     //localStorage.setItem('Def', 'True');
@@ -283,6 +285,12 @@ export class AddDefectManagementComponent implements OnInit {
     $("#btnSend").attr("disabled", false);
     $("#remarks").attr("disabled", false);
 
+if(this.isIdentifiedDisabled==true){
+ $("#identified").attr("disabled", true);
+}
+if(this.isTargetDisabled==true){
+$("#target").attr("disabled", true);
+}
     if (this.DefectId > 0) {
       $("#vesselIdd").attr("disabled", true);
     }
@@ -314,6 +322,14 @@ export class AddDefectManagementComponent implements OnInit {
         this.maxTargetDate = new Date(identifiedDate); // create a copy
         this.maxTargetDate.setDate(this.maxTargetDate.getDate() + 1826);
         this.targetDate.setDate(new Date(this.targetDate.getDate() + 365));
+        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
+      }
+
+      else if (this.defectClassification[0]?.defectClassification.includes('Guarantee Claim')) {
+        const identifiedDate = new Date(this.dfm.identifiedDate.value);
+        this.maxTargetDate = new Date(identifiedDate); // create a copy
+        this.maxTargetDate.setDate(this.maxTargetDate.getDate() + 180);
+        this.targetDate.setDate(new Date(this.targetDate.getDate() + 180));
         this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
       }
 
@@ -379,6 +395,14 @@ export class AddDefectManagementComponent implements OnInit {
           this.defectData = response.data;
           this.shipCompId = response.data.shipComponentId;
           this.defectForm.patchValue(response.data);
+          if(response.data.defectId>0 && response.data.identifiedDate!=null){
+            $("#identified").attr("disabled", true);
+            this.isIdentifiedDisabled=true;
+          }
+          if(response.data.defectId>0 && response.data.targetDate!=null){
+            $("#target").attr("disabled", true);
+            this.isTargetDisabled=true;
+          }
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
           this.defectStatus = response.data.defectStatus;
@@ -570,10 +594,10 @@ export class AddDefectManagementComponent implements OnInit {
     this.submitIdentifiedDate = moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
     //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-    if (this.dfm.targetDate.value > this.submitIdentifiedDate && this.isPostponeDefect == null) {
-      this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
-      return;
-    }
+    // if (this.dfm.targetDate.value > this.submitIdentifiedDate && this.isPostponeDefect == null) {
+    //   this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
+    //   return;
+    // }
     // alert(this.dfm.targetDate.value)
     // alert(this.dfm.identifiedDate.value)
     if (this.dfm.targetDate.value < this.dfm.identifiedDate.value) {
@@ -909,6 +933,9 @@ export class AddDefectManagementComponent implements OnInit {
             $('#remarks123').val('');
           })
         }
+        else {
+          this.swal.info('You cannot close this defect. A postpone request is currently in-progress. Please approve or reject it first.');
+        }
       })
     } else {
       $("#CloseDefectModal").modal('show');
@@ -1209,7 +1236,7 @@ export class AddDefectManagementComponent implements OnInit {
 
   CheckCategory() {
     var categoryId = this.defectForm.controls.defectCategoryId.value;
-    this.filterddefects = this.defects.filter(x => x.categoryId == categoryId);
+    this.filterddefects = this.defects?.filter(x => x.categoryId == categoryId);
     // this.defects.filter(x => x.categoryId == categoryId)
     // console.log(this.defects)
     if (categoryId > 0 && this.categories != null) {
@@ -1775,7 +1802,35 @@ export class AddDefectManagementComponent implements OnInit {
       this.FileName = "Choose file";
     }
   }
+ChangeToDefect() {
+  var message = ""
+  var title = "";
 
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+  message = "Defect has been changed to SEP.";
+  title = "Do you want to change this SEP as Defect.?"
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.sepToDefect(this.DefectId).subscribe(result => {         
+          this.swal.success(message);
+          this.router.navigate(['/pmsOverview/defect/' + this.getLink(0)+'/' + this.getLink(this.isSEP.toString())]); 
+        })
+      }
+    }) 
+
+}
 
   ChangeToSEP() {
     var message = ""
@@ -1800,7 +1855,7 @@ export class AddDefectManagementComponent implements OnInit {
       if (result.value) {
         this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {
           this.swal.success(message);
-          this.router.navigate(['/pmsOverview/defect/' + this.getLink(0)]);
+          this.router.navigate(['/pmsOverview/defect/' + this.getLink(0)+'/' + this.getLink(this.isSEP.toString())]);
         })
       }
     })
@@ -1922,9 +1977,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.reqService.getRequisitionByDefectId(id).subscribe({
       next: (res) => {
         if (res.status === true) {
-          debugger
           res.data.forEach(i => {
-            debugger
             if (i.recDate)
               i.recDate = new Date(i.recDate)
             if (i.reqApproveDate)
@@ -2006,7 +2059,6 @@ export class AddDefectManagementComponent implements OnInit {
       this.reqService.addRequisitionByDefect(data).subscribe({
         next: (res) => {
           if (res.status === true) {
-            debugger
             if (this.targetLoc === 'Office') {
               const requisitionId = btoa(res.data);
               const baseUrl = environment.purl;
@@ -2026,7 +2078,7 @@ export class AddDefectManagementComponent implements OnInit {
       this.swal.error('Defect item not found...')
     }
   }
-
+  //#endregion  
 getMaxDate(item: any): string {
   if (!item || !item.targetDate) return '';
   let limitDate = new Date();
@@ -2049,7 +2101,4 @@ getMaxDate(item: any): string {
 
   return `${yyyy}-${mm}-${dd}`;
 }
-
-
-  //#endregion  
 }

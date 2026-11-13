@@ -4,9 +4,9 @@
   <div class="position-relative">
     <div class="row">
       <div class="col-lg-3">
-        <h5 class="mb-0 ">Defect Management</h5>
-        <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
-        <span class="btn-sm p-0">Defect Management</span>
+        <h5 class="mb-0">{{ isSEP ? 'SEP Management' : 'Defect Management' }}</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold"> PMS<span class="fas fa-chevron-right ms-1 fs--2"></span> </span>
+        <span class="btn-sm p-0"> {{ isSEP ? 'SEP Management' : 'Defect Management' }}</span>
       </div>
     </div>
     <div class="row">
@@ -91,25 +91,17 @@
   </div>
 </div>
 
-
-
-
-
-
-
-
 <div class="card mb-2 bg-light">
   <div class="card-body">
     <div class="tab-content">
       <div class="tab-pane preview-tab-pane active" role="tabpanel">
         <ul class="nav nav-tabs" id="myTab" role="tablist">
           <li class="nav-item"><a class="nav-link active" id="tablink1" (click)="tabSelect('tab5')" data-bs-toggle="tab"
-              href="#tab5" role="tab" aria-selected="true">Defects <span *ngIf="this.PageTotalDefect>0"
-                pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
+              href="#tab5" role="tab" aria-selected="true">Defects</a></li>
+          <li class="nav-item"><a class="nav-link" id="tablink7" (click)="tabSelect('tab7')" data-bs-toggle="tab"
+              href="#tab7" role="tab" aria-selected="false">Guarantee Claim Defect</a></li>
           <li class="nav-item"><a class="nav-link" id="tablink6" (click)="tabSelect('tab6')" data-bs-toggle="tab"
               href="#tab6" role="tab" aria-selected="false">Postpone Defects</a></li>
-               <li class="nav-item"><a class="nav-link" id="tablink7" (click)="tabSelect('tab7')" data-bs-toggle="tab"
-              href="#tab7" role="tab" aria-selected="false">Guarantee Claim Defect</a></li>
         </ul>
         <div class="tab-content border-top py-3" id="myTabContent">
 
@@ -123,28 +115,37 @@
                       <form [formGroup]="defectForm">
 
                         <select class="form-control form-small form-select m-r-5" formControlName="significant"
-                          (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="Significant">Significant</option>
                           <option value="Critical">Critical</option>
                           <option value="Both">Both</option>
                         </select>
 
-                        <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
+                        <!-- <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
                           (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="Open">Open</option>
                           <option value="Closed">Closed</option>
                           <option value="Completed">Completed</option>
-                        </select>
+                        </select> -->
+
+                        <p-multiSelect [options]="defectStatusOptions || []" formControlName="defectStatusType"
+                          optionLabel="label" optionValue="value" placeholder="Select Status"
+                          defaultLabel="Select Status" selectedItemsLabel="{0} selected" [showToggleAll]="false"
+                          [filter]="false" appendTo="body" (onChange)="SearchSubmit()"
+                          styleClass="form-small m-r-5 custom-p-multiselect" [style]="{'width': '260px'}">
+                        </p-multiSelect>
+
+
                         <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
-                          (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="OverDue">OverDue</option>
                           <option value="Not OverDue">Not OverDue</option>
                         </select>
                         <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
-                          (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="0">Active Data</option>
                           <option value="1">Archive Data</option>
                           <option value="2">All Data</option>
@@ -152,19 +153,17 @@
                         <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
 
                         <input type="text" class="form-control form-small" formControlName="keyword"
-                          (keydown.enter)="applyFilterDefect()" placeholder="Search"
+                          (keydown.enter)="SearchSubmit()" placeholder="Search"
                           style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
                         <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
-                          (click)="applyFilterDefect()"
-                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                          data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                          (click)="SearchSubmit()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                          type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
                             class="fa fa-search" aria-hidden="true"></i></button>
 
 
                         <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
                           data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                          (click)="clearSearchInputDefect()" aria-label=""><i
-                            class="fa fa-solid fa-eraser"></i></button>
+                          (click)="SearchReset()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                         <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)"
                           (click)="openModalPostponeDefect()" pTooltip="Postpone Defect" tooltipPosition="bottom"
                           type="button" data-bs-toggle="modal" aria-expanded="false"><i
@@ -192,16 +191,22 @@
 
                         <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
                           data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                          (click)="generateExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+                          (click)="SearchSubmit(true)" aria-label=""><i class="fas fa-file-excel"></i></a>
 
-<a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
-           (click)="showDialog()"><i class="fas fa-columns"></i></a>
+                        <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
+                          (click)="showDialog()"><i class="fas fa-columns"></i></a>
 
 
                         <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"
                           data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true"
                           aria-controls="collapseTile" pTooltip="Defect Statistics" tooltipPosition="bottom"><i
                             class="fas fa-chart-line"></i></button>
+                        <a class="btn btn-primary form-small m-r-3" (click)="openModal()" pTooltip="Import data"
+                          tooltipPosition="bottom"><i class="fas fa-file-download "></i></a>
+                        <a pTooltip="Export Defect Sheet" tooltipPosition="bottom" class="btn btn-primary form-small"
+                          type="button" id="" data-bs-toggle="" data-boundary="viewport" aria-haspopup="true"
+                          aria-expanded="false" (click)="exportLoadSheet()"><i class="fas fa-file-export text-white"
+                            aria-hidden="true"></i></a>
                         <!-- <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
                               aria-label=""><i
                                  class="fas fa-eye-slash"></i></a>
@@ -261,7 +266,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{openDefectCount}}</span> &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
                               style="font-size: 10px !important;">Closed: {{closeDefectCount}}</span>
@@ -286,7 +291,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{criticalOpenDefect}}</span>
                             &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
@@ -313,7 +318,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{significantOpenDefect}}</span>
                             &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
@@ -341,7 +346,8 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 10px !important; "> Critical:
+                            <span class="badge rounded-pill badge-soft-danger fw-normal"
+                              style="font-size: 10px !important; "> Critical:
                               {{criticalOverdueDefectCount}}</span> &nbsp;
 
                             <span class="badge rounded-pill badge-soft-danger fw-normal float-end"
@@ -358,13 +364,13 @@
 
 
             <p-table #tblDefect [value]="dataSourceDefect" [rowHover]="true" [scrollable]="true"
-              scrollHeight="calc(100vh - 200px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
+              scrollHeight="calc(100vh - 355px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               [(selection)]="selectionDefect">
 
               <ng-template pTemplate="header">
                 <tr>
-                  <th style="min-width:120px !important;" rowspan="2">
+                  <th style="min-width:140px !important;" rowspan="2">
                     <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                   </th>
 
@@ -391,14 +397,16 @@
                   </th>
 
 
-                  <th pSortableColumn="categoryName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Category')">
+                  <th pSortableColumn="categoryName" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Defect Category')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Defect Category
                       <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
                       <p-sortIcon field="categoryName"></p-sortIcon>
                     </div>
                   </th>
-                  <th pSortableColumn="defectClassification" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Classification')">
+                  <th pSortableColumn="defectClassification" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Defect Classification')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Defect Classification
                       <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
@@ -413,7 +421,8 @@
                     </div>
                   </th>
 
-                  <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Ship Component')">
+                  <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Ship Component')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Ship Component
                       <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
@@ -461,20 +470,46 @@
                       <p-sortIcon field="roleName"></p-sortIcon>
                     </div>
                   </th>
-                  <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Shore Assistence Required')">
+                  <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Shore Assistence Required')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Shore Assistence Required
                       <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>
                       <p-sortIcon field="shoreAssistenceRequired"></p-sortIcon>
                     </div>
                   </th>
+                  <th pSortableColumn="findingNumber" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Inspection Type
+                      <p-columnFilter type="text" field="findingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="findingNumber"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="findingNumber" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                       Finding Number
+                      <p-columnFilter type="text" field="findingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="findingNumber"></p-sortIcon>
+                    </div>
+                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
-                <tr [ngClass]="{'bold': data.isRead==false,'highlight': DefectId == data.defectId}">
+                <tr [ngClass]="{'highlight': DefectId == data.defectId}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    &nbsp;
+                    <p-tableCheckbox *ngIf="canPostpone(data)" [value]="data">
+                    </p-tableCheckbox>
+
+                    <span *ngIf="!canPostpone(data)" class="isPostpone">
+                    </span>
+                   <span>
+                        <button class="btn " 
+                                pTooltip="View History" tooltipPosition="top"
+                                (click)="openHistoryPopup(data)">
+                         <i class="pi pi-history"></i>
+                        </button>
+                  </span>
+                    <!-- &nbsp; -->
                     <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i
                         class="fas fa-clock font-12 m-r-3 overdue"></i> </span>
 
@@ -509,7 +544,7 @@
                     <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>
                   </td>
                   <td *ngIf="isColumnVisible('Reference')">
-                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]"
+                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)+'/'+getLink(this.isSEP.toString())]"
                       [ngClass]="{'red':data.isDeleted==true}">
                       {{data.defectNumber}}
                     </a>
@@ -517,11 +552,13 @@
                   <td pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Status')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectStatus}}</span>
                   </td>
-                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Category')">
+                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Defect Category')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.categoryName}}</span>
                   </td>
 
-                  <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Classification')">
+                  <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Defect Classification')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectClassification}}</span>
                   </td>
 
@@ -529,7 +566,8 @@
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.reasonName}}</span>
                   </td>
 
-                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Ship Component')">
+                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Ship Component')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.shipComponentName}}</span>
                   </td>
                   <td *ngIf="isColumnVisible('BDD')">
@@ -552,6 +590,11 @@
                   <td *ngIf="isColumnVisible('Shore Assistence Required')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.shoreAssistenceRequired}}</span>
                   </td>
+                   <td>{{ data.findingNumber?.split('//')[0] }}
+                   </td>
+                  <td>
+                  {{ data.findingNumber?.split('//')[1] }}
+                   </td>
                 </tr>
 
               </ng-template>
@@ -581,6 +624,17 @@
                   <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
                     <form [formGroup]="searchForm">
                       <div class="form-inline float-end">
+                        <p-multiSelect [options]="defectStatusOptions" formControlName="defectStatusType"
+                          optionLabel="label" optionValue="value" placeholder="Select Status" [showToggleAll]="false"
+                          [filter]="false" (onChange)="loadDefectPostpone(flagDefectPostpone)"
+                          styleClass="form-small m-r-5 custom-p-multiselect" [style]="{'width': '260px'}">
+                        </p-multiSelect>
+                        <select class="form-control form-small form-select m-r-5" formControlName="status"
+                          (change)="loadDefectPostpone($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="0">Active Data</option>
+                          <option value="1">Archive Data</option>
+                          <option value="2">All Data</option>
+                        </select>
                         <input type="text" class="form-control form-small" (keydown.enter)="applyFilterDefctPostpone()"
                           formControlName="keyword" placeholder="Search"
                           style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
@@ -607,12 +661,12 @@
             </div>
 
             <p-table #tblDefectPostpone [value]="postponeDefectsDataSource" [rowHover]="true" [scrollable]="true"
-              scrollHeight="calc(100vh - 200px)" dataKey="defectPostponeId" [resizableColumns]="true" [rows]="200"
+              scrollHeight="calc(100vh - 355px)" dataKey="defectPostponeId" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               [(selection)]="selectionDefectPostpone">
               <ng-template pTemplate="header" pResizableColumn>
                 <tr>
-                  <th style="min-width:140px !important;" rowspan="2">
+                  <th style="min-width:115px !important;" rowspan="2">
                     <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                   </th>
 
@@ -628,6 +682,13 @@
                       Defect Number
                       <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
                       <p-sortIcon field="defectNumber"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="status" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Status
+                      <p-columnFilter type="text" field="status" display="menu"></p-columnFilter>
+                      <p-sortIcon field="status"></p-sortIcon>
                     </div>
                   </th>
                   <th pSortableColumn="postponeStatus" pResizableColumn rowspan="2">
@@ -675,6 +736,22 @@
                       <p-sortIcon field="postponeDate"></p-sortIcon>
                     </div>
                   </th>
+                   <th pSortableColumn="findingNumber" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Inspection Type
+                      <p-columnFilter type="text" field="findingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="findingNumber"></p-sortIcon>
+                    </div>
+                  </th>
+
+ 
+                  <th pSortableColumn="findingNumber" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Finding Number
+                      <p-columnFilter type="text" field="findingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="findingNumber"></p-sortIcon>
+                    </div>
+                  </th>
 
                   <!-- <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2">
                         <div class="p-d-flex p-jc-between p-ai-center">
@@ -686,6 +763,101 @@
               <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'bold': data.isRead==false,'highlight': DefectId == data.defectId}">
                   <td>
+                    <div class="d-flex align-items-center ">
+                      <p-tableCheckbox *ngIf="!data.isDeleted" [value]="data"></p-tableCheckbox>
+                      <div *ngIf="data.isDeleted" style="margin-left: 20px;"></div>
+                      <div style="width: 5px; text-align: center;">
+                        <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom">
+                          <i class="fas fa-clock font-13 text-danger overdue"></i>
+                        </span>
+                      </div>
+                      <button class="btn" pTooltip="View History" tooltipPosition="top" (click)="openPostponeHistoryPopup(data)">
+                      <i class="pi pi-history"></i>
+                    </button>
+                      <div style="width: 16px; text-align: center;">
+                        <!-- <span *ngIf="data.isPostpone=='1' || data.isPostpone=='4'"  [pTooltip]="'Waiting For Approval (' + data.postponeCountStatus + ')'"
+                          tooltipPosition="bottom">
+                          <i class="fa fa-calendar-times text-warning"></i>
+                        </span> -->
+                        <span
+                          *ngIf="data.postponeStatus=='Waiting For First Approval' || data.postponeStatus=='Waiting For Second Approval'"
+                          [pTooltip]="'Waiting for ' + (data.postponeCountStatus == 1 ? 'first' : 'second') + ' Approval\nPostpone Request (' + data.postponeCountStatus + ')'"
+                          tooltipPosition="bottom">
+                          <i class="fa fa-calendar-times text-warning"></i>
+                        </span>
+                        <span *ngIf="data.postponeStatus=='Rejected'" pTooltip="Rejected" tooltipPosition="bottom">
+                          <i class="fa fa-calendar-times text-danger"></i>
+                        </span>
+                        <!-- <span *ngIf="data.isPostpone=='2'"[pTooltip]="'Approved (' + data.postponeCountStatus + ')'" tooltipPosition="bottom">
+                          <i class="fa fa-calendar-times text-success"></i>
+                        </span> -->
+                        <span *ngIf="data.postponeStatus=='Approved'"
+                          [pTooltip]="'Approved\nPostpone Request (' + data.postponeCountStatus + ')'"
+                          tooltipPosition="bottom">
+                          <i class="fa fa-calendar-times text-success"></i>
+                        </span>
+                      </div>
+                      <div class="custom-dropdown" style=" margin-left: 10px;">
+                        <a href="javascript:void(0)" class="px-2" (click)="op.toggle($event)">
+                          <i class="fas fa-ellipsis-v " style="font-size: 13px; color: #000000;"></i>
+                        </a>
+                        <p-overlayPanel #op [showCloseIcon]="false">
+                          <ng-template pTemplate>
+                            <ul class="custom-action-menu list-unstyled m-0 p-0" style="min-width: 180px;">
+                              <li>
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)"
+                                  (click)="openModalDefectPostponeDetail(data.defectPostponeId); op.hide()">
+                                  <i class="fa fa-folder-open text-primary me-2 text-center" style="width: 20px;"></i>
+                                  View Detail
+                                </a>
+                              </li>
+                              <li>
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)"
+                                  (click)="openDefectAttachmentPopup(data.defectPostponeId,data.vesselId); CloseDefectAttachment(); op.hide()">
+                                  <i class="fas fa-paperclip text-secondary me-2 text-center" style="width: 20px;"></i>
+                                  Attachment
+                                </a>
+                              </li>
+                              <li *ngIf="data.postponeStatus!='Approved' && data.postponeStatus!='Rejected'">
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)" (click)="openModalEditPostpone(data.defectId); op.hide()">
+                                  <i class="fas fa-edit text-info me-2 text-center" style="width: 20px;"></i> Edit
+                                  Postpone
+                                </a>
+                              </li>
+                              <li>
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)" *ngIf="canExtendPostpone(data)"
+                                  (click)="openExtensionPostponeDetail(data.defectId); op.hide()">
+                                  <i class="fas fa-calendar-plus text-success me-2 text-center"
+                                    style="width: 20px;"></i> Extension Postpone
+                                </a>
+                              </li>
+                              <li>
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)"
+                                  (click)="openDefectPostponeDetailLog(data.defectPostponeId); op.hide()">
+                                  <i class="fas fa-history text-info me-2 text-center" style="width: 20px;"></i>
+                                  Extension Log
+                                </a>
+                              </li>
+                              <li *ngIf="(data.status == 'Closed' || data.status == 'Completed') && !data.isDeleted">
+                                <a class="d-flex align-items-center py-2 px-3 text-decoration-none text-dark action-item"
+                                  href="javascript:void(0)"
+                                  (click)="archivePostponeDefect(data.defectPostponeId); op.hide()">
+                                  <i class="fas fa-trash text-danger" style="width: 20px;"></i> Archive Defect
+                                </a>
+                              </li>
+                            </ul>
+                          </ng-template>
+                        </p-overlayPanel>
+                      </div>
+                    </div>
+                  </td>
+                  <!-- <td>
+                    
                     <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     &nbsp;
 
@@ -724,34 +896,45 @@
                         data-bs-placement="top" (click)="openModalEditPostpone(data.defectId)"><i
                           class="fas fa-edit"></i></span></a>
 
+                  </td> -->
+                  <td>
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.vesselName}}</span>
                   </td>
                   <td>
-                    {{data.vesselName}}
-                  </td>
-                  <td>
-                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]"
-                      [ngClass]="{'red':data.isDeleted==true}" (click)="defectPostponePage()">
+                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)+'/'+getLink(this.isSEP.toString())]"
+                      [ngClass]="{'redDefect':data.isDeleted==true}" (click)="defectPostponePage()">
                       {{data.defectNumber}}
                     </a>
                   </td>
                   <td>
-                    {{data.postponeStatus}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.status}}</span>
                   </td>
                   <td>
-                    {{data.shipComponentName}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.postponeStatus}}</span>
                   </td>
                   <td>
-                    {{data.oldTargetDate | date:'dd-MMM-yyyy'}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.shipComponentName}}</span>
                   </td>
                   <td>
-                    {{data.firstApprover}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.oldTargetDate |
+                      date:'dd-MMM-yyyy'}}</span>
                   </td>
                   <td>
-                    {{data.secondApprover}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.firstApprover}}</span>
                   </td>
                   <td>
-                    {{data.postponeDate | date:'dd-MMM-yyyy'}}
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.secondApprover}}</span>
                   </td>
+                  <td>
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.postponeDate |
+                      date:'dd-MMM-yyyy'}}</span>
+                  </td>
+                  <td>
+                  {{ data.findingNumber?.split('//')[0] }}
+                   </td>
+                  <td>
+                   {{ data.findingNumber?.split('//')[1] }}
+                   </td> 
                   <!--<td >
                        <a class="btn-primary m-r-3"    
                 pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
@@ -785,47 +968,56 @@
                       <form [formGroup]="defectForm">
 
                         <select class="form-control form-small form-select m-r-5" formControlName="significant"
-                          (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="Significant">Significant</option>
                           <option value="Critical">Critical</option>
                           <option value="Both">Both</option>
                         </select>
 
-                        <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
+                        <!-- <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
                           (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="Open">Open</option>
                           <option value="Closed">Closed</option>
                           <option value="Completed">Completed</option>
-                        </select>
+                        </select> -->
+
+
+                        <p-multiSelect [options]="defectStatusOptions || []" formControlName="defectStatusType"
+                          optionLabel="label" optionValue="value" placeholder="Select Status"
+                          defaultLabel="Select Status" selectedItemsLabel="{0} statuses selected"
+                          [showToggleAll]="false" [filter]="false" appendTo="body" (onChange)="SearchSubmit()"
+                          styleClass="form-small m-r-5 custom-p-multiselect" [style]="{'width': '260px'}">
+                        </p-multiSelect>
+
+
+
                         <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
-                          (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="All">All</option>
                           <option value="OverDue">OverDue</option>
                           <option value="Not OverDue">Not OverDue</option>
                         </select>
                         <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
-                          (change)="loadGDCDataToStatus($any($event.target).value)" style="width: 160px;">
+                          (change)="SearchSubmit()" style="width: 160px;">
                           <option selected="" value="0">Active Data</option>
                           <option value="1">Archive Data</option>
                           <option value="2">All Data</option>
                         </select>
 
                         <input type="text" class="form-control form-small" formControlName="keyword"
-                          (keydown.enter)="applyGDCFilter()" placeholder="Search"
+                          (keydown.enter)="SearchSubmit()" placeholder="Search"
                           style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
                         <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
-                          (click)="applyGDCFilter()"
-                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                          data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                          (click)="SearchSubmit()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                          type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
                             class="fa fa-search" aria-hidden="true"></i></button>
 
 
                         <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
                           data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                          (click)="clearGDCSearchInput()" aria-label=""><i
-                            class="fa fa-solid fa-eraser"></i></button>
+                          (click)="SearchReset()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                         <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)"
                           (click)="openModalPostponeDefect()" pTooltip="Postpone Defect" tooltipPosition="bottom"
                           type="button" data-bs-toggle="modal" aria-expanded="false"><i
@@ -849,17 +1041,17 @@
 
                         <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
                           data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                          (click)="generateGDCExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+                          (click)="SearchSubmit(true)" aria-label=""><i class="fas fa-file-excel"></i></a>
 
                         <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
-                                  (click)="showDialog()"><i class="fas fa-columns"></i></a>
+                          (click)="showDialog()"><i class="fas fa-columns"></i></a>
 
 
                         <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"
                           data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true"
                           aria-controls="collapseTile" pTooltip="Defect Statistics" tooltipPosition="bottom"><i
                             class="fas fa-chart-line"></i></button>
-                       
+
                       </form>
                     </div>
                   </div>
@@ -886,7 +1078,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{openDefectCount}}</span> &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
                               style="font-size: 10px !important;">Closed: {{closeDefectCount}}</span>
@@ -911,7 +1103,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{criticalOpenDefect}}</span>
                             &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
@@ -938,7 +1130,7 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                            <span class="badge rounded-pill badge-soft-warning fw-normal"
                               style="font-size: 10px !important;"> Open: {{significantOpenDefect}}</span>
                             &nbsp;
                             <span class="badge rounded-pill badge-soft-success fw-normal"
@@ -966,7 +1158,8 @@
                         </div>
                         <div class="row flex-between-center">
                           <div class="col-auto w-100">
-                            <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 10px !important; "> Critical:
+                            <span class="badge rounded-pill badge-soft-danger fw-normal"
+                              style="font-size: 10px !important; "> Critical:
                               {{criticalOverdueDefectCount}}</span> &nbsp;
 
                             <span class="badge rounded-pill badge-soft-danger fw-normal float-end"
@@ -982,7 +1175,8 @@
             </div>
 
 
-            <p-table #tblDefects [value]="dataSourceGuaranteeDefectClaim" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 355px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
+            <p-table #tblDefects [value]="dataSourceGuaranteeDefectClaim" [rowHover]="true" [scrollable]="true"
+              scrollHeight="calc(100vh - 355px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               [(selection)]="selectionDefect">
 
@@ -1015,14 +1209,16 @@
                   </th>
 
 
-                  <th pSortableColumn="categoryName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Category')">
+                  <th pSortableColumn="categoryName" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Defect Category')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Defect Category
                       <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
                       <p-sortIcon field="categoryName"></p-sortIcon>
                     </div>
                   </th>
-                  <th pSortableColumn="defectClassification" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Classification')">
+                  <th pSortableColumn="defectClassification" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Defect Classification')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Defect Classification
                       <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
@@ -1037,7 +1233,8 @@
                     </div>
                   </th>
 
-                  <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Ship Component')">
+                  <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Ship Component')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Ship Component
                       <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
@@ -1080,7 +1277,8 @@
                       <p-sortIcon field="roleName"></p-sortIcon>
                     </div>
                   </th>
-                  <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Shore Assistence Required')">
+                  <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2"
+                    *ngIf="isColumnVisible('Shore Assistence Required')">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Shore Assistence Required
                       <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>
@@ -1128,7 +1326,7 @@
                     <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>
                   </td>
                   <td *ngIf="isColumnVisible('Reference')">
-                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]"
+                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)+'/'+getLink(this.isSEP.toString())]"
                       [ngClass]="{'red':data.isDeleted==true}">
                       {{data.defectNumber}}
                     </a>
@@ -1136,11 +1334,13 @@
                   <td pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Status')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectStatus}}</span>
                   </td>
-                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Category')">
+                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Defect Category')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.categoryName}}</span>
                   </td>
 
-                  <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Classification')">
+                  <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Defect Classification')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectClassification}}</span>
                   </td>
 
@@ -1148,7 +1348,8 @@
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.reasonName}}</span>
                   </td>
 
-                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Ship Component')">
+                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom"
+                    *ngIf="isColumnVisible('Ship Component')">
                     <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.shipComponentName}}</span>
                   </td>
                   <td *ngIf="isColumnVisible('BDD')">
@@ -1600,7 +1801,7 @@
                       <td
                         *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'">
                         <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}'
-                          class="form-control form-small abcd" onkeydown="return false;" />
+                          class="form-control form-small abcd" [max]="getMaxDate(item)" onkeydown="return false;" />
                         <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                       </td>
 
@@ -1723,7 +1924,8 @@
                     <td>{{item.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'">
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}'
-                        [value]="postponeDate" class="form-control form-small abcd" onkeydown="return false;" />
+                        [value]="postponeDate" class="form-control form-small abcd" readonly
+                        onkeydown="return false;" />
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
                     <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed' && IsSecondApprover!=true">
@@ -2035,42 +2237,318 @@
 
 
   <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
-[style]="{ width: '50%' }">
-<!-- Dialog content goes here -->
-<div class="dialog-content">
-    <div class="column-grid">
-         <p-table *ngIf="displayDialog == true" [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="false">
+    [style]="{ width: '50%' }">
+    <!-- Dialog content goes here -->
+    <div class="dialog-content">
+      <div class="column-grid">
+        <p-table *ngIf="displayDialog == true" [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false"
+          [resizableColumns]="true" responsiveLayout="stack"
+          styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="false">
 
-            <ng-template pTemplate="header">
-                <tr style="background-color: #1c3451; color: #fff;">
-                    <th pResizableColumn>Column Name</th>
-                    <th pResizableColumn>Show</th>
-                </tr>
-            </ng-template>
+          <ng-template pTemplate="header">
+            <tr style="background-color: #1c3451; color: #fff;">
+              <th pResizableColumn>Column Name</th>
+              <th pResizableColumn>Show</th>
+            </tr>
+          </ng-template>
 
-            <ng-template pTemplate="body" let-data>
-                <tr>
-                    <td>
-                        <p-cellEditor>
-                            <ng-template pTemplate="input">
-                                <input pInputText type="text" [(ngModel)]="data.columnName">
-                            </ng-template>
-                            <ng-template pTemplate="output">
-                                {{data.columnName}}
-                            </ng-template>
-                        </p-cellEditor>
-                    </td>
-                    <td>
-                        <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
-                        [(ngModel)]="data.visible">
-                    </td>          
-                </tr>
-            </ng-template>
-        </p-table> 
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td>
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.columnName">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{data.columnName}}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td>
+                <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
+                  [(ngModel)]="data.visible">
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
 
+      </div>
     </div>
-</div>
-<p-footer>
-    <button class="btn btn-primary text-white form-small m-r-5" (click)="updateSave()">Submit</button>
-</p-footer>
-</p-dialog>
+    <p-footer>
+      <button class="btn btn-primary text-white form-small m-r-5" (click)="updateSave()">Submit</button>
+    </p-footer>
+  </p-dialog>
+
+  <div class="modal fade" id="openExtensionPostponeDetail" tabindex="-1" role="dialog"
+    aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog mt-6 modal-xl" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12">
+            <h5 class="modal-title">Extend Defect Postpone</h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button class="btn btn-primary form-small m-r-5" (click)="saveExtension()" data-bs-toggle="tooltip"
+                data-bs-placement="top" type="button" data-bs-original-title="Save"><i class="fas fa-save"></i></button>
+              <button type="button" class="btn btn-danger form-small m-r-5"
+                (click)="closeModalExtensionDefectpostpone()" data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblExtendDefectPostpone"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
+                  <tr style="background: #d2d2d2;">
+                    <th style="width: 150px;">Defect Number</th>
+                    <th style="width: 75px;">Status</th>
+                    <th style="width: 140px;">Ship Component</th>
+                    <th style="width: 110px;">Target Date</th>
+                    <th style="width: 130px;">New Postpone Date</th>
+                    <th style="width: 200px;">Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of dataSourceDefectPostpone">
+                    <td>
+                      <label id="{{item.defectId}}" class="m-0">{{item.defectNumber}}</label>
+                      <span hidden>{{item.vesselId}}</span>
+                      <p id="{{item.defectPostponeId}}" hidden></p>
+                      <b hidden>{{item.targetDate}}</b>
+                    </td>
+                    <td>{{item.defectStatus}}</td>
+                    <td>{{item.shipComponentName}}</td>
+                    <td>{{item.targetDate | date:'dd-MMM-yyyy'}}</td>
+
+                    <td>
+                      <input type="date" style="width: 100%;" id='{{"extensionDate"+item.defectId}}'
+                        class="form-control form-small abcd" [value]="postponeDate" onkeydown="return false;" />
+                    </td>
+
+                    <td>
+                      <textarea rows="1" id='{{"extensionRemarks"+item.defectId}}' class="form-control m-l-5"
+                        placeholder="Enter extension remarks"></textarea>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extension Log Modal -->
+  <div class="modal fade" id="openModalExtensionLog" tabindex="-1" role="dialog"
+    aria-labelledby="extension-log-modal-label" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog mt-6 modal-lg" role="document">
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header bg-light">
+          <div class="col-xl-6 col-lg-12">
+            <h5 class="modal-title text-primary"><i class="fas fa-history me-2"></i> Extension History Log</h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeExtensionLogModal()"
+                data-mdb-dismiss="modal">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body" style="font-weight: 400; background-color: #f8f9fa;">
+          <div class="p-3 bg-white border rounded">
+            <div *ngIf="DefectPostponeDetail?.extensionRemarks"
+              style="white-space: pre-line; line-height: 1.8; color: #333;"
+              [innerHTML]="DefectPostponeDetail?.extensionRemarks">
+            </div>
+            <div *ngIf="!DefectPostponeDetail?.extensionRemarks" class="text-center text-muted py-4">
+              <i class="fas fa-info-circle fs-4 mb-2"></i><br>
+              No extension history found for this defect.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="activeTab === 'tab5' || activeTab === 'tab7'">
+
+    <div class="offcanvas offcanvas-end settings-panel border-0" id="settings-offcanvas" tabindex="-1"
+      aria-labelledby="settings-offcanvas">
+      <div class="offcanvas-header settings-panel-header bg-primary">
+        <div class="z-index-1 py-1 light">
+          <h5 class="text-white">Search</h5>
+        </div>
+        <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
+          aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
+        <form [formGroup]="defectSearchForm" (ngSubmit)="SearchSubmit()">
+          <div class="py-2 px-3 bg-light border mb-2">
+            <div class="form-group mb-0">
+              <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+              <label class="form-group mb-0">Match All</label>
+              &nbsp;&nbsp;
+              <p-radioButton [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType"
+                class=" m-r-10"></p-radioButton>
+              <label class="form-group mb-0">Match Any</label>
+            </div>
+          </div>
+          <hr>
+          <div class="row g-3 mb-3">
+            <div class="col mb-2">
+              <h6 class="text-900 mb-2">Defect Classfication</h6>
+              <div class="dropdownwithset">
+                <p-multiSelect [options]="severities" optionLabel="defectClassification"
+                  optionValue="defectClassificationId" dataKey="defectClassificationId"
+                  [disabled]="isDefectClassificationDisable" formControlName="defectClassificationId" [filter]="true"
+                  filterBy="defectClassification" [showClear]="true" placeholder="Select defect Classification"
+                  display="chip">
+
+                  <ng-template pTemplate="item" let-severity>
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ severity.defectClassification }}</div>
+                    </div>
+                  </ng-template>
+
+                </p-multiSelect>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col mb-2">
+              <h6 class="text-900 mb-2">Reason</h6>
+              <div class="dropdownwithset">
+                <p-multiSelect [options]="reasons" optionLabel="reasonName" optionValue="reasonId" dataKey="reasonId"
+                  [disabled]="isMultiSelectDisable" formControlName="reasonId" [filter]="true" filterBy="reasonName"
+                  [showClear]="true" placeholder="Select defect Reason" display="chip">
+
+                  <ng-template pTemplate="item" let-reason>
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ reason.reasonName }}</div>
+                    </div>
+                  </ng-template>
+
+                </p-multiSelect>
+
+              </div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col mb-2">
+              <h6 class="text-900 mb-2">Defect Category</h6>
+              <div class="dropdownwithset">
+                <p-multiSelect [options]="categories" optionLabel="categoryName" optionValue="categoryId"
+                  dataKey="categoryId" formControlName="defectCategoryId" [disabled]="isMultiSelectDisable"
+                  [filter]="true" filterBy="categoryName" [showClear]="true" placeholder="Select Category"
+                  display="chip" (onChange)="CheckCategory()">
+
+                  <ng-template pTemplate="item" let-category>
+                    <div class="flex align-items-center gap-2">
+                      <div pTooltip="{{ category.description }}" tooltipPosition="right">
+                        {{ category.categoryName }}
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </p-multiSelect>
+
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col mb-2">
+              <h6 class="text-900 mb-2">Defect Sub Category</h6>
+              <div class="dropdownwithset">
+                <p-multiSelect [options]="filterddefects" optionLabel="defectType" optionValue="defectTypeId"
+                  dataKey="defectTypeId" [disabled]="isMultiSelectDisable" formControlName="defectTypeId"
+                  [filter]="true" filterBy="defectType" [showClear]="true" placeholder="Select defect Sub Category"
+                  display="chip">
+
+                  <ng-template pTemplate="item" let-defect>
+                    <div class="flex align-items-center gap-2">
+                      <div pTooltip="{{ defect.description }}" tooltipPosition="right">
+                        {{ defect.defectType }}
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </p-multiSelect>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm">
+              <label>From date</label>
+              <fieldset class="form-group mb-0">
+                <input #date required class="form-control datetimepicker form-small m-r-10" [max]="today" type="date"
+                  formControlName="fromDate" (change)="checkDates()">
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <label>To date</label>
+              <fieldset class="form-group mb-0">
+                <input required class="form-control datetimepicker form-small m-r-5" (change)="checkDates()"
+                  [max]="today" type="date" formControlName="toDate">
+              </fieldset>
+            </div>
+          </div>
+
+          <hr>
+          <h5>Inspection/Audit</h5>
+          <hr>
+        <div class="row g-3 mb-3">
+            <div class="col mb-2">
+              <h6 class="text-900 mb-2">Inspection type</h6>
+              <div class="dropdownwithset">
+                <p-multiSelect [options]="templates" optionLabel="name" optionValue="templateId"
+                  dataKey="templateId" [disabled]="isMultiSelectDisable" formControlName="templateId"
+                  [filter]="true" filterBy="name" [showClear]="true" placeholder="Select Inspection/Audit Type"
+                  display="chip">
+
+                  <ng-template pTemplate="item" let-template>
+                    <div class="flex align-items-center gap-2">
+                      <div pTooltip="{{ template.name }}" tooltipPosition="right">
+                        {{ template.name }}
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </p-multiSelect>
+
+              </div>
+            </div>
+        <div class="col mb-2"><br>
+          <input class="form-check-input"  type="checkbox"  formControlName="isVIRLinked">
+          <label class="form-check-label " for=""> &nbsp; Linked with VIR</label>
+        </div>
+      </div>
+          <hr>
+          <div class="float-end">
+            <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
+            <button type="button" (click)="SearchReset()" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" (click)="SideNavLoad()">
+      <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+        <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+          <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+        </div><small
+          class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
+      </div>
+    </a>
+  </ng-container>

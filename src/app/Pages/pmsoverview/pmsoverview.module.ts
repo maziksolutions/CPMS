@@ -77,6 +77,7 @@ import { CompletedMaintenanceCentralComponent } from './completed-maintenance-ce
 import { PaginationModule } from '../common/pagination/pagination.module';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { InventoryExplorerCentralComponent } from './inventory-explorer-central/inventory-explorer-central.component';
+import { OverlayPanelModule } from "primeng/overlaypanel";
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -162,7 +163,7 @@ import { InventoryExplorerCentralComponent } from './inventory-explorer-central/
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
-    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),ProgressSpinnerModule
+    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),ProgressSpinnerModule,OverlayPanelModule
   ],
   providers: [
     SideNavService,
