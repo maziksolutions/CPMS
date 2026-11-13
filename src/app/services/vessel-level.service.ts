@@ -452,6 +452,16 @@ MaintenanceHistorySearch(formData): Observable<any> {
 
 //#endregion
 
+
+//#region  Inventory Explorer
+
+SpareAssemblyExplorer(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblyExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&KeyWord=${formData.keyword}`, httpOptions);
+  }
+
+//#endregion
+
+
 getMachineryComponentsByMacId(macId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
 }
