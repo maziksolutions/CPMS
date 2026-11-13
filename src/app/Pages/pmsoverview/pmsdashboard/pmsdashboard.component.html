@@ -319,9 +319,9 @@
             >
           </li>
         </ul>
-        <div class="tab-content border-top py-3" id="myTabContent">
+        <div class="tab-content border-top pt-3" id="myTabContent">
           <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-            <div class="card-body" id="LineRowShow">
+            <div class="card-body p-0" id="LineRowShow">
               <p-table
                 *ngIf="this.activeTab == 'tab1'"
                 [virtualScroll]="true"
@@ -330,7 +330,7 @@
                 [rowHover]="true"
                 [virtualScroll]="(dataSourcePMS?.length ?? 0) > 0"
                 [scrollable]="true"
-                scrollHeight="calc(100vh - 261px)"
+                scrollHeight="calc(100vh - 343px)"
                 dataKey="defectId"
                 [resizableColumns]="true"
                 [rows]="pmsRows"
@@ -347,7 +347,7 @@
                   <tr>
                     <th pSortableColumn="vesselName" pResizableColumn>
                       <div class="p-d-flex p-jc-between p-ai-center">
-                        Vessel Name ff
+                        Vessel Name
                         <p-columnFilter
                           type="text"
                           field="vesselName"
@@ -675,7 +675,7 @@
             </div>
           </div>
           <div class="tab-pane fade" id="tab2" role="tabpanel">
-            <div class="card-body" id="LineRowShow">
+            <div class="card-body p-0" id="LineRowShow">
               <!-- <p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -688,7 +688,7 @@
                 [virtualScroll]="true"
                 [rowHover]="true"
                 [scrollable]="true"
-                scrollHeight="calc(100vh - 335px)"
+                scrollHeight="calc(100vh - 343px)"
                 dataKey="vesselCertificateId"
                 [resizableColumns]="true"
                 [rows]="200"
@@ -908,7 +908,7 @@
               [virtualScroll]="true"
               [rowHover]="true"
               [scrollable]="true"
-              scrollHeight="calc(100vh - 335px)"
+              scrollHeight="calc(100vh - 343px)"
               dataKey="defectId"
               [resizableColumns]="true"
               [rows]="200"
