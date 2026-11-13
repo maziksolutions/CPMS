@@ -17,6 +17,7 @@ import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { LazyLoadEvent } from 'primeng/api';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
+import { RouteService } from 'src/app/services/route.service';
 
 
 declare let $: any;
@@ -65,7 +66,7 @@ export class CountersComponent  implements OnInit {
   selection: never[];
   activeTab: string;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
-    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService) { }
+    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService,private activeRoute: RouteService,) { }
 
   ngOnDestroy() {
     $('#counters').removeClass('active');
@@ -128,7 +129,15 @@ export class CountersComponent  implements OnInit {
     //   this.VesselId = environment.vesselId;
     //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
     // }
+const initialEvent: LazyLoadEvent = {
+      first: 0,
+      rows: this.rows, // current default page size
+      sortField: '',
+      sortOrder: 1,
+      filters: {}
+    };
 
+    
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -136,22 +145,14 @@ export class CountersComponent  implements OnInit {
       // this.loadLazyData(initialEvent);
     }
     else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-        this.VesselId = localStorage.getItem('searchVessel');
-        // this.loadLazyData(initialEvent);
+      this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
+        this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+        this.loadLazyData(initialEvent);
       }
-      else {
-        this.VesselId = null;
-      }
-      if (localStorage.getItem('searchFleet')) {
-        this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
-        this.FleetId = localStorage.getItem('searchFleet');
-        //  this.loadLazyData(initialEvent);
-      }
-      else {
-        this.FleetId = null;
-      }
+    });
     }
     //this.loadFleetVessels();
     // this.loadUserFleetData();
@@ -166,15 +167,9 @@ export class CountersComponent  implements OnInit {
     // this.searchForm.controls.vesselId.setValue('0');
 
 
-    const initialEvent: LazyLoadEvent = {
-      first: 0,
-      rows: this.rows, // current default page size
-      sortField: '',
-      sortOrder: 1,
-      filters: {}
-    };
+    
 
-    this.loadLazyData(initialEvent);
+    
 
   }
 
@@ -272,26 +267,24 @@ export class CountersComponent  implements OnInit {
     this.sfm.sortField.setValue(this.sortField || '');
     this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
 
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+    //   this.VesselId = localStorage.getItem('searchVessel');
+    // }
+    // if (localStorage.getItem('searchFleet')) {
 
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.sfm.vesselId.setValue(environment.vesselId);
-      this.sfm.fleetId.setValue(0);
-    }
-    else {
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
+    //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
+    // if (this.targetLoc == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.sfm.vesselId.setValue(environment.vesselId);
+    //   this.sfm.fleetId.setValue(0);
+    // }
+    // else {
+    //   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    // }
 
-    // this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    // this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
     this.ngxUiLoaderService.start();
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));
