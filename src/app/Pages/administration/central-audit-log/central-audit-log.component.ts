@@ -12,6 +12,7 @@ import { finalize } from 'rxjs/operators';
   selector: 'app-central-audit-log',
   templateUrl: './central-audit-log.component.html',
   styleUrls: ['./central-audit-log.component.css'],
+   providers: [DialogService]
 })
 export class CentralAuditLogComponent extends PaginatedListBase {
   auditLogs: any[] = [];
