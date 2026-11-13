@@ -3,3 +3,19 @@
 color: #f54141 !important;
 font-weight: 600;
   }
+
+  /* Normal table cells */
+.p-datatable .p-datatable-tbody > tr > td:not([colspan]) {
+    max-width: 50px;
+}
+
+/* No Data row */
+.p-datatable .p-datatable-tbody > tr > td[colspan] {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-sm.pms-dashboard-table
+.p-datatable-tbody > tr > td {
+    border-bottom: 1px solid var(--pms-input-border-color) !important;
+}

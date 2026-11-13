@@ -7,6 +7,9 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
+import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+
 declare let Swal, $;
 @Component({
   selector: 'app-page-category',
@@ -14,15 +17,16 @@ declare let Swal, $;
   styleUrls: ['./page-category.component.css'],
   providers: [DialogService]
 })
-export class PageCategoryComponent implements OnInit {
-  searchForm: FormGroup; pageCategoryForm: FormGroup; flag; pkey: number = 0;
-  dataSource: any[]; selection: any[]; selectedIndex: any; PageTotal: any;
-  pageNumber: number = 0;
-  rows: number = 200; page: number = 1;
-  first: number = 0;
+export class PageCategoryComponent extends PaginatedListBase implements OnInit {
+  searchForm: FormGroup; pageCategoryForm: FormGroup;  pkey: number = 0;
+  dataSource: any[]; selection: any[]; selectedIndex: any; 
+  // pageNumber: number = 0; rows: number = 200; first: number = 0; flag; PageTotal: any; 
+  page: number = 1;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, public dialog: DialogService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
+    private unitmasterService: UnitmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,) {
+      super();
+     }
 
   ngOnDestroy() {
     $('#pages').removeClass('active');
@@ -54,14 +58,17 @@ export class PageCategoryComponent implements OnInit {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False')
+    this.loader.start();
     this.unitmasterService.getPageCategoriess(this.searchForm.value)
+     .pipe(finalize(() => this.loader.stop()))
       .subscribe(response => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
-          this.first = -1;
+          this.first = 0;
+          // this.first = -1;
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
@@ -267,22 +274,23 @@ export class PageCategoryComponent implements OnInit {
       }
     });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
 
   //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataPageCategoryToStatus(value: number) {

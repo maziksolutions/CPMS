@@ -1,5 +1,504 @@
 #lineChart {
     margin: 10px auto;
-    max-width: 400px;
+    max-height: 350px  !important;
     width: 100%;
+  }
+
+  ::ng-deep .dropdown-list
+  {
+    font-size: 0.9rem !important;
+  }
+   ::ng-deep .multiselect-dropdown .dropdown-btn
+  {
+padding: 2px 12px  !important;
+background: #fff !important;
+  }
+
+  .col-custom 
+  {
+    width: 49.6% !important;   
+    background-color: var(--pms-card-bg);
+    background-clip: border-box;
+    border: 0px solid var(--pms-card-border-color);
+    border-radius: 0.375rem;
+  }
+   .col-2Per 
+  {
+    width: 1% !important;
+  }
+
+  :host ::ng-deep .multiselect-dropdown {
+    width: 200px !important;
+}
+
+:host ::ng-deep .multiselect-dropdown .dropdown-btn {
+    width: 200px !important;
+}
+/* --- Global Dark Wrapper --- */
+.premium-dark-dashboard {
+  background-color: #0b1120 !important; 
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff !important;
+}
+
+/* --- Header Banner (Ship Image) --- */
+.dashboard-header {
+  background: linear-gradient(90deg, #fff  0%, #fff  100%) !important;
+  background-image: url('https://images.unsplash.com/photo-1572097017282-3d5fbf9303d2?auto=format&fit=crop&q=80&w=1200&h=200'); 
+  background-position: right center;
+  background-size: cover;
+  /* border: 1px solid #1f2d4e; */
+  border-radius: 8px;
+  padding: 5px;
+  /* box-shadow: inset 300px 0 100px -10px #050b14; */
+}
+
+/* --- Tabs --- */
+.custom-dark-tabs {
+  border-bottom: 1px solid #1f2d4e !important;
+  gap: 5px;
+}
+.custom-dark-tabs .nav-link {
+  background-color: #101c36 !important;
+  color: #8c9bba !important;
+  border: 1px solid #1f2d4e !important;
+  border-bottom: none !important;
+  border-radius: 6px 6px 0 0 !important;
+  padding: 10px 20px !important;
+  font-weight: 500;
+}
+.custom-dark-tabs .nav-link.active {
+  background-color: #0d6efd !important;
+  color: white !important;
+  border-color: #0d6efd !important;
+}
+
+/* --- Filter Card & Inputs --- */
+.filter-card {
+  background-color: #2f5684 !important;
+  border: 1px solid #1f2d4e !important;
+  border-radius: 8px;
+}
+.dark-input {
+  background-color: #1C3451 !important;
+  /* border: 1px solid #2a3b5c !important; */
+  color: #fff !important;
+  height: 30px;
+}
+.dark-input:focus { border-color: #0d6efd !important; box-shadow: none !important; }
+::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+/* Multi-select Override */
+::ng-deep .dark-multi-select .dropdown-btn {
+  background-color: #0b1120 !important;
+  border: 1px solid #2a3b5c !important;
+  color: #fff !important;
+  height: 30px;
+}
+::ng-deep .dark-multi-select .dropdown-list {
+  background-color: #101c36 !important;
+  color: #fff !important;
+  border: 1px solid #2a3b5c !important;
+}
+
+/* Excel Dropdown */
+.dark-dropdown { background-color: #101c36 !important; border: 1px solid #1f2d4e !important; }
+.dark-dropdown .dropdown-item:hover { background-color: #1a2846 !important; }
+
+/* --- Badges & Buttons --- */
+.period-badge {
+  background-color: #1C3451;
+  padding: 8px 15px;
+  border-radius: 30px;
+  border: 1px solid #2a3b5c;
+}
+.icon-circle {
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-blue-action { background-color: #0d6efd; color: white; border: none; padding: 0 15px; height: 30px; border-radius: 5px; }
+.btn-dark-action { background-color: #2a3b5c; color: white; border: none; padding: 0 15px; height: 30px; border-radius: 5px; }
+.btn-green-action { background-color: #198754; color: white; border: none; padding: 0 15px; height: 30px; border-radius: 5px; }
+.btn-blue-action:hover, .btn-dark-action:hover, .btn-green-action:hover { color: #fff; filter: brightness(1.2); }
+
+/* --- Analytics Cards --- */
+.analytics-card {
+  background-color: #fff !important;
+  border-radius: 8px;
+  border: 1px solid #d1d5df  !important;
+  cursor: pointer !important;
+}
+
+/* Theme Icons (Top Left of Charts) */
+.theme-icon-blue {
+  background-color: #1459c3;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.theme-icon-purple {
+  background-color: #2f5684 !important;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.fs-8 { font-size: 13px; }
+.legend-line-blue { display: inline-block; width: 25px; height: 4px; background-color: #0d6efd; border-radius: 2px; vertical-align: middle; margin-right: 5px;}
+.legend-line-purple { display: inline-block; width: 25px; height: 4px; background-color: #F59E0B; border-radius: 2px; vertical-align: middle; margin-right: 5px;}
+
+
+/* --- PrimeNG Table Dark Mode Overrides (NUKE LEVEL) --- */
+
+/* Base Header */
+:host ::ng-deep .premium-p-table .p-datatable-thead > tr > th {
+  color: #ffffff !important;
+  border: 1px solid #1f2d4e !important;
+  /* padding: 5px 10px !important; */
+  text-align: center !important;
+  font-size: 13px;
+  font-weight: normal !important;
+}
+/* Base Body */
+:host ::ng-deep .premium-p-table .p-datatable-tbody > tr > td {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important; 
+  /* border: 1px solid #8c9cc0 !important; */
+  text-align: center !important;
+  font-size: 13px;
+  /* padding: 4px 10px !important; */
+}
+/* Base Striping */
+:host ::ng-deep .premium-p-table .p-datatable-tbody > tr:nth-child(even) > td {
+  background-color: #101c36 !important;
+}
+
+/* --- THEME SPECIFIC COLORS FOR TABLES (Matches Image) --- */
+
+/* BLUE THEME TABLE */
+:host ::ng-deep .blue-table .p-datatable-thead > tr > th {
+  background-color: #0d429a !important; /* Exact blue from image */
+}
+:host ::ng-deep .blue-table .table-footer-blue > td {
+  background-color: #0d429a !important; /* Footer same blue as header */
+  color: #ffffff !important;
+  border: 1px solid #1f2d4e !important;
+  text-align: center;
+  font-weight: bold;
+  /* padding: 4px 10px !important; */
+}
+
+/* PURPLE THEME TABLE */
+:host ::ng-deep .purple-table .p-datatable-thead > tr > th {
+  background-color: #2f5684 !important; /* Exact purple from image */
+}
+:host ::ng-deep .purple-table .table-footer-purple > td {
+  background-color: #2f5684 !important; /* Footer same purple as header */
+  color: #ffffff !important;
+  border: 1px solid #fff !important;
+  text-align: center;
+  font-weight: normal;
+  /* padding: 12px 10px !important; */
+}
+/* 1. Dropdown Button ko Vessel Group jaisa banana (Permanent Fix) */
+:host ::ng-deep .multiselect-dropdown .dropdown-btn {
+    /* background-color: #1C3451 !important; */
+    border: 1px solid var(--pms-input-border-color) !important; /* Halki si dark blue/grey border */
+    color: #000 !important;
+    padding: 6px 12px !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    display: flex !important; /* Text aur icon ko align karne ke liye */
+    align-items: center !important;
+    width: 100% !important;
+    text-align: left !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+/* Button ke andar selected text/placeholder ko white karna */
+:host ::ng-deep .multiselect-dropdown .dropdown-btn span {
+    color: #000 !important;
+}
+
+/* 2. Dropdown khulne ke baad List ka Box */
+:host ::ng-deep .multiselect-dropdown .dropdown-list {
+    /* background-color: #1C3451 !important; */
+    border: 1px solid #3c5478 !important;
+}
+
+/* 3. List ke andar ka Data (Text) White karna */
+/* :host ::ng-deep .multiselect-dropdown .dropdown-list .multiselect-item-checkbox div {
+    color: #ffffff !important;
+} */
+
+/* Hover effect list items pe taaki thoda premium lage */
+:host ::ng-deep .multiselect-dropdown .dropdown-list li:hover {
+    background-color: #2a476e !important;
+}
+
+/* 4. Search bar ke andar text black hi rahe taaki white field me clear dikhe */
+:host ::ng-deep .multiselect-dropdown .dropdown-list .filter-textbox input {
+    color: #000000 !important;
+}
+
+
+/* --- THEME SPECIFIC COLORS FOR TABLES (Matches Image 1 Exactly) --- */
+
+/* BLUE THEME TABLE */
+/* Header - Muted Premium Blue */
+:host ::ng-deep .blue-table .p-datatable-thead > tr > th {
+  background-color: #2f5684 !important; 
+  color: #ffffff !important;
+  border: 1px solid #1f2d4e !important;
+}
+/* Footer Background - Dark Tint */
+:host ::ng-deep .blue-table .p-datatable-tfoot > tr > td {
+  background-color: #0b162c !important; 
+  border: 1px solid #1f2d4e !important;
+  text-align: center;
+  padding: 10px !important;
+}
+
+/* PURPLE THEME TABLE */
+/* Header - Muted Premium Purple */
+:host ::ng-deep .purple-table .p-datatable-thead > tr > th {
+  background-color: #2f5684 !important; 
+  color: #ffffff !important;
+  border: 1px solid #1f2d4e !important;
+}
+/* Footer Background - Dark Tint */
+:host ::ng-deep .purple-table .p-datatable-tfoot > tr > td {
+  background-color: #2f5684 !important; 
+  border: 1px solid #1f2d4e !important;
+  text-align: center;
+  padding: 10px !important;
+}
+.text-purple-accent { color: #c48df5 !important; }
+
+/* --- Footer Square Icons --- */
+.footer-icon-blue {
+  background-color: #2f5684;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-icon-blue i { font-size: 13px; }
+
+.footer-icon-purple {
+  background-color: #2f5684 !important;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-icon-purple i { font-size: 13px; }
+
+/* ODD ROWS (1st, 3rd, 5th, 7th row...) ke liye alag color */
+:host ::ng-deep .premium-p-table .p-datatable-tbody > tr:nth-child(odd) > td {
+  background-color: #fff !important; /* Dark theme ka base color */
+  color: #0a0b0c !important;
+}
+
+/* EVEN ROWS (2nd, 4th, 6th, 8th row...) ke liye alag color */
+:host ::ng-deep .premium-p-table .p-datatable-tbody > tr:nth-child(even) > td {
+  background-color: #fff !important; /* Thoda sa light color striping ke liye */
+  color: #0a0b0c !important;
+}
+
+
+
+/* Unplanned Footer - Lighter Premium Blue */
+:host ::ng-deep .premium-p-table.blue-table.p-datatable .p-datatable-tfoot > tr > td {
+  background-color:#2f5684 !important; /* Pehle se thoda light kiya hai */
+  /* border: 1px solid #1f2d4e !important; */
+  text-align: center !important;
+  padding: 0px 10px !important;
+}
+
+/* Breakdown Footer - Lighter Premium Purple */
+:host ::ng-deep .premium-p-table.purple-table.p-datatable .p-datatable-tfoot > tr > td {
+  background-color: #2f5684 !important; /* Pehle se thoda light kiya hai */
+  /* border: 1px solid #1f2d4e !important; */
+  text-align: center !important;
+  padding: 0px 10px !important;
+}
+
+/* YE CLASS TEXT KO CUT HONE SE ROKEGI */
+.dynamic-footer-cell {
+  white-space: nowrap !important;
+  min-width: 175px !important; /* Thodi width fix kardi taki text cut na ho */
+}
+
+:host ::ng-deep .card-body {
+    -webkit-box-flex: 1 !important;
+    -ms-flex: 1 1 auto !important;
+    flex: 1 1 auto !important;
+    
+    padding: 0.25rem 0.25rem !important; 
+}
+
+
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
+    border: 1px solid var(--pms-input-border-color) !important;
+    border-bottom: none !important;
+    border-right: none !important;
+    background-color: #2f5684 !important;
+    color: #fff !important;
+    height: 30px !important;
+    font-weight: normal !important;
+}
+
+/* ==========================================================
+   TABLE HEADER ICONS (SORT & FILTER) TO WHITE
+   ========================================================== */
+
+/* 1. Sort Icon ko white karne ke liye */
+:host ::ng-deep .p-datatable .p-sortable-column .p-sortable-column-icon {
+    color: #ffffff !important;
+}
+
+/* 2. Filter Menu Icon ko white karne ke liye */
+:host ::ng-deep .p-datatable .p-column-filter-menu-button {
+    color: #ffffff !important;
+}
+
+/* 3. Filter Icon ke andar (agar inner element le raha ho color) */
+:host ::ng-deep .p-datatable .p-column-filter-menu-button .pi {
+    color: #ffffff !important;
+}
+
+/* 4. Hover effect (Jab mouse icon ya column par le jao tab bhi white hi rahe) */
+:host ::ng-deep .p-datatable .p-sortable-column:hover .p-sortable-column-icon {
+    color: #f8f9fa !important;
+}
+:host ::ng-deep .p-datatable .p-column-filter-menu-button:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Halki si white background hover par */
+}
+
+
+/* ===========================
+   Premium KPI Table
+=========================== */
+
+:host ::ng-deep .kpi-table{
+
+    border:1px solid #d8dee7;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+/* HEADER */
+
+:host ::ng-deep .kpi-table .p-datatable-thead>tr>th{
+
+    /* background:#ffffff !important; */
+
+    color:#000 !important;
+
+    font-size:12px;
+
+    font-weight:500;
+
+    text-align:center;
+
+    line-height:17px;
+
+    padding:6px 8px !important;
+
+    border-top:none !important;
+
+    border-left:none !important;
+
+    border-right:1px solid #edf2f7 !important;
+
+    border-bottom:2px solid #d6dee8 !important;
+}
+
+/* BODY */
+
+:host ::ng-deep .kpi-table .p-datatable-tbody>tr>td{
+
+    background:#ffffff !important;
+
+    color:#374151 !important;
+
+    font-size:12px;
+
+    font-weight:400;
+
+    text-align:center;
+
+    padding:4px 8px !important;
+
+    border-top:none !important;
+
+    border-left:none !important;
+
+    border-right:1px solid #f3f4f6 !important;
+
+    border-bottom:1px solid #edf2f7 !important;
+}
+
+/* Zebra */
+
+:host ::ng-deep .kpi-table .p-datatable-tbody>tr:nth-child(even)>td{
+
+    background:#fafbfc !important;
+
+}
+
+/* Hover */
+
+:host ::ng-deep .kpi-table .p-datatable-tbody>tr:hover>td{
+
+    background:#f6f9fc !important;
+
+}
+
+/* Period */
+
+.period-cell{
+
+    font-weight:500;
+
+    color:#111827;
+}
+
+/* Column Group Divider */
+
+.group-divider{
+
+    border-right:2px solid #d8dee7 !important;
+
+}
+
+/* Header Group Divider */
+
+:host ::ng-deep .kpi-table .p-datatable-thead .group-divider{
+
+    border-right:2px solid #d8dee7 !important;
+
+}
+
+/* Remove outer right border */
+
+:host ::ng-deep .kpi-table .p-datatable-thead>tr>th:last-child,
+:host ::ng-deep .kpi-table .p-datatable-tbody>tr>td:last-child{
+
+    border-right:none !important;
+
   }

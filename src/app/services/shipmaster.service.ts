@@ -36,6 +36,7 @@ export class ShipmasterService {
     return this.httpClient.get<any>(this.linkurl + 'position/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+  
   // Add New position
   addPosition(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addPosition', formData, httpOptions)
@@ -1722,6 +1723,22 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&FleetId=${formData.fleetId}&DataType=${formData.dataType}`, httpOptions);
   }
 
+  GetDefectDetailsByCategory(
+    formData: any,
+    categoryName: string,
+  ): Observable<any> {
+    const vesselId =
+      environment.location === 'Vessel'
+        ? environment.vesselId
+        : formData.vesselId;
+    const encodedCategory = encodeURIComponent(categoryName);
+
+    return this.httpClient.get<any>(
+      `${this.linkurl}defectDetailsByCategory?Type=${formData.dataType}&ChartType=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&CategoryName=${encodedCategory}`,
+      httpOptions,
+    );
+  }
+
   //#endregion
 
   //#region Dashboard KPI Tend
@@ -1732,6 +1749,18 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
   KPIChartData(form): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'KPIChartData', form, httpOptions)
       .pipe(catchError(this.handleError));
+  }
+
+  getUnplannedJobTrend(filter: any) {
+    return this.httpClient.get<any>(`${this.linkurl}UnplannedJobTrendBySP`, {
+      params: filter,
+    });
+  }
+
+  getUnplannedJobDetails(filter: any) {
+    return this.httpClient.get<any>(`${this.linkurl}UnplannedJobDetailsBySP`, {
+      params: filter,
+    });
   }
 
   rptOverDue(): Observable<any> {

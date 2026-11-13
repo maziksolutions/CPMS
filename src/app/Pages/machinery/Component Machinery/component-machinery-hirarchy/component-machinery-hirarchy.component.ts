@@ -435,6 +435,7 @@ formData.append('data', JSON.stringify(this.componentForm.value));
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
+    this.sfm.componentId.setValue("All");
     this.machineryService.GetPmslist(this.searchForm.value)
       .subscribe((response) => {
         if (response.data.length == 0)
