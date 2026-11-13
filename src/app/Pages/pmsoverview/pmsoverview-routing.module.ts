@@ -34,6 +34,7 @@ import { AddCounterDetailComponent } from './counters/add-counter-detail/add-cou
 import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
 import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
 import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
+import { InventoryExplorerCentralComponent } from './inventory-explorer-central/inventory-explorer-central.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -71,6 +72,8 @@ const routes: Routes = [
       { path: 'maintenanceForecastCentral', component: MaintenanceForecastCentralComponent, canActivate: [Guard] },
       { path: 'jobCompletionCentral/:shipComponentJobLinkId/:id', component: JobCompletionCentralComponent, canActivate: [Guard] },
       { path: 'PMSOverviewCentral', component: PMSOverviewCentralComponent, canActivate: [Guard] },
+      { path: 'InventoryExplorerCentral/:id/:vesselId', component: InventoryExplorerCentralComponent, canActivate: [Guard] },
+      
        { path: 'maintenenceHistory', component: CompletedMaintenancesComponent, canActivate: [Guard] },
     ]
   }
