@@ -31,7 +31,9 @@ jobCode:any;jobTypes:any[];jobGroups:any[];responsibilities:any[];categories:any
   componentSearchForm: FormGroup; page: number = 1;pageNumber: number = 0;firstComponentLinked: number = 0;
 
 constructor(private fb: FormBuilder, private route: ActivatedRoute,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitservice: UnitmasterService, private TypemasterService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, 
+    private machineryService: MachineryService, private unitservice: UnitmasterService, private TypemasterService: TypemasterService, 
+    private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
 
 ngOnDestroy() {
     $('#maintenanceMachinery').removeClass('active');

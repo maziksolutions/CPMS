@@ -31,6 +31,15 @@ export class SpareAssemblyLibraryComponent extends PaginatedListBase implements 
   rights: RightsModel; pkey: number = 0;
   spareAssemblyLibraryForm: FormGroup; selectedIndex: any;
 
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+
+private readonly defaultSearch = {
+  spareAssembly: '',
+  filterType: 8,
+};
+
 
   constructor(private swal: SwalToastService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService, private router: Router, private fb: FormBuilder, private exportExcelService: ExportExcelService, private libraryService: LibraryService,
     private centralAuditLogService: CentralAuditLogService, private dialog: DialogService
@@ -58,6 +67,10 @@ export class SpareAssemblyLibraryComponent extends PaginatedListBase implements 
       keyword: [''],
       excel: ['']
     });
+
+    //Side filter gurmani
+    this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+
     this.loadRights();
     this.loadData(0);
 
@@ -83,11 +96,16 @@ export class SpareAssemblyLibraryComponent extends PaginatedListBase implements 
   }
 
   loadData(status: number) {
-    this.loader.start();
+    if (this.isSearch) {
+    this.searchData(status);
+    return;
+    }
+
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
+    this.loader.start();
     this.libraryService
       .getSpareAssemblys(this.searchForm.value)
       .pipe(finalize(() => this.loader.stop()))
@@ -341,4 +359,51 @@ export class SpareAssemblyLibraryComponent extends PaginatedListBase implements 
     });
   }
 
+  //side filter gurmani
+  SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.searchData(this.flag);
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(0);          // isSearch is false, so the old API runs
+}
+
+private searchData(status?: number) {
+  this.loader.start();
+  this.selection = [];
+
+  const payload = {
+    ...this.searchFormMain.getRawValue(),
+    pageNumber: this.pageNumber,
+    pageSize: this.rows,
+    status: this.searchForm.value.status ?? 0,   // CHANGE: use the real active/archived control
+    excel: 'False'
+  };
+
+  this.libraryService.SpareAssemblyLibrarySearch(payload)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        if (status !== undefined) { this.flag = status; }
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+        if (response.total == 0) {
+          this.first = 0; // Normalization Pagination Gurmani
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
+}
 }

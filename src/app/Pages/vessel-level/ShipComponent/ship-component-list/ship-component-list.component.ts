@@ -31,7 +31,37 @@ export class ShipComponentListComponent extends PaginatedListBase implements OnI
   selectedId: any = '0';      // use the same default your first call uses
   selectedType: any = 'component';
 
-  // first: number = 0; flag; PageTotal: number = 0; rows: number = 200;  pageNumber: number = 0;
+
+  // ---------- Side Filter ----------
+  machineryComponents: any[] = [];
+  vessels: any[] = [];
+selected: any[] = [];      // suggestions for the Machinery Component autocomplete
+searchFormMain: FormGroup;
+isSearch = false;
+shipComponent: any[] = [];
+
+originOptions = [
+  { label: 'Auto', value: 'Auto' },
+  { label: 'Manual', value: 'Manual' },
+];
+
+private readonly defaultSearch = {
+  sfVesselId: '',
+  shipComponentName: '',
+  shipComponentCode: '',
+  serialNo: '',
+  sfMacComponentId: '',
+  origin: '',
+  filterType: 8,
+};
+
+private sideFilterValues() {
+  const raw: any = { ...this.searchFormMain.getRawValue() };
+  const mc = raw.machineryComponent;
+  raw.sfMacComponentId = (mc && typeof mc === 'object') ? mc.macComponentId : '';
+  delete raw.machineryComponent;
+  return raw;
+}
 
   ShipComponentId: any; Id: any; searchForm: FormGroup; selection: any[]; 
   rights: RightsModel; dataSource: any[];
@@ -41,7 +71,7 @@ export class ShipComponentListComponent extends PaginatedListBase implements OnI
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router: Router,
-    private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
+    private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService, private vesselService: VesselLevelService,
     private swal: SwalToastService, private userManagementService: UserManagementService,private activeRoute: RouteService,
     private centralAuditLogService: CentralAuditLogService,private pmsHierarchyService: PMSHierarchyService,private loader: NgxUiLoaderService) 
     { super() }
@@ -77,7 +107,7 @@ export class ShipComponentListComponent extends PaginatedListBase implements OnI
     }
 
     this.loadRights();
-this.loadTemplateTree('Default');
+    this.loadTemplateTree('Default');
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -108,6 +138,11 @@ this.loadTemplateTree('Default');
         this.loadShipComponents(0,0,'component');
       }
     });
+
+    // Side Filter
+  this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+  this.loadVessels();
+  this.loadMachineryComponents();
   }
 
   get sfm() {
@@ -165,6 +200,7 @@ this.loadTemplateTree('Default');
 }
 
   loadShipComponents(status: number,componentId,type) {
+    
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -185,9 +221,18 @@ this.loadTemplateTree('Default');
   this.sfm.type.setValue(type);
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
     this.loader.start();
+const payload = this.isSearch
+  ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
+  : this.searchForm.value;
+
+const request$ = this.isSearch
+  ? this.vesselLevelService.ShipComponentSearch(payload)
+  : this.vesselLevelService.GetShipComponent(this.searchForm.value);
+
     this.vesselLevelService
       .GetShipComponent(this.searchForm.value)
       .pipe(finalize(() => this.loader.stop()))
+      request$
       .subscribe({
       next: (response) => {
         this.flag = status;
@@ -528,5 +573,56 @@ transformData(data: TemplateTree[]): TreeNode[] {
 }
   //#endregion
 
+  //Sidebar Filter
+loadShipNames() {
+  this.vesselLevelService.getShipComponentNames(0, this.VesselId).subscribe((response) => {
+    // the API returns plain text, so wrap each name for the dropdown
+    this.shipComponent = response.status
+      ? response.data.map((n: string) => ({ label: n, value: n }))
+      : [];
+  });
+}
+
+SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.loadData(this.flag);    // keeps the selected vessel and tree node
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(this.flag);
+}
+
+search($event: any) {
+  this.vesselLevelService.loadautoMachineryComponents($event.query).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+
+loadVessels() {
+  this.userManagementService.getUserVesselHierarchy().subscribe((response) => {      // CHANGE: your real service and method
+    this.vessels = response.status ? response.data : [];
+  });
+}
+
+loadMachineryComponents() {
+  this.vesselLevelService.getMachineryComponentOptions(0).subscribe((response) => {
+    this.machineryComponents = response.status
+      ? response.data.map((c: any) => ({
+          label: c.componentCode ? `${c.componentName} (${c.componentCode})` : c.componentName,
+          value: c.macComponentId
+        }))
+      : [];
+  });
+}
+
 
 }
+

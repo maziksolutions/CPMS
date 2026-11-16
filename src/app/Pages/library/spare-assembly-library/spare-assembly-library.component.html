@@ -348,3 +348,49 @@
     </div>
   </div>
 </div>
+
+
+<!-- Side filter gurmani -->
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+    </div>
+    <small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
+  </div>
+</a>
+
+<div class="offcanvas offcanvas-end settings-panel search-panel-wide border-0" id="settings-offcanvas" tabindex="-1">
+  <div class="offcanvas-header settings-panel-header bg-primary">
+    <h5 class="text-white">Search</h5>
+    <button class="btn-close btn-close-white" type="button" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body scrollbar-overlay px-card">
+    <form [formGroup]="searchFormMain" (ngSubmit)="SearchSubmit()">
+
+      <!-- Match All / Match Any -->
+  <div class="py-2 px-3 bg-light border mb-3">
+    <p-radioButton [value]="8" formControlName="filterType" inputId="matchAll"></p-radioButton>
+    <label for="matchAll" class="mb-0 ms-1">Match All</label>
+    &nbsp;&nbsp;
+    <p-radioButton [value]="9" formControlName="filterType" inputId="matchAny"></p-radioButton>
+    <label for="matchAny" class="mb-0 ms-1">Match Any</label>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-sm">
+      <label class="m-b-5">Name</label>
+      <input type="text" formControlName="spareAssembly" class="form-control form-small" placeholder="Enter Name">
+    </div>
+  </div>
+
+
+      <hr>
+      <div class="float-end">
+        <button type="submit" class="btn btn-primary m-r-5" data-bs-dismiss="offcanvas">Search</button>
+        <button type="button" class="btn btn-secondary" (click)="ResetSearch()">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>

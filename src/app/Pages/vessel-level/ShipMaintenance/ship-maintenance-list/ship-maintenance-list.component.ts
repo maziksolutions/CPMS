@@ -17,6 +17,8 @@ import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { finalize } from 'rxjs/operators';
 import { RouteService } from 'src/app/services/route.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { MachineryService } from 'src/app/services/machinery.service';
 
 declare let Swal: any, $: any;
 @Component({
@@ -32,8 +34,30 @@ export class ShipMaintenanceListComponent
   ShipMaintenanceId: any; Id: any; searchForm: FormGroup; selection: any[]; rights: RightsModel;
   dataSource: any[]; VesselId: any; targetLoc: string;
   
-  //Normalization Pagination Gurmani
-  // rows: number = 200; first: number = 0; pageNumber: number = 0; flag; PageTotal: number=0;
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+maintenanceNames: any[] = [];
+
+criticalOptions = [
+  { label: 'Yes', value: 'Yes' },
+  { label: 'No', value: 'No' },
+];
+
+private readonly defaultSearch = {
+  sfVesselId: '',
+  jobName: '',
+  jobCode: '',
+  sfMacMaintenanceId: '',
+  jobTypeId: '',
+  sfCritical: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};  
+
+vessels: any[] = [];
+maintenanceMachineries: any[] = [];
+jobTypes: any[] = []
+
 
   constructor(
     private fb: FormBuilder,
@@ -46,6 +70,9 @@ export class ShipMaintenanceListComponent
     private userManagementService: UserManagementService,
     private centralAuditLogService: CentralAuditLogService,
     private loader: NgxUiLoaderService,private activeRoute: RouteService,
+    private vesselService: VesselLevelService,
+    private unitmasterService: UnitmasterService,
+    private machineryService: MachineryService
   ) {
     super(); //Normalization Pagination Gurmani
   }
@@ -105,6 +132,11 @@ export class ShipMaintenanceListComponent
         this.loadData(0);
       }
     });
+
+     this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+       this.loadMachineryjobs();
+       this.loadJobTypes();
+       this.loadVessels();  
   }
 
   get sfm() {
@@ -139,6 +171,12 @@ export class ShipMaintenanceListComponent
   }
 
   loadData(status: number) {
+
+      if (this.isSearch) {
+    this.searchData(status);
+    return;
+  }
+
     this.loader.start();
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
@@ -382,4 +420,83 @@ export class ShipMaintenanceListComponent
         });
       });
   }
+
+  //side filter
+
+loadMaintenanceNames() {
+  this.vesselLevelService.getShipMaintenanceNames(0, this.VesselId).subscribe((response) => {
+    // the API returns plain text, so wrap each name for the dropdown
+    this.maintenanceNames = response.status
+      ? response.data.map((n: string) => ({ label: n, value: n }))
+      : [];
+  });
+}
+
+SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.loadData(this.flag);    // keeps the selected vessel
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(this.flag);
+}
+
+private searchData(status: number) {
+  if (this.VesselId == 0 || this.VesselId == null) {
+    this.swal.info('Please select Vessel.');
+    return;
+  }
+
+  this.loader.start();
+  this.selection = [];
+  this.sfm.pageNumber.setValue(this.pageNumber);
+  this.sfm.pageSize.setValue(this.rows);
+  this.sfm.excel.setValue('False');
+
+  // side filter values are added on top of the normal searchForm values
+  const payload = { ...this.searchForm.value, ...this.searchFormMain.getRawValue() };
+
+  this.vesselLevelService.ShipMaintenanceSearch(payload)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = 0; // Normalization Pagination Gurmani
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
+}
+
+loadVessels() {
+  this.userManagementService.getUserVesselHierarchy().subscribe((response) => {      // CHANGE: same call as on the Ship Component page
+    this.vessels = response.status ? response.data : [];
+  });
+}
+
+loadMachineryjobs() {
+  this.machineryService.getMaintenanceMachineriess(0).subscribe((response) => {
+    this.maintenanceMachineries = response.status ? response.data : [];
+  });
+}
+
+loadJobTypes() {
+  this.unitmasterService.getJobTypes(0).subscribe((response) => {
+    this.jobTypes = response.status ? response.data : [];
+  });
+}
+
 }

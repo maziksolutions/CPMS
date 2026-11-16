@@ -20,6 +20,8 @@ import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/commo
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { finalize } from 'rxjs/operators';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { LibraryService } from 'src/app/services/library.service';
 
 declare let Swal: any, $: any;
 @Component({
@@ -29,8 +31,33 @@ declare let Swal: any, $: any;
       providers: [DialogService]
 })
 export class ComponentMachineryHirarchyComponent extends PaginatedListBase implements OnInit{
-  //Normalization Pagination Gurmani
-  // currentPage = 0; rows: number = 200; pageNumber: number = 0; flag; PageTotal: number = 0;  first: number = 0; pageSize = 200; pageTotal: number = 0;
+
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+
+makers: any[] = [];
+componentLibraries: any[] = [];
+
+originOptions = [
+  { label: 'Auto', value: 'Auto' },
+  { label: 'Manual', value: 'Manual' },
+];
+
+private readonly defaultSearch = {
+  componentName: '',
+  componentCode: '',
+  makerId: '',
+  modelNo: '',
+  libComponentId: '',
+  partNo: '',
+  origin: '',
+  version: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};
+
+componentNames: any[] = [];
+
 
 ComponentId: any; searchForm: FormGroup;selection: any[];componentForm: FormGroup; 
 Id: any; rights: RightsModel; dataSource: any[];
@@ -110,7 +137,7 @@ finalSparesToImport: number = 0;
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
       private swal: SwalToastService,private pmsHierarchyService: PMSHierarchyService, 
       private userManagementService: UserManagementService,private vesselManagementService: VesselManagementService,
-      private centralAuditLogService: CentralAuditLogService) {
+      private centralAuditLogService: CentralAuditLogService, private typeService: TypemasterService,private libraryService: LibraryService,) {
         super(); //Normalization Pagination Gurmani
        }
 ngOnDestroy() {
@@ -146,6 +173,11 @@ this.searchForm = this.fb.group({
       makerId: ['0']
     });
 
+ this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+
+   this.loadMakers();
+  this.loadComponentLibraries();
+  this.loadComponentNames();
     
     this.loadComponentList('All','component',0)
     this.loadTemplateTree('Default');
@@ -260,34 +292,38 @@ transformData(data: TemplateTree[]): TreeNode[] {
 }
 
   loadComponentList(id, type, status) {
-    // this.ngxUiLoaderService.start();
-    // this.pageTotal = 0; //Gurmani Normalization Pagination
     this.selectedId = id;
-  this.selectedType = type;
-    this.flag = status; //Gurmani Normalization Pagination
+    this.selectedType = type;
+    this.flag = status;
     this.activeMaker = id;
     this.Type = type;
     this.sfm.componentId.setValue(id);
     this.sfm.type.setValue(type);
     this.sfm.status.setValue(status);
-    // this.sfm.pageNumber.setValue(this.currentPage);
     this.sfm.pageNumber.setValue(this.pageNumber);
-    // this.sfm.pageSize.setValue(this.pageSize);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
-        this.loader.start();
+    this.loader.start();
+    //Side Filter
+    const payload = this.isSearch
+  ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
+  : this.searchForm.value;
+
+const request$ = this.isSearch
+  ? this.machineryService.PmsMasterSearch(payload)
+  : this.machineryService.GetPmslist(this.searchForm.value);
+
     this.machineryService.GetPmslist(this.searchForm.value)
+       request$
       .pipe(finalize(() => this.loader.stop()))
       .subscribe({
         next: (response) => {
           if (response.status) {
             this.dataSource = response.data;
-            // this.pageTotal = response.total;
             this.PageTotal = response.total;
           } else {
             this.dataSource = [];
           }
-          // this.ngxUiLoaderService.stop();
         },
         error: (err) => {
           this.dataSource = [];
@@ -1044,5 +1080,41 @@ openHistoryPopup(row: any) {
     });
   }
 
+  //Side Filter
+  SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.loadData(this.flag);    // keeps the selected tree node
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(this.flag);
+}
+
+loadMakers() {
+  this.typeService.getMakers(0).subscribe((response) => {
+    this.makers = response.status ? response.data : [];
+  });
+}
+
+loadComponentLibraries() {
+  this.libraryService.getComponentLibraries(0).subscribe((response) => {
+    this.componentLibraries = response.status ? response.data : [];
+  });
+}
+
+loadComponentNames() {
+  this.machineryService.getComponentMachineryNames(0).subscribe((response) => {
+    // the API returns plain text, so wrap each name for the dropdown
+    this.componentNames = response.status
+      ? response.data.map((n: string) => ({ label: n, value: n }))
+      : [];
+  });
+}
 
 }

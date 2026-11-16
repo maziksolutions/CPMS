@@ -32,6 +32,22 @@ export class MaintenanceProcedureLibraryComponent extends PaginatedListBase impl
   procedureId: any; Id: any;
   //Normalization Pagination Gurmani
   // PageTotal: any; pageNumber: number = 0; rows: number = 200; first: number = 0; page: number = 1; 
+
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+
+typeOptions = [
+  { label: 'Safety', value: 'Safety' },
+  { label: 'Operational', value: 'Operational' },
+];
+
+private readonly defaultSearch = {
+  procedure: '',
+  procedureCode: '',
+  procedureType: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};
   
 constructor(private fb: FormBuilder, private router: Router, public dialog: DialogService, 
             private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, 
@@ -72,6 +88,10 @@ ngOnInit(): void {
             excel: [''],
             type:['']
           });
+
+            // Side Filter
+          this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+
           this.loadRights();
           this.loadData(0);
 }
@@ -95,7 +115,11 @@ get sfm() { return this.searchForm.controls };
   }
 
   loadData(status: number) {
-    this.loader.start();
+    if (this.isSearch) {
+    this.searchData(status);
+    return;
+    }
+
     this.selection = [];
 
     if (this.Id != '0') {
@@ -111,6 +135,7 @@ get sfm() { return this.searchForm.controls };
     }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
+    this.loader.start();
     this.libraryService.getMaintenanceProceduress(this.searchForm.value)
       .pipe(finalize(() => this.loader.stop()))
       .subscribe({
@@ -316,4 +341,51 @@ loadDataMaintenanceProToType(value: number) {
   
     });
   }
+
+  //side filter gurmani
+  SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.searchData(this.flag);
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(0);          // isSearch is false, so the old API runs
+}
+
+private searchData(status?: number) {
+  this.loader.start();
+  this.selection = [];
+
+  const payload = {
+    ...this.searchFormMain.getRawValue(),
+    pageNumber: this.pageNumber,
+    pageSize: this.rows,
+    status: this.searchForm.value.status ?? 0,   // CHANGE: use the real active/archived control
+    excel: 'False'
+  };
+
+  this.libraryService.MaintenanceProcedureSearch(payload)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        if (status !== undefined) { this.flag = status; }
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = 0; // Normalization Pagination Gurmani
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
+}
 }
