@@ -2,3 +2,9 @@
   {
     color:#f54141 !important;
   }
+
+  
+  .offcanvas.settings-panel.search-panel-wide {
+  width: 510px;
+  max-width: 100vw;
+}

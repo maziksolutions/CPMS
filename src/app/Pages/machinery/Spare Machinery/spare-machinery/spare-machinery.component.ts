@@ -13,6 +13,8 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { finalize } from 'rxjs/operators';
+import { LibraryService } from 'src/app/services/library.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 
 declare let Swal: any, $: any;
 @Component({
@@ -24,7 +26,27 @@ declare let Swal: any, $: any;
 export class SpareMachineryComponent extends PaginatedListBase implements OnInit{
 MacSpareId: any; searchForm: FormGroup;selection: any[];
   Id: any; 
-  //  rows: number = 200;pageNumber: number = 0;  flag; PageTotal: number=0;first: number = 0;
+
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+spareNames: any[] = [];
+
+private readonly defaultSearch = {
+  inventoryName: '',
+  inventoryCode: '',
+  rob: '',
+  libSpareId: '',
+  libPositionId: '',
+  categoryId: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};
+
+spareLibraries: any[] = [];
+positions: any[] = [];
+categories: any[] = [];
+
+
    rights: RightsModel; dataSource: any[];
 InventoryName:string;selectedSpares: any[] = [];
 
@@ -32,7 +54,7 @@ InventoryName:string;selectedSpares: any[] = [];
       private exportExcelService: ExportExcelService, private router: Router,
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
       private swal: SwalToastService, private userManagementService: UserManagementService,
-      private loader: NgxUiLoaderService) {
+      private loader: NgxUiLoaderService, private typeservice: TypemasterService, private libraryService: LibraryService) {
         super();
        }
 
@@ -62,7 +84,15 @@ ngAfterViewInit() {
           excel: ['']
         });
 
-          this.loadRights();
+        
+        this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+  this.loadSpareNames();
+  this.loadCategory();
+  this.loadPosition();
+  this.loadLibSpares();
+        
+        this.loadRights();
+
   this.loadData(0);
   }
   get sfm() { return this.searchForm.controls };
@@ -89,6 +119,11 @@ loadDataSpareToStatus(value: number) {
       this.loadData(value);
     }
 loadData(status: number) {
+
+  if (this.isSearch) {
+    this.searchData(status);
+    return;
+  }
     this.selection = [];
     if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
@@ -234,5 +269,78 @@ onPageChange(event: any) {
   getLink(Id) {
     return `${btoa(Id)}`;
   }
+
+  //Side Filter
+  loadSpareNames() {
+  this.machineryService.getSpareMachineryNames(0).subscribe((response) => {
+    // the API returns plain text, so wrap each name for the dropdown
+    this.spareNames = response.status
+      ? response.data.map((n: string) => ({ label: n, value: n }))
+      : [];
+  });
+}
+
+SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.searchData(this.flag);
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(this.flag);   // isSearch is false, so the old API runs
+}
+
+private searchData(status?: number) {
+  this.loader.start();
+  this.selection = [];
+
+  const payload = {
+    ...this.searchFormMain.getRawValue(),
+    pageNumber: this.pageNumber,
+    pageSize: this.rows,
+    status: status ?? this.flag ?? 0,     // CHANGE: confirm 0/1 is active/archived on this page
+    excel: 'False'
+  };
+
+  this.machineryService.SpareMachinerySearch(payload)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        if (status !== undefined) { this.flag = status; }
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = 0;
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
+
+loadLibSpares() {
+  this.libraryService.getSparess(0).subscribe((response) => {
+    this.spareLibraries = response.status ? response.data : [];
+  });
+}
+loadPosition() {
+  this.libraryService.getPostionss(0).subscribe((response) => {
+    this.positions = response.status ? response.data : [];
+  });
+}
+loadCategory() {
+  this.typeservice.getCategories(0).subscribe((response) => {
+    this.categories = response.status
+      ? response.data.filter(x => x.categoryType == 'Inventory')
+      : [];
+  });
+}
 
 }

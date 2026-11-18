@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -66,6 +66,30 @@ AddShipComponent(formData): Observable<any> {
       &PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}
       &FleetId=${formData.fleetId}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
   }
+
+  // Ship Component side-filter search
+ShipComponentSearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}filterShipComponentSearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
+// Names for the Name dropdown
+getShipComponentNames(status, vesselId): Observable<any> {
+  const v = encodeURIComponent(vesselId ?? '');
+  return this.httpClient.get<any>(`${this.linkurl}shipComponentNames/${status}?vesselId=${v}`, httpOptions);
+}
+
+getMachineryComponentOptions(status): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}machineryComponentOptions/${status}`, httpOptions);
+}
+
 //#endregion
 
 //#region  Ship Maintenance
@@ -99,6 +123,24 @@ ArchiveShipMaintenance(jobs: any[]): Observable<string> {
      addShipMainenanceChecks(formData): Observable<any> {
     return this.httpClient.post(this.linkurl + 'addchecks', formData).pipe(catchError(this.handleError));
   }
+
+  // Ship Maintenance side-filter search
+ShipMaintenanceSearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}filterShipMaintenanceSearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
+getShipMaintenanceNames(status, vesselId): Observable<any> {
+  const v = encodeURIComponent(vesselId ?? '');
+  return this.httpClient.get<any>(`${this.linkurl}shipMaintenanceNames/${status}?vesselId=${v}`, httpOptions);
+}
 //#endregion
 
 
@@ -130,6 +172,31 @@ ArchiveShipSpare(jobs: any[]): Observable<string> {
     return this.httpClient.post<any>(this.linkurl + 'addShipSpareOther', formData)
       .pipe(catchError(this.handleError));
   }
+
+  // Ship Spare side-filter search
+ShipSpareSearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}filterShipSparessSearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
+// Names for the Name dropdown
+getShipSpareNames(status, vesselId): Observable<any> {
+  const v = encodeURIComponent(vesselId ?? '');
+  return this.httpClient.get<any>(`${this.linkurl}shipSpareNames/${status}?vesselId=${v}`, httpOptions);
+}
+
+// // Options for the Spare Assembly dropdown
+// getSpareAssemblyOptions(status): Observable<any> {
+//   return this.httpClient.get<any>(`${this.linkurl}spareAssemblyOptions/${status}`, httpOptions);
+// }
+
 //#endregion
 
 //#region  ShipSpareROB

@@ -27,3 +27,8 @@
     width: 67px;
 }
 
+.offcanvas.settings-panel.search-panel-wide {
+  width: 510px;
+  max-width: 100vw;
+}
+

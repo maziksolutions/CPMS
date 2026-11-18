@@ -16,6 +16,9 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { finalize } from 'rxjs/operators';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { LibraryService } from 'src/app/services/library.service';
 
 declare let Swal: any, $: any;
 @Component({
@@ -27,8 +30,28 @@ declare let Swal: any, $: any;
 export class MaintenanceMachineryComponent extends PaginatedListBase implements OnInit
 {
   MaintenanceId: any; searchForm: FormGroup; selection: any[];
-  //Normalization Pagination Gurmani
-  //rows: number = 200; pageNumber: number = 0; PageTotal: number=0; flag; first: number = 0;
+  
+  // ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+jobNames: any[] = [];
+
+private readonly defaultSearch = {
+  jobName: '',
+  jobCode: '',
+  libMaintenanceId: '',
+  jobTypeId: '',
+  jobGroupId: '',
+  categoryId: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};
+
+jobTypes: any[] = [];
+jobGroups: any[] = [];
+categories: any[] = [];
+maintenanceLibraries: any[] = [];
+
+
   Id: any; rights: RightsModel; dataSource: any[]; vessels: any[]; singleMaintenanceWithVesselsForm: FormGroup;
   selectedVessels: any[] = []; MaintenanceName: string; selectedMaintenances: any[] = [];
 
@@ -36,7 +59,8 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
     private machineryService: MachineryService,  private route: ActivatedRoute,  public dialog: DialogService,
     private swal: SwalToastService,  private userManagementService: UserManagementService,
     private vesselManagementService: VesselManagementService, private CentralAuditLogService: CentralAuditLogService,
-    private loader: NgxUiLoaderService
+    private loader: NgxUiLoaderService, private typemasterService: TypemasterService, private unitservice: UnitmasterService,
+    private libraryService: LibraryService
   ) {
     super();
   }
@@ -73,6 +97,16 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
       vesselIds: [''],
       maintenanceIds: [''],
     });
+
+      // Side Filter
+    this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+    this.loadJobNames();
+    this.loadMaintenanceLibraries();
+    this.loadCategory();
+    this.loadJobGroup();
+    this.loadJobType();
+    this.loadJobNames();
+
     this.loadRights();
     this.loadData(0);
   }
@@ -116,6 +150,11 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
   }
 
   loadData(status: number) {
+    if (this.isSearch) {
+    this.searchData(status);
+    return;
+    }
+
     this.loader.start();
     this.selection = [];
     if (this.Id != '0' && localStorage.getItem('searchCompany') != null) {
@@ -322,4 +361,84 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
       },
     );
   }
+
+  //Side Filter
+  loadJobNames() {
+  this.machineryService.getMaintenanceMachineryNames(0).subscribe((response) => {
+    // the API returns plain text, so wrap each name for the dropdown
+    this.jobNames = response.status
+      ? response.data.map((n: string) => ({ label: n, value: n }))
+      : [];
+  });
+}
+
+SearchSubmit() {
+  this.first = 0;
+  this.pageNumber = 0;
+  this.isSearch = true;
+  this.searchData(this.flag);
+}
+
+ResetSearch() {
+  this.isSearch = false;
+  this.first = 0;
+  this.pageNumber = 0;
+  this.searchFormMain.reset({ ...this.defaultSearch });
+  this.loadData(this.flag);   // isSearch is false, so the old API runs
+}
+
+private searchData(status?: number) {
+  this.loader.start();
+  this.selection = [];
+
+  const payload = {
+    ...this.searchFormMain.getRawValue(),
+    pageNumber: this.pageNumber,
+    pageSize: this.rows,
+    status: status ?? this.flag ?? 0,     // CHANGE: confirm 0/1 is active/archived on this page
+    excel: 'False'
+  };
+
+  this.machineryService.MaintenanceMachinerySearch(payload)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        if (status !== undefined) { this.flag = status; }
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = 0; // Normalization Pagination Gurmani
+        }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
+}
+
+loadJobType() {
+  this.unitservice.getJobTypes(0).subscribe((response) => {
+    this.jobTypes = response.status ? response.data : [];
+  });
+}
+loadJobGroup() {
+  this.unitservice.getJobGroups(0).subscribe((response) => {
+    this.jobGroups = response.status ? response.data : [];
+  });
+}
+loadCategory() {
+  this.typemasterService.getCategories(0).subscribe((response) => {
+    this.categories = response.status
+      ? response.data.filter(x => x.categoryType == 'Maintenance')
+      : [];
+  });
+}
+loadMaintenanceLibraries() {
+  this.libraryService.getMaintenanceLibrary(0).subscribe((response) => {   // CHANGE: your real method name
+    this.maintenanceLibraries = response.status ? response.data : [];
+  });
+}
+
 }

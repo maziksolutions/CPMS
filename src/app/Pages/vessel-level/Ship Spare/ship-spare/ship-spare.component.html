@@ -179,3 +179,103 @@
         </div>
     </div>
 </div>
+
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" (click)="loadSpareNames()">
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+    </div>
+    <small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
+  </div>
+</a>
+
+<div class="offcanvas offcanvas-end settings-panel search-panel-wide border-0" id="settings-offcanvas" tabindex="-1">
+  <div class="offcanvas-header settings-panel-header bg-primary">
+    <h5 class="text-white">Search</h5>
+    <button class="btn-close btn-close-white" type="button" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body scrollbar-overlay px-card">
+    <form [formGroup]="searchFormMain" (ngSubmit)="SearchSubmit()">
+
+      <!-- Match All / Match Any -->
+      <div class="py-2 px-3 bg-light border mb-3">
+        <p-radioButton [value]="8" formControlName="filterType" inputId="matchAll"></p-radioButton>
+        <label for="matchAll" class="mb-0 ms-1">Match All</label>
+        &nbsp;&nbsp;
+        <p-radioButton [value]="9" formControlName="filterType" inputId="matchAny"></p-radioButton>
+        <label for="matchAny" class="mb-0 ms-1">Match Any</label>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <label class="m-b-5">Vessel Name</label>
+          <div class="dropdownwithset">
+            <p-dropdown [options]="vessels" optionLabel="vesselName" optionValue="vesselId"
+              formControlName="sfVesselId" [filter]="true" filterBy="vesselName" [showClear]="true"
+              placeholder="Select Vessel"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-sm">
+          <label class="m-b-5">Name</label>
+          <div class="dropdownwithset">
+            <p-dropdown [options]="spareNames" optionLabel="label" optionValue="value"
+              formControlName="inventoryName" [filter]="true" filterBy="label" [showClear]="true"
+              placeholder="Select Name"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <label class="m-b-5">Code</label>
+          <input type="text" formControlName="inventoryCode" class="form-control form-small" placeholder="Enter Code">
+        </div>
+        <div class="col-sm">
+          <label class="m-b-5">Machinery Spare</label>
+          <div class="dropdownwithset">
+    <p-dropdown [options]="spareMachineries" optionLabel="inventoryName" optionValue="macSpareId"
+      formControlName="sfMacSpareId" placeholder="Select Machinery Spare"
+      [filter]="true" filterBy="inventoryName" [showClear]="true" [resetFilterOnHide]="true"
+      emptyFilterMessage="No match found" scrollHeight="250px"></p-dropdown>
+  </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <label class="m-b-5">Spare Assembly</label>
+          <div class="dropdownwithset">
+            <p-dropdown [options]="spareAssemblies" optionLabel="spareAssembly" optionValue="libSpareAssemblyId"
+  formControlName="sfLibSpareAssemblyId" placeholder="Select Spare Assembly"
+  [filter]="true" filterBy="spareAssembly" [showClear]="true" [resetFilterOnHide]="true"
+  emptyFilterMessage="No match found" scrollHeight="250px"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-sm">
+          <label class="m-b-5">Position Name</label>
+          <div class="dropdownwithset">
+            <p-dropdown [options]="positions" optionLabel="positionName" optionValue="libPositionId" [filter]="true" filterBy="positionName" placeholder="Select Position"        
+             formControlName="sfLibPositionId" [showClear]="true" emptyMessage="No positions available" emptyFilterMessage="No match found"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <label class="m-b-5">Critical</label>
+          <div class="dropdownwithset">
+            <p-dropdown [options]="yesNoOptions" optionLabel="label" optionValue="value"
+              formControlName="sfCritical" [showClear]="true" placeholder="Select Critical"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="float-end">
+        <button type="submit" class="btn btn-primary m-r-5" data-bs-dismiss="offcanvas">Search</button>
+        <button type="button" class="btn btn-secondary" (click)="ResetSearch()">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>

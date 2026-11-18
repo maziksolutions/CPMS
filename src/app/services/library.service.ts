@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -46,6 +46,26 @@ addComponentLibrary(formData): Observable<any> {
   .pipe(catchError(this.handleError));
 }
 
+// Component Library side-filter search
+ComponentLibrarySearch(filter: any): Observable<any> {
+    let params = new HttpParams();
+
+    Object.keys(filter).forEach((key) => {
+      const value = filter[key];
+      // skip empty values so the backend treats them as "not selected"
+      if (value !== null && value !== undefined && value !== '') {
+        params = params.set(key, value);
+      }
+    });
+
+    return this.httpClient
+      .get<any>(`${this.linkurl}ComponentLibrarySearch`, {
+        params,
+        headers: httpOptions.headers,
+      })
+      .pipe(catchError(this.handleError));
+  }
+
 //#endregion
 
 
@@ -74,6 +94,23 @@ getJobLibraryById(id):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'jobLibrary/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
+
+  //Side Filter Gurmani
+  JobLibrarySearch(filter: any): Observable<any> {
+    let params = new HttpParams();
+    Object.keys(filter).forEach((key) => {
+      const value = filter[key];
+      if (value !== null && value !== undefined && value !== '') {
+        params = params.set(key, value);
+      }
+    });
+    return this.httpClient
+      .get<any>(`${this.linkurl}JobLibrarySearch`, {
+        params,
+        headers: httpOptions.headers,
+      })
+      .pipe(catchError(this.handleError));
+  }
 //#endregion
 
 //#region Spare Library
@@ -99,6 +136,19 @@ addSpareLibrary(formData): Observable<any> {
 getSpareLibraryById(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'spareLibrary/' + id,httpOptions)
   .pipe(catchError(this.handleError));
+}
+
+// Spare Library side-filter search
+SpareLibrarySearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}SpareLibrarySearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
 }
 //#endregion
 
@@ -146,6 +196,18 @@ getSparePositionById(id):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'positionLibrary/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
+// Position Library side-filter search
+PositionLibrarySearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}PositionLibrarySearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
 //#endregion
 
 //#region  SpareAssembly library
@@ -173,6 +235,19 @@ getSpareSpareAssemblyById(id):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 
+// Spare Assembly Library side-filter search
+SpareAssemblyLibrarySearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}SpareAssemblyLibrarySearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
 //#endregion
 
 //#region  Maintenance Procedure Library
@@ -196,6 +271,19 @@ UnArchiveMaintenanceProcedure(maintenanceProcedure: any[]): Observable < string 
 addMaintenanceProcedure(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addMaintenanceProcedure', formData, httpOptions)
   .pipe(catchError(this.handleError));
+}
+
+// Maintenance Procedure Library side-filter search
+MaintenanceProcedureSearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}MaintenanceProcedureSearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
 }
 //#endregion
 
@@ -221,6 +309,20 @@ addMaintenanceReference(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addMaintenanceReference', formData, httpOptions)
   .pipe(catchError(this.handleError));
 }
+
+// Maintenance Reference Library side-filter search
+MaintenanceReferenceSearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}MaintenanceReferenceSearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
 //#endregion
 
 

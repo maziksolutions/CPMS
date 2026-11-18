@@ -15,6 +15,8 @@ import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { environment } from 'src/environments/environment';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RouteService } from 'src/app/services/route.service';
+import { LibraryService } from 'src/app/services/library.service';
+import { MachineryService } from 'src/app/services/machinery.service';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-spare',
@@ -28,9 +30,39 @@ ShipSpareId:any;Id:any;searchForm: FormGroup;selection: any[];
 rights: RightsModel; dataSource:any[];
 VesselId: any;targetLoc: string;
 
+// ---------- Side Filter ----------
+searchFormMain: FormGroup;
+isSearch = false;
+spareNames: any[] = [];
+spareAssemblies: any[] = [];
+
+yesNoOptions = [
+  { label: 'Yes', value: 'Yes' },
+  { label: 'No', value: 'No' },
+];
+
+private readonly defaultSearch = {
+  sfVesselId: '',
+  inventoryName: '',
+  inventoryCode: '',
+  sfMacSpareId: '',
+  sfLibSpareAssemblyId: '',
+  sfLibPositionId: '',
+  sfCritical: '',
+  sfLinked: '',
+  filterType: 8,        // 8 = Match All, 9 = Match Any
+};
+
+
+vessels: any[] = [];
+spareMachineries: any[] = [];
+positions: any[] = [];
+
+
+
  constructor(private fb: FormBuilder,
-      private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService,
-      private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
+      private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService, private machineryService: MachineryService,
+      private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService, private libraryService: LibraryService,
       private swal: SwalToastService, private userManagementService: UserManagementService,private activeRoute: RouteService,) { super(); }
 
 ngOnInit(): void {
@@ -87,6 +119,13 @@ if (this.targetLoc == 'Vessel') {
       }
     });
 
+      // Side Filter
+  this.searchFormMain = this.fb.group({ ...this.defaultSearch });
+  this.loadVessels();
+  this.loadPosition();
+  this.loadSpareAssemblies();
+  this.loadSpareMachineries();
+
 }
  get sfm() { return this.searchForm.controls };
 
@@ -110,6 +149,11 @@ loadRights() {
 
 
 loadData(status: number) {
+    if (this.isSearch) {
+    this.searchData(status);
+    return;
+  }
+
     this.selection = [];
      if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -283,4 +327,99 @@ applyFilter() {
         this.first = 0;
         this.loadData(value);
       }
+
+
+    //Side Filter
+
+      loadSpareNames() {
+    this.vesselLevelService
+      .getShipSpareNames(0, this.VesselId)
+      .subscribe((response) => {
+        // the API returns plain text, so wrap each name for the dropdown
+        this.spareNames = response.status
+          ? response.data.map((n: string) => ({ label: n, value: n }))
+          : [];
+      });
+  }
+
+  SearchSubmit() {
+    this.first = 0;
+    this.pageNumber = 0;
+    this.isSearch = true;
+    this.loadData(this.flag); // keeps the selected vessel
+  }
+
+  ResetSearch() {
+    this.isSearch = false;
+    this.first = 0;
+    this.pageNumber = 0;
+    this.searchFormMain.reset({ ...this.defaultSearch });
+    this.loadData(this.flag);
+  }
+
+  private searchData(status: number) {
+    if (this.VesselId == 0 || this.VesselId == null) {
+      this.swal.info('Please select Vessel.');
+      return;
+    }
+
+    this.loader.start();
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+
+    // side filter values are added on top of the normal searchForm values
+    const payload = {
+      ...this.searchForm.value,
+      ...this.searchFormMain.getRawValue(),
+    };
+
+    this.vesselLevelService
+      .ShipSpareSearch(payload)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          if (response.total == 0) {
+            this.first = 0;
+          }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
+      });
+  }
+
+  loadVessels() {
+    this.userManagementService
+      .getUserVesselHierarchy()
+      .subscribe((response) => {
+        this.vessels = response.status ? response.data : [];
+      });
+  }
+
+  
+  loadPosition() {
+  this.libraryService.getPostionss(0).subscribe((response) => {
+    this.positions = response.status ? response.data : [];
+  });
 }
+
+loadSpareAssemblies() {
+  this.machineryService.loadLibSpareAssemblyautodata('__all__').subscribe((response) => {
+    this.spareAssemblies = Array.isArray(response) ? response : [];
+  })
+}
+
+loadSpareMachineries() {
+    this.machineryService.getSpareMachineriess(0).subscribe((response) => {
+    this.spareMachineries = response.status ? response.data : [];
+})
+}
+
+}
+

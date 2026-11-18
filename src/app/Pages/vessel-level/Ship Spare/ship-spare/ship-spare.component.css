@@ -1,0 +1,9 @@
+.offcanvas.settings-panel.search-panel-wide {
+  width: 510px;
+  max-width: 100vw;
+}
+
+.p-dropdown-panel,
+.p-multiselect-panel {
+  z-index: 2000 !important;
+}

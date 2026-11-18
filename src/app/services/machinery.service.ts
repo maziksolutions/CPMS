@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -91,6 +91,22 @@ getTemplateTreeBySPCentral(status): Observable<TemplateTree[]> {
 GetPmslist(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&Status=${formData.status}&ComponentId=${formData.componentId}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
+
+  PmsMasterSearch(filter: any): Observable<any> {
+    let params = new HttpParams();
+    Object.keys(filter).forEach(key => {
+      const value = filter[key];
+      if (value !== null && value !== undefined && value !== '') {
+        params = params.set(key, value);
+      }
+    });
+    return this.httpClient.get<any>(`${this.linkurl}filterPmsMasterSearch`, { params, headers: httpOptions.headers })
+      .pipe(catchError(this.handleError));
+  }
+
+  getComponentMachineryNames(status): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}componentMachineryNames/${status}`, httpOptions);
+}
   //#endregion
 
 //#region Maintenance Machinery
@@ -132,6 +148,24 @@ GetMaintenanceMachineryById(id): Observable<any> {
 getMacComponentsByJobId(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getMacComponentsByJobId?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&MaintenanceId=${formData.maintenanceId}&Excel=${formData.excel}`, httpOptions);
   }
+
+  // Maintenance Machinery side-filter search
+MaintenanceMachinerySearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}filterMaintenanceMachinerySearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
+// Names for the Name dropdown
+getMaintenanceMachineryNames(status): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}maintenanceMachineryNames/${status}`, httpOptions);
+}
 //#endregion
 
 
@@ -165,6 +199,24 @@ AddSpareMachinery(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addSpareOther', formData)
       .pipe(catchError(this.handleError));
   }
+
+  // Spare Machinery side-filter search
+SpareMachinerySearch(filter: any): Observable<any> {
+  let params = new HttpParams();
+  Object.keys(filter).forEach(key => {
+    const value = filter[key];
+    if (value !== null && value !== undefined && value !== '') {
+      params = params.set(key, value);
+    }
+  });
+  return this.httpClient.get<any>(`${this.linkurl}filterSpareMachinerySearch`, { params, headers: httpOptions.headers })
+    .pipe(catchError(this.handleError));
+}
+
+// Names for the Name dropdown
+getSpareMachineryNames(status): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}spareMachineryNames/${status}`, httpOptions);
+}
 //#endregion
 
  //#region  Machinery Component Link
