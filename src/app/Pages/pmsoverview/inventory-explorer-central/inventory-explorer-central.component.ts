@@ -23,6 +23,7 @@ import { PurchaseMasterService } from 'src/app/services/purchase-master.service'
 declare var $, Swal: any;
 import { finalize } from 'rxjs/operators';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
+import { RouteService } from 'src/app/services/route.service';
 @Component({
   selector: 'app-inventory-explorer-central',
   templateUrl: './inventory-explorer-central.component.html',
@@ -107,7 +108,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   selectionComponent: any[]; loading: boolean; isAddReqButton: boolean = false;
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
-    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
+    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,private activeRoute: RouteService,
     private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
     private typemasterService: TypemasterService, private unitmasterService: UnitmasterService,
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private purService: PurchaseMasterService,private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,) { }
@@ -261,7 +262,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
     this.loadVessels();
     this.loadDepartment();
     this.viewDivs('hierarchy');
-    this.loadSpareAssemblyByVessel();
+    // this.loadSpareAssemblyByVessel();
     this.loadPriority();
     this.loadCategory();
     this.loadPosition();
@@ -358,7 +359,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   loadTemplateTree() {
     this.ComponentPageTotal = 0;
     this.ngxUiLoaderService.start();
-    this.pmsHierarchyService.getTemplateTreeBySP(0)
+    this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
       .subscribe({
         next: (data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
@@ -678,11 +679,11 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
     this.activeAssembly = spareId;
     this.ssfm.pageNumber.setValue(this.currentAassembPage);
     this.ssfm.pageSize.setValue(this.rows);
-    this.ssfm.shipId.setValue(shipId);
+    // this.ssfm.shipId.setValue(shipId);
     this.ssfm.spareId.setValue(spareId);
     this.ssfm.excel.setValue('False');
     this.ngxUiLoaderService.start();
-    this.shipmasterService.Getspareassemblylist(this.SpareSearchForm.getRawValue()).subscribe({
+    this.vesselLevelService.Getspareassemblylist(this.SpareSearchForm.getRawValue()).subscribe({
       next: (response) => {
         this.ngxUiLoaderService.stop();
         if (response.status) {
@@ -720,14 +721,14 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
     this.ComponentType = type;
     this.ssfm.pageNumber.setValue(this.currentCompPage);
     this.ssfm.pageSize.setValue(this.pageSizeComp);
-    this.ssfm.vesselId.setValue(this.VesselId);
+     this.ssfm.vesselId.setValue(this.VesselId);
 
-    if (this.ssfm.vesselId.value == undefined) {
-      this.ssfm.vesselId.setValue(0);
-    }
+    // if (this.ssfm.vesselId.value == undefined) {
+    //   this.ssfm.vesselId.setValue(0);
+    // }
     this.ssfm.excel.setValue('False');
     this.ngxUiLoaderService.start();
-    this.shipmasterService.GetInventoryexploreHierarchy(this.SpareSearchForm.value).subscribe({
+    this.vesselLevelService.GetInventoryexploreHierarchy(this.SpareSearchForm.value).subscribe({
       next: response => {
         if (response.status) {
 
@@ -775,7 +776,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   GetPositionLinking(location, shipId, id, type) {
 
   this.location = location;
-  this.VesselId = localStorage.getItem('searchVessel');
+  // this.VesselId = localStorage.getItem('searchVessel');
   this.locationId = id;
   this.locationType = type;
 
@@ -799,14 +800,14 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
 
   this.ssfm.pageNumber.setValue(this.currentCompPage);
   this.ssfm.pageSize.setValue(this.pageSize);
-  this.ssfm.shipId.setValue(shipId);
+   this.ssfm.shipId.setValue(this.VesselId);
   this.ssfm.locationId.setValue(id);
   this.ssfm.excel.setValue('False');
 
   // 🔴 START LOADER
   this.ngxUiLoaderService.start();
 
-  this.shipmasterService.getItemsByLocation(this.SpareSearchForm.value)
+  this.vesselLevelService.getItemsByLocation(this.SpareSearchForm.value)
     .pipe(finalize(() => this.ngxUiLoaderService.stop())) // ✅ BEST PRACTICE
     .subscribe({
       next: (response) => {
@@ -843,7 +844,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   this.isStore = true;
   this.viewDivs('hierarchy');
 
-  this.VesselId = shipId;
+  // this.VesselId = shipId;
   this.activeGroup = groupId;
   this.GroupId = groupId;
 
@@ -852,7 +853,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
 
   this.stfm.pageNumber.setValue(this.pageNumberStore);
   this.stfm.pageSize.setValue(this.pageSizeStore);
-  this.stfm.shipId.setValue(shipId);
+  this.stfm.shipId.setValue(this.VesselId);
   this.stfm.groupId.setValue(groupId);
   this.stfm.keyword.setValue(this.ssfm.keyword.value);
   this.stfm.excel.setValue('False');
@@ -860,7 +861,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   // 🔴 START LOADER
   this.ngxUiLoaderService.start();
 
-  this.shipmasterService.getStoresByKeyword(this.StoreSearchForm.value).subscribe({
+  this.vesselLevelService.getStoresByKeyword(this.StoreSearchForm.value).subscribe({
     next: (response) => {
 
       // 🟢 STOP LOADER
@@ -926,42 +927,79 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
       this.spareAssemblies = [];
       switch (type) {
         case "Spare":
-          if (this.VesselId > 0 ) {
-            this.type = 'Spare';
-            this.loadSpareAssemblies(this.VesselId);
-            this.viewDivs('hierarchy');
-            break;
-          }
-          else
-            this.swal.error("Select Ship");
-          break;
+          this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+         this.loadSpareAssemblies(this.VesselId);
+         this.viewDivs('hierarchy');
+      }
+    });
+    break;
+          // if (this.VesselId > 0 ) {
+          //   this.type = 'Spare';
+          //   this.loadSpareAssemblies(this.VesselId);
+          //   this.viewDivs('hierarchy');
+          //   break;
+          // }
+          // else
+          //   this.swal.error("Select Ship");
+          // break;
         case "Component":
-          if (this.VesselId > 0) {
-            this.viewDivs('hierarchy');
+
+   this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        this.searchForm.controls.vesselId.setValue(vesselId);
+       this.viewDivs('hierarchy');
             this.loadTemplateTree();
-            break;
-          }
-          else
-            this.swal.error("Select Ship");
-          break;
+      }
+    });
+  break;
+
+
+          // if (this.VesselId > 0) {
+          //   this.viewDivs('hierarchy');
+          //   this.loadTemplateTree();
+          //   break;
+          // }
+          // else
+          //   this.swal.error("Select Ship");
+          // break;
         case "Store":
-          if (this.VesselId > 0) {
-            this.type = 'Store';
-            this.viewDivs('hierarchy');
-            // this.loadStoreGroups(shipId);
-            this.loadGroupTree();
-            break;
-          }
-          else
-            this.swal.error("Select Ship");
+          // if (this.VesselId > 0) {
+          //   this.type = 'Store';
+          //   this.viewDivs('hierarchy');
+          //   // this.loadStoreGroups(shipId);
+          //   this.loadGroupTree();
+          //   break;
+          // }
+          // else
+          //   this.swal.error("Select Ship");
+           this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        // this.searchForm.controls.vesselId.setValue(vesselId);
+        this.type = 'Store';
+        this.loadGroupTree();
+       this.viewDivs('hierarchy');
+      }
+    });
           break;
         case "Location":
-          if (this.VesselId > 0) {
-            this.viewDivs('hierarchy');
-            break;
-          }
-          else
-            this.swal.error("Select Ship");
+          // if (this.VesselId > 0) {
+          //   this.viewDivs('hierarchy');
+          //   break;
+          // }
+          // else
+          //   this.swal.error("Select Ship");
+          this.activeRoute.getVessel().subscribe(vesselId => {
+      if (vesselId) {
+        this.VesselId = vesselId;
+        // this.searchForm.controls.vesselId.setValue(vesselId);
+       this.viewDivs('hierarchy');
+      }
+    });
           break;
 
         default:
@@ -1132,14 +1170,14 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
     // this.dataSourcePos.data = [];
     // this.dataSpareSource.data = [];
     // this.dataSourceTree = [];
-    if (shipId <= 0) this.swal.info('Select vessel.')
-    else {
-      this.shipmasterService.getLocationTree(shipId, 'Vessel', location, departmentId)
+    // if (shipId <= 0) this.swal.info('Select vessel.')
+    // else {
+      this.vesselLevelService.getLocationTree(this.VesselId, 'Vessel', location, departmentId)
         .subscribe((data: LocationTree[]) => {
           this.dataLocationTree = this.transformLocationData(data);
           this.ngxUiLoaderService.stop();
         });
-    }
+    // }
   }
   transformLocationData(data: LocationTree[]): TreeNode[] {
     // Your transformation logic here

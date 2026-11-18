@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CopyComponentsResponse } from '../Pages/Models/user-model';
+import { LocationTree } from '../Pages/Models/response-model';
 
 const httpOptions = {
   headers: new HttpHeaders({
@@ -456,9 +457,29 @@ MaintenanceHistorySearch(formData): Observable<any> {
 //#region  Inventory Explorer
 
 SpareAssemblyExplorer(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblyExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&KeyWord=${formData.keyword}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblyExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}`, httpOptions);
+  }
+Getspareassemblylist(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}sparebyAssembly?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Keyword=${formData.keyword}&ShipId=${formData.shipId}&SpareId=${formData.spareId}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
   }
 
+ GetInventoryexploreHierarchy(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+  }
+getLocationTree(ShipId, Site, location, departmentId): Observable<LocationTree[]> {
+    return this.httpClient.get<LocationTree[]>(`${this.linkurl}locationTree/${ShipId}/${Site}/${location}/${departmentId}`);
+  }
+
+  getItemsByLocation(formData): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}getItemsByLocation?VesselId=${formData.shipId}&LocationId=${formData.locationId}
+        &PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
+    }
+
+    getStoresByKeyword(formData): Observable<any> {
+        return this.httpClient.get<any[]>(`${this.linkurl}getStoresByKeyword?ShipId=${formData.shipId}&GroupId=${formData.groupId}
+          &PageSize=${formData.pageSize}&PageNumber=${formData.pageNumber}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
+      }
 //#endregion
 
 
@@ -474,9 +495,8 @@ GetShipPmslist(formData): Observable<any> {
   }
 
  ComponentSearch(formData): Observable<any> {
-    var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &VesselId=${vesselIds}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}
+    return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&CMSId=${formData.cmsId}
+      &VesselId=${formData.vesselId}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}
       &ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}
       &ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}
       &MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);

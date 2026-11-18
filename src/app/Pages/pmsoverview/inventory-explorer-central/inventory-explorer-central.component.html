@@ -103,9 +103,9 @@
                         </tr>
                       </ng-template>
                       <ng-template pTemplate="body" let-data>
-                        <tr [ngClass]="{'active-aseembly': data.shipSpareAssemblyId===activeAssembly}">
+                        <tr [ngClass]="{'active-aseembly': data.libSpareAssemblyId===activeAssembly}">
                           <td>
-                            <a class="hover-link" (click)="loadlistAssemblies(this.VesselId,data.shipSpareAssemblyId)">
+                            <a class="hover-link" (click)="loadlistAssemblies(this.VesselId,data.libSpareAssemblyId)">
                               {{data.spareAssembly | titlecase }}</a>
                           </td>
                         </tr>

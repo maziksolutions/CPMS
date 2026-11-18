@@ -94,19 +94,12 @@
                     </div>
                   </a>
                 </li>
-                <!-- <li routerLinkActive="active" class="nav-item" id="defect" *ngIf="pmsOverViewRights[0]?.viewRight">
+                <li routerLinkActive="active" class="nav-item" id="defect" *ngIf="pmsOverViewRights[0]?.viewRight">
                   <a class="nav-link" aria-expanded="false" [routerLink]="['/pmsOverview/defect/'+getLink(0)]">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect</span>
                     </div>
                   </a>
-                </li> -->
-                    <li routerLinkActive="active"  class="nav-item"  id="defect" *ngIf="pmsOverViewRights[0]?.viewRight">
-                      <a class="nav-link" [routerLink]="['/pmsOverview/defect', getLink(0), getLink('false')]"  aria-expanded="false">
-                        <div class="d-flex align-items-center"> <span class="nav-link-text ps-1">Defect</span>
-                        </div>
-
-                      </a>
-                    </li>
+                </li>
                 <!-- <li routerLinkActive="active" class="nav-item" id="defect" *ngIf="pmsOverViewRights[0]?.viewRight">
                   <a class="nav-link" aria-expanded="false" [routerLink]="['/pmsOverview/defectChart/'+getLink(0)]">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect Chart</span>
@@ -136,21 +129,22 @@
                     </div>
                   </a>
                 </li>
-                 <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                    routerLink="/pmsOverview/maintenenceHistory" aria-expanded="false"
-                    *ngIf="pmsOverViewRights[3]?.viewRight">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance History(beta) </span>
-                    </div>
-                  </a>
-                </li>
                 <li routerLinkActive="active" id="InventoryExplorerMaster" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/pmsOverview/InventoryExplorer/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false"
+                    [routerLink]="['/pmsOverview/InventoryExplorerCentral/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false"
                     *ngIf="pmsOverViewRights[4]?.viewRight">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Inventory Explorer
                       </span>
                     </div>
                   </a>
                 </li>
+                <!-- <li routerLinkActive="active" id="InventoryExplorerMaster" class="nav-item"><a class="nav-link"
+                    [routerLink]="['/pmsOverview/InventoryExplorerCentral/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false"
+                    *ngIf="pmsOverViewRights[4]?.viewRight">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Inventory Explorer Central
+                      </span>
+                    </div>
+                  </a>
+                </li> -->
                 <!-- <li routerLinkActive="active" class="nav-item"><a class="nav-link"
                     routerLink="/pmsOverview/FileExplorer" aria-expanded="false"
                     *ngIf="pmsOverViewRights[5]?.viewRight">
@@ -197,16 +191,9 @@
                     </div>
                   </a>
                 </li>
-                <!-- <li *ngIf="this.sepValid === true" routerLinkActive="active" class="nav-item" id="sep">
+                <li *ngIf="this.sepValid === true" routerLinkActive="active" class="nav-item" id="sep">
                   <a class="nav-link" routerLink="/pmsOverview/sep" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">SEP</span>
-                    </div>
-                  </a>
-                </li> -->
-                <li routerLinkActive="active" class="nav-item" id="sep" *ngIf="sepValid === true">
-                  <a class="nav-link" [routerLink]="['/pmsOverview/defect', getLink(0), getLink('true')]" aria-expanded="false">
-                    <div class="d-flex align-items-center">
-                      <span class="nav-link-text ps-1">SEP</span>
                     </div>
                   </a>
                 </li>

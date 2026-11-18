@@ -1064,40 +1064,40 @@ loadShipComponentList(id, type) {
       this.ssfm.component.setValue(this.selectComponent.join(','));
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
-      if (localStorage.getItem('searchVessel')) {
-        this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
-        this.VesselId = localStorage.getItem('searchVessel');
-      }
-      // if (environment.location == 'Vessel') {
-      //   this.VesselId = environment.vesselId;
-      //   this.ssfm.vesselId.setValue(environment.vesselId)
+      // if (localStorage.getItem('searchVessel')) {
+      //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+      //   this.VesselId = localStorage.getItem('searchVessel');
       // }
+      // // if (environment.location == 'Vessel') {
+      // //   this.VesselId = environment.vesselId;
+      // //   this.ssfm.vesselId.setValue(environment.vesselId)
+      // // }
 
-      if (localStorage.getItem('searchFleet')) {
-        this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
-      this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      // if (localStorage.getItem('searchFleet')) {
+      //   this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      //   this.FleetId = localStorage.getItem('searchFleet');
+      // }
+      // this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      // this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
-      if (this.ssfm.makerId.value > 0) {
-        this.activeMaker = this.ssfm.makerId.value;
-      }
-      const searchVesselIds = this.getSearchVesselIds();
+      // if (this.ssfm.makerId.value > 0) {
+      //   this.activeMaker = this.ssfm.makerId.value;
+      // }
+      // const searchVesselIds = this.getSearchVesselIds();
 
-      if (this.targetLoc === 'Vessel') {
-        this.ssfm.vessel.setValue(String(environment.vesselId));
-        this.ssfm.vesselId.setValue(environment.vesselId);
-      } else if (searchVesselIds.length > 0) {
-        this.ssfm.vessel.setValue(searchVesselIds.join(','));
-        this.ssfm.vesselId.setValue(0);
-      } else {
-        this.ssfm.vessel.setValue(this.selectVessel.join(','));
-        this.ssfm.vesselId.setValue(
-          this.VesselId == null ? 0 : this.VesselId
-        );
-      }
-
+      // if (this.targetLoc === 'Vessel') {
+      //   this.ssfm.vessel.setValue(String(environment.vesselId));
+      //   this.ssfm.vesselId.setValue(environment.vesselId);
+      // } else if (searchVesselIds.length > 0) {
+      //   this.ssfm.vessel.setValue(searchVesselIds.join(','));
+      //   this.ssfm.vesselId.setValue(0);
+      // } else {
+      //   this.ssfm.vessel.setValue(this.selectVessel.join(','));
+      //   this.ssfm.vesselId.setValue(
+      //     this.VesselId == null ? 0 : this.VesselId
+      //   );
+      // }
+this.ssfm.vesselId.setValue(this.VesselId);
 
       this.vesselLevelService.ComponentSearch(this.OverviewSearchForm.getRawValue())
         .subscribe((response) => {

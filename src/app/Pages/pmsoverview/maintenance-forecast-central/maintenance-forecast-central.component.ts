@@ -2921,18 +2921,18 @@ loadLazyData(event: any) {
   loadWorkOrder(status: number) {
 
     (document.getElementById('calenderWO') as HTMLElement).classList.remove("show");
-    this.VesselId = localStorage.getItem('searchVessel');
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
+    // this.VesselId = localStorage.getItem('searchVessel');
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+    //   this.VesselId = localStorage.getItem('searchVessel');
+    // }
+    // if (localStorage.getItem('searchFleet')) {
+    //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
 
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    // this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    // this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.pageNumber.setValue(this.pageNumberWO);
     this.sfm.pageSize.setValue(this.rowsWorkOrder);
     this.sfm.sortField.setValue(this.sortField || '');
