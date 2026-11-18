@@ -425,10 +425,7 @@ jobTypes: any[] = []
 
 loadMaintenanceNames() {
   this.vesselLevelService.getShipMaintenanceNames(0, this.VesselId).subscribe((response) => {
-    // the API returns plain text, so wrap each name for the dropdown
-    this.maintenanceNames = response.status
-      ? response.data.map((n: string) => ({ label: n, value: n }))
-      : [];
+    this.maintenanceNames = response.status ? response.data.map((n: string) => ({ label: n, value: n })) : [];
   });
 }
 
@@ -489,6 +486,7 @@ loadVessels() {
 
 loadMachineryjobs() {
   this.machineryService.getMaintenanceMachineriess(0).subscribe((response) => {
+    debugger
     this.maintenanceMachineries = response.status ? response.data : [];
   });
 }

@@ -439,7 +439,6 @@ ResetSearch() {
 private searchData(status?: number) {
   this.loader.start();
   this.selection = [];
-  debugger
   const payload = {
     ...this.searchFormMain.getRawValue(),
     pageNumber: this.pageNumber,

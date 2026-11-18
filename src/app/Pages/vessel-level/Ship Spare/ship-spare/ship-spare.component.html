@@ -234,10 +234,11 @@
         <div class="col-sm">
           <label class="m-b-5">Machinery Spare</label>
           <div class="dropdownwithset">
-            <p-dropdown [options]="spareMachineries" optionLabel="inventoryName" optionValue="macSpareId"
-              formControlName="sfMacSpareId" [filter]="true" filterBy="inventoryName" [showClear]="true"
-              placeholder="Select Machinery Spare"></p-dropdown>
-          </div>
+    <p-dropdown [options]="spareMachineries" optionLabel="inventoryName" optionValue="macSpareId"
+      formControlName="sfMacSpareId" placeholder="Select Machinery Spare"
+      [filter]="true" filterBy="inventoryName" [showClear]="true" [resetFilterOnHide]="true"
+      emptyFilterMessage="No match found" scrollHeight="250px"></p-dropdown>
+  </div>
         </div>
       </div>
 
@@ -246,16 +247,16 @@
           <label class="m-b-5">Spare Assembly</label>
           <div class="dropdownwithset">
             <p-dropdown [options]="spareAssemblies" optionLabel="spareAssembly" optionValue="libSpareAssemblyId"
-              formControlName="sfLibSpareAssemblyId" [filter]="true" filterBy="spareAssembly" [showClear]="true"
-              placeholder="Select Spare Assembly"></p-dropdown>
+  formControlName="sfLibSpareAssemblyId" placeholder="Select Spare Assembly"
+  [filter]="true" filterBy="spareAssembly" [showClear]="true" [resetFilterOnHide]="true"
+  emptyFilterMessage="No match found" scrollHeight="250px"></p-dropdown>
           </div>
         </div>
         <div class="col-sm">
           <label class="m-b-5">Position Name</label>
           <div class="dropdownwithset">
-            <p-dropdown [options]="positions" optionLabel="positionName" optionValue="libPositionId"
-              formControlName="sfLibPositionId" [filter]="true" filterBy="positionName" [showClear]="true"
-              placeholder="Select Position"></p-dropdown>
+            <p-dropdown [options]="positions" optionLabel="positionName" optionValue="libPositionId" [filter]="true" filterBy="positionName" placeholder="Select Position"        
+             formControlName="sfLibPositionId" [showClear]="true" emptyMessage="No positions available" emptyFilterMessage="No match found"></p-dropdown>
           </div>
         </div>
       </div>

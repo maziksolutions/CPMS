@@ -16,6 +16,7 @@ import { environment } from 'src/environments/environment';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RouteService } from 'src/app/services/route.service';
 import { LibraryService } from 'src/app/services/library.service';
+import { MachineryService } from 'src/app/services/machinery.service';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-spare',
@@ -52,6 +53,7 @@ private readonly defaultSearch = {
   filterType: 8,        // 8 = Match All, 9 = Match Any
 };
 
+
 vessels: any[] = [];
 spareMachineries: any[] = [];
 positions: any[] = [];
@@ -59,7 +61,7 @@ positions: any[] = [];
 
 
  constructor(private fb: FormBuilder,
-      private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService,
+      private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService, private machineryService: MachineryService,
       private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService, private libraryService: LibraryService,
       private swal: SwalToastService, private userManagementService: UserManagementService,private activeRoute: RouteService,) { super(); }
 
@@ -119,9 +121,10 @@ if (this.targetLoc == 'Vessel') {
 
       // Side Filter
   this.searchFormMain = this.fb.group({ ...this.defaultSearch });
-  this.loadVessels();               // the same loader as on the Ship Component / Ship Maintenance page
-  this.loadSpareAssemblies();
+  this.loadVessels();
   this.loadPosition();
+  this.loadSpareAssemblies();
+  this.loadSpareMachineries();
 
 }
  get sfm() { return this.searchForm.controls };
@@ -339,12 +342,6 @@ applyFilter() {
       });
   }
 
-  loadSpareAssemblies() {
-    this.vesselLevelService.getSpareAssemblyOptions(0).subscribe((response) => {
-      this.spareAssemblies = response.status ? response.data : [];
-    });
-  }
-
   SearchSubmit() {
     this.first = 0;
     this.pageNumber = 0;
@@ -409,8 +406,20 @@ applyFilter() {
   loadPosition() {
   this.libraryService.getPostionss(0).subscribe((response) => {
     this.positions = response.status ? response.data : [];
-    console.log('positions', this.positions[0]);
   });
 }
+
+loadSpareAssemblies() {
+  this.machineryService.loadLibSpareAssemblyautodata('__all__').subscribe((response) => {
+    this.spareAssemblies = Array.isArray(response) ? response : [];
+  })
+}
+
+loadSpareMachineries() {
+    this.machineryService.getSpareMachineriess(0).subscribe((response) => {
+    this.spareMachineries = response.status ? response.data : [];
+})
+}
+
 }
 

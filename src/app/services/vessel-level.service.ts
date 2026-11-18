@@ -136,7 +136,6 @@ ShipMaintenanceSearch(filter: any): Observable<any> {
     .pipe(catchError(this.handleError));
 }
 
-// Names for the Maintenance Name dropdown
 getShipMaintenanceNames(status, vesselId): Observable<any> {
   const v = encodeURIComponent(vesselId ?? '');
   return this.httpClient.get<any>(`${this.linkurl}shipMaintenanceNames/${status}?vesselId=${v}`, httpOptions);
@@ -192,10 +191,10 @@ getShipSpareNames(status, vesselId): Observable<any> {
   return this.httpClient.get<any>(`${this.linkurl}shipSpareNames/${status}?vesselId=${v}`, httpOptions);
 }
 
-// Options for the Spare Assembly dropdown
-getSpareAssemblyOptions(status): Observable<any> {
-  return this.httpClient.get<any>(`${this.linkurl}spareAssemblyOptions/${status}`, httpOptions);
-}
+// // Options for the Spare Assembly dropdown
+// getSpareAssemblyOptions(status): Observable<any> {
+//   return this.httpClient.get<any>(`${this.linkurl}spareAssemblyOptions/${status}`, httpOptions);
+// }
 
 //#endregion
 
