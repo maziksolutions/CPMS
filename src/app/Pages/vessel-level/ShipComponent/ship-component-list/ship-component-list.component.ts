@@ -199,8 +199,7 @@ private sideFilterValues() {
   this.loadShipComponents(flag, this.selectedId, this.selectedType);
 }
 
-  loadShipComponents(status: number,componentId,type) {
-    
+  loadShipComponents(status: number, componentId, type) {
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -218,22 +217,22 @@ private sideFilterValues() {
     // }
     this.sfm.excel.setValue('False');
     this.sfm.componentId.setValue(componentId);
-  this.sfm.type.setValue(type);
-    localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
+    this.sfm.type.setValue(type);
+    localStorage.setItem(
+      'searchCompany',
+      JSON.stringify(this.searchForm.value),
+    );
+
+    const payload = this.isSearch
+      ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
+      : this.searchForm.value;
+
+    const request$ = this.isSearch
+      ? this.vesselLevelService.ShipComponentSearch(payload)
+      : this.vesselLevelService.GetShipComponent(this.searchForm.value);
+
     this.loader.start();
-const payload = this.isSearch
-  ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
-  : this.searchForm.value;
-
-const request$ = this.isSearch
-  ? this.vesselLevelService.ShipComponentSearch(payload)
-  : this.vesselLevelService.GetShipComponent(this.searchForm.value);
-
-    this.vesselLevelService
-      .GetShipComponent(this.searchForm.value)
-      .pipe(finalize(() => this.loader.stop()))
-      request$
-      .subscribe({
+    request$.pipe(finalize(() => this.loader.stop())).subscribe({
       next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
@@ -243,13 +242,14 @@ const request$ = this.isSearch
           // this.first = -1;
           this.first = 0; //This Is For Normalization Pagination Gurmani
         }
-       },
+      },
       error: () => {
         this.dataSource = [];
         this.PageTotal = 0;
-      }
+      },
     });
-}
+  }
+
   routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
       this.swal.error('Please select the Ship then click on add button');
