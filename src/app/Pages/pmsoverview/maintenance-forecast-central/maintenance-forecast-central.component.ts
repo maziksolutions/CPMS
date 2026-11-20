@@ -588,8 +588,8 @@ checkedJobPlanSourceCalender: any[] = [];
 
     this.dropdownComponentSetting = {
       singleSelection: false,
-      idField: 'componentId',
-      textField: 'componentName',
+      idField: 'shipComponentId',
+      textField: 'shipComponentName',
       selectAllText: 'Select All',
       unSelectAllText: 'UnSelect All',
       itemsShowLimit: 1,
@@ -832,20 +832,20 @@ this.activeRoute.getVessel().subscribe(vesselId => {
         }
       }
     }
-    if (environment.location == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.sdpfm.vesselDirect.setValue(environment.vesselId);
-    }
-    if (localStorage.getItem('searchVessel')) {
-      this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-      this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
+    // if (environment.location == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.sdpfm.vesselDirect.setValue(environment.vesselId);
+    // }
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
+    //   this.VesselId = localStorage.getItem('searchVessel');
+    // }
+    // if (localStorage.getItem('searchFleet')) {
+    //   this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
     this.sdpfm.vesselDirect.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sdpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    // this.sdpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sdpfm.pageNumber.setValue(this.currentPage);
     this.sdpfm.pageSize.setValue(this.rowsDirectSearch);
 
@@ -1562,7 +1562,7 @@ this.ngxUiLoaderService.stop();
   }
 
   loadComponents() {
-    this.pmsGroupService.GetComponent(0)
+    this.vesselLevelService.getShipComponents(0)
       .subscribe((response) => {
         if (response.status) {
           this.componentData = response.data;
@@ -2966,9 +2966,9 @@ loadLazyData(event: any) {
     }
   }
   onDirectComponentSelect(event: any) {
-    let isSelect = event.componentId;
+    let isSelect = event.shipComponentId;
     if (isSelect) {
-      this.selectDirectComponent.push(event.componentId);
+      this.selectDirectComponent.push(event.shipComponentId);
     }
   }
   onWorkOrderComponentSelect(event: any) {
@@ -2994,7 +2994,7 @@ loadLazyData(event: any) {
   }
   onDirectComponentSelectAll(event: any) {
     if (event)
-      this.selectDirectComponent = event.map((x: { componentId: any; }) => x.componentId);
+      this.selectDirectComponent = event.map((x: { shipComponentId: any; }) => x.shipComponentId);
   }
   onWorkOrderComponentSelectAll(event: any) {
     if (event)
@@ -3011,7 +3011,7 @@ loadLazyData(event: any) {
     }
   }
   onDirectComponentDeSelect(event: any) {
-    let rindex = this.selectDirectComponent.findIndex(componentId => componentId == event.componentId);
+    let rindex = this.selectDirectComponent.findIndex(shipComponentId => shipComponentId == event.shipComponentId);
     if (rindex != -1) {
       this.selectDirectComponent.splice(rindex, 1)
     }
