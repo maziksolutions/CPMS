@@ -21,6 +21,7 @@ import { saveAs } from 'file-saver';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { RouteService } from 'src/app/services/route.service';
+import { Console } from 'console';
 declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview-central',
@@ -287,7 +288,6 @@ ngOnInit(): void {
       allowSearchFilter: true
     };
     this.isMultiSelectDisable = false;
-   
 
 if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
@@ -296,10 +296,19 @@ if (environment.location == 'Vessel') {
       else {    
        this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
         this.activeRoute.getVessel().subscribe(vesselId => {
-      if (vesselId) {
-        this.VesselId = vesselId;
-        this.searchForm.controls.vesselId.setValue(vesselId);
-        this.loadShipComponentList(1, 'component');
+        this.VesselId = vesselId || null;
+        this.searchForm.controls.vesselId.setValue(vesselId || 0);
+
+        this.currentPage = 0;
+        this.page = 1;
+
+  this.loadTemplateTree('Default');          // reload tree for the checked vessel(s)
+
+  if (vesselId) {
+    this.loadShipComponentList(1, 'component');
+  } else {
+    this.dataSource = [];
+    this.pageTotal = 0;
       }
     });
       }
@@ -355,7 +364,7 @@ loadCompletedJobs(id: number) {
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
-      this.pmsHierarchyService.getTemplateTreeNew()
+      this.pmsHierarchyService.getTemplateTreeNew(0)
         .subscribe({
           next: (data: TemplateTree[]) => {
             this.activeMaker = data[0]["groupId"];
@@ -428,10 +437,25 @@ else {
 else{
       $('#btnHide').show();
       $('#btnShow').hide();
-      //this.pmsHierarchyService.getTemplateTreeNew()
-        this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
+
+let vesselIdsForTree = '0';
+
+if (this.targetLoc === 'Vessel') {
+  vesselIdsForTree = String(environment.vesselId);
+} else if (this.VesselId) {
+  vesselIdsForTree = Array.isArray(this.VesselId)
+    ? this.VesselId.join(',')
+    : String(this.VesselId);
+} else {
+  const ids = this.getSearchVesselIds();
+  if (ids.length > 0) vesselIdsForTree = ids.join(',');
+}
+
+this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
         .subscribe({
           next: (data: TemplateTree[]) => {
+            debugger
+            console.log("fresh data", data);
             if (data.length > 0) {
               this.firstGroupId = data[0]["groupId"];
               this.activeMaker = data[0]["groupId"];
@@ -440,6 +464,8 @@ else{
               this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
 
               this.dataSourceTree = this.transformData(data);
+              console.log( this.dataSourceTree);
+              
               console.log(this.dataSourceTree)
               if (this.targetLoc == 'Vessel') {
                 this.VesselId = environment.vesselId;
@@ -472,6 +498,7 @@ else{
     }
    }
   }
+  
 transformData(data: TemplateTree[]): TreeNode[] {
   if (!data || !Array.isArray(data)) {
     return [];
@@ -897,23 +924,27 @@ loadShipComponentList(id, type) {
   //#region Vessel  Multi Select Dropdown
 
   onvesselSelect(event: any) {
+    debugger
     let isSelect = event.vesselId;
     if (isSelect) {
       this.selectVessel.push(event.vesselId);
     }
   }
   onVesseSelectAll(event: any) {
+    debugger
     if (event)
       this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
   }
 
   onVesselDeSelect(event: any) {
+    debugger
     let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
     if (rindex != -1) {
       this.selectVessel.splice(rindex, 1)
     }
   }
   onVesselDeSelectAll(event: any) {
+    debugger
     this.selectVessel.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
@@ -1349,6 +1380,7 @@ openMaintenance(id: any) {
     //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
     //   const merge1 = this.selectedVessel.flat(1);
     //   this.selectedVessel = merge1;
+    
      filteredVessels(id: any) {
     const vesselList = localStorage.getItem('vesselList');
 
@@ -1373,7 +1405,7 @@ openMaintenance(id: any) {
     }
     else {
        this.selectedVessel = [];
-      this.VesselId = null;
+      // this.VesselId = null;
       this.isMultiSelectDisable = false;
     }
 

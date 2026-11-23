@@ -8,6 +8,10 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { Keys } from '../../../../Shared/localKeys';
 import * as moment from 'moment';
+import { RightsModel } from 'src/app/Pages/Models/page-rights';
+import { LibraryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-pmstemplate-new',
@@ -16,6 +20,7 @@ declare let Swal,$: any;
     providers: [DialogService]
 })
 export class PMSTemplateNewComponent implements OnInit{
+shipTypes: any; TemplateId:any;
 pmsTemplateForm: FormGroup; searchForm: FormGroup;
 rows: number = 200;selection:any[];pageNumber: number = 0;
 flag;dataSource:any[];PageTotal: number=0;page: number = 1;
@@ -23,7 +28,8 @@ flag;dataSource:any[];PageTotal: number=0;page: number = 1;
 
 constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,private userManagementService: UserManagementService,public dialog: DialogService,
-    private router: Router, private pmsHierarchyService: PMSHierarchyService,private route: ActivatedRoute,) { }
+    private router: Router, private pmsHierarchyService: PMSHierarchyService,private route: ActivatedRoute,private vesselManagementService:VesselManagementService,
+    private loader: NgxUiLoaderService ) { }
 
       ngOnInit(): void {
 const userSession = localStorage.getItem(Keys.token);
@@ -35,6 +41,7 @@ const userSession = localStorage.getItem(Keys.token);
 
  this.pmsTemplateForm = this.fb.group({
         templateId: [0],
+        shipId: [0],
         templateCode: ['', [Validators.required]],
         templateName:['', [Validators.required]]
       });
@@ -48,15 +55,16 @@ const userSession = localStorage.getItem(Keys.token);
 
 
 this.loadData(0);
+this.loadShipTypes();
+
+if (parseInt(this.TemplateId) > 0) {
+      this.Updatedata(this.TemplateId);
+      // this.loadTemplateTree()
+    }
 
       }
 
 get sfm() { return this.searchForm.controls };
-
-
-
-
-
 
 
        loadData(status: number) {
@@ -66,6 +74,7 @@ get sfm() { return this.searchForm.controls };
       this.sfm.excel.setValue('False');
       this.pmsHierarchyService.getNewTemplateLists(this.searchForm.value)
         .subscribe(response => {
+          console.log(response.data)
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
@@ -181,5 +190,103 @@ getLink(Id) {
   }
 
 
+    loadShipTypes() {
 
+    this.vesselManagementService.getShipTypes(0)
+
+      .subscribe((response) => {
+
+        if (response.status) {
+
+          this.shipTypes = response.data;
+
+        } else {
+
+          this.shipTypes = [];
+
+        }
+
+      },
+
+        (error) => {
+
+          console.log(error);
+
+        })
+
+  }
+
+onSubmit(form: any) {
+    this.loader.start();
+    this.pmsHierarchyService.addPMSTemplateNew(form.value)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loader.stop();
+        }
+        else {
+
+          (error) => {
+            //  this.loader.stop();
+          }
+
+        }
+      });
+    this.loader.stop();
+  }
+
+    clear() {
+      this.TemplateId = 0;
+
+    this.pmsTemplateForm.reset({
+      templateId: [0],
+      shipId: [0],
+      templateCode: [''],
+      templateName: ['']
+    })
+    
+    document.getElementById('collapse1')?.classList.remove('show');
+
+  }
+
+  editTemplate(data: any) {
+
+    this.TemplateId = data.templateId;
+
+    // Open form on same page
+    document.getElementById('collapse1')?.classList.add('show');
+
+    // Fetch existing data
+    this.Updatedata(data.templateId);
+}
+
+Updatedata(id) {
+    this.pmsHierarchyService.getTemplateByIdNew(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.pmsTemplateForm.patchValue(response.data);
+          this.TemplateId = response.data.templateId;
+        }
+      },
+        (error) => {
+
+        });
+  }
+  
 }

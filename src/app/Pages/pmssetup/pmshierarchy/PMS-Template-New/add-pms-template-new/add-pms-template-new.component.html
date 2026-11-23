@@ -6,28 +6,17 @@
         <span class="btn-sm ps-0 text-primary fw-bold">PMS Setup<span
             class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">PMS Hierarchy</span>
       </div>
-      <div class="col-lg-8">
-        <form (ngSubmit)="onSubmit(pmsTemplateForm)" [formGroup]="pmsTemplateForm">
-          <div class="form-inline float-end mt-2">
-            <fieldset class="form-group mb-0 me-2">
-              <input type="text" class="form-control form-small" formControlName="templateCode"
-                placeholder="Template Code">
-            </fieldset>
-            <fieldset class="form-group mb-0 me-2">
-              <input type="text" class="form-control form-small" formControlName="templateName"
-                placeholder="Template Name">
-            </fieldset>
 
-            <button class="btn btn-primary form-small">Save Template</button>
-            <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span>
-    <button class="btn btn-primary form-small float-end">Assign to Ship</button> -->
-            <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-              [routerLink]="['/pmsHierarchy/pmsTemplateNew']" data-bs-placement="top"
-              pTooltip="Go to PMS Hierarchy page" tooltipPosition="bottom" aria-label=""
-              style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
-          </div>
-        </form>
+       <div class="col-lg-8 text-end">
+        <button type="button" class="btn btn-secondary"
+          [routerLink]="['/pmsHierarchy/pmsTemplateNew']"
+          pTooltip="Go to PMS Hierarchy page"
+          tooltipPosition="bottom"
+          style="line-height: 0.65rem; font-size: 0.65rem">
+          <i class="fas fa-arrow-left"></i>
+        </button>
       </div>
+      
     </div>
   </div>
 </div>
@@ -149,6 +138,7 @@
                       <p-table #dt1 [value]="components" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
                         dataKey="libComponentName" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                        [virtualScroll]="true" [virtualScrollItemSize]="26"
                         [(selection)]="selection">
                         <ng-template pTemplate="header">
                           <tr>
@@ -229,10 +219,7 @@
                       <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                       {{rowData.groupName}}</a>
 
-
-
-
-                    <a class="tree-node-name" style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0t
+                    <a class="tree-node-name" style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0
                                 ">
                       <i class="fa fa-bars m-r-5" aria-hidden="true"></i>
                       {{rowData.groupName}}</a>

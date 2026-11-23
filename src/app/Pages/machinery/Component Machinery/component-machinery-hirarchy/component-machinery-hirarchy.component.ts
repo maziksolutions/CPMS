@@ -214,7 +214,7 @@ this.loadRights();
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
-      this.pmsHierarchyService.getTemplateTreeNew()
+      this.pmsHierarchyService.getTemplateTreeNew(0)
         .subscribe({
           next: (data: TemplateTree[]) => {
             this.activeMaker = data[0]["groupId"];

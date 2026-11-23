@@ -359,7 +359,7 @@ flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup; Spare
   loadTemplateTree() {
     this.ComponentPageTotal = 0;
     this.ngxUiLoaderService.start();
-    this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
+    this.pmsHierarchyService.getTemplateTreeBySPCentral(Number[1])
       .subscribe({
         next: (data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   

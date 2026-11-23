@@ -25,9 +25,15 @@
               style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             <span class="p-l-10 p-r-10 mm-t-3">|</span>
-            <a [routerLink]="['/pmsHierarchy/addpmsTemplateNew/'+getLink('0')]"  class="px-2 m-r-5" type="button"
-            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i
-              class="fas fa-plus text-primary"></i></a>
+            <!-- <a [routerLink]="['/pmsHierarchy/addpmsTemplateNew/'+getLink('0')]"  class="px-2 m-r-5" type="button"
+            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Add ffh" tooltipPosition="bottom" aria-label=""><i
+              class="fas fa-plus text-primary"></i></a> -->
+
+              <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add Template" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+               <i class="fas fa-plus text-primary"></i>
+              </a>
+
+
               <a *ngIf="docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
               data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                   class="fas fa-trash text-danger"></i></a>
@@ -46,6 +52,73 @@
       </div>
     </div>
 </div>
+
+<!-- Toggle Add New  -->
+
+
+<div class="card mb-2 bg-light">
+
+    <div class="accordion-collapse collapse"
+         id="collapse1"
+         aria-labelledby="heading1"
+         data-bs-parent="#accordionExample">
+
+        <div class="accordion-body">
+
+            <form (ngSubmit)="onSubmit(pmsTemplateForm)"
+                  [formGroup]="pmsTemplateForm">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Ship Category -->
+                    <div class="col-lg-3 col-md-4">
+                        <select class="form-control form-small form-select"
+                                formControlName="shipId">
+
+                            <option [ngValue]="0" disabled>
+                                Select Ship Category
+                            </option>
+
+                            <option *ngFor="let item of shipTypes"
+                                    [ngValue]="item.shipId">
+                                {{ item.type | titlecase }}
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Template Code -->
+                    <div class="col-lg-3 col-md-4">
+                        <input type="text"
+                               class="form-control form-small"
+                               formControlName="templateCode"
+                               placeholder="Template Code">
+                    </div>
+
+                    <!-- Template Name -->
+                    <div class="col-lg-3 col-md-4">
+                        <input type="text"
+                               class="form-control form-small"
+                               formControlName="templateName"
+                               placeholder="Template Name">
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="col-lg-3 col-md-4">
+                        <button type="submit"
+                                class="btn btn-primary form-small">
+                            {{ TemplateId > 0 ? 'Update Template' : 'Save Template'}}
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
 
 <div class="card mb-3">
     <div class="card-body">
@@ -74,6 +147,20 @@
                 <p-sortIcon field="templateCode"></p-sortIcon>
               </div>      
             </th>
+            <th pSortableColumn="templateCode" pResizableColumn >
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Ship Type
+                <p-columnFilter type="text" field="templateCode" display="menu"></p-columnFilter>
+                <p-sortIcon field="templateCode"></p-sortIcon>
+              </div>      
+            </th>
+            <th pSortableColumn="templateCode" pResizableColumn >
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Action
+                <p-columnFilter type="text" field="templateCode" display="menu"></p-columnFilter>
+                <p-sortIcon field="templateCode"></p-sortIcon>
+              </div>      
+            </th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
@@ -82,11 +169,16 @@
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
           </td>
           <td>
-            <a  [routerLink]="['/pmsHierarchy/addpmsTemplateNew/'+getLink(data.templateId)]" [ngClass]="{'red':data.isDeleted==true}">{{data.templateName}}</a> 
+             <a href="javascript:void(0)" [ngClass]="{'red': data.isDeleted == true}" (click)="editTemplate(data)">{{data.templateName}}</a>
           </td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.templateCode}}</span>
           </td>
+          <td>{{ data.shipType?.type }}</td>
+
+          <td> <a [routerLink]="['/pmsHierarchy/addpmsTemplateNew', getLink(data.templateId)]">
+                 <i class="fas fa-file-alt"></i>
+            </a> </td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
@@ -100,3 +192,5 @@
     </div>
     </div>
 </div>
+
+

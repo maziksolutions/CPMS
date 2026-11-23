@@ -477,7 +477,7 @@ private sideFilterValues() {
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
-      this.pmsHierarchyService.getTemplateTreeNew()
+      this.pmsHierarchyService.getTemplateTreeNew(0)
         .subscribe({
           next: (data: TemplateTree[]) => {
             this.activeMaker = data[0]["groupId"];
@@ -513,7 +513,7 @@ else{
       $('#btnHide').show();
       $('#btnShow').hide();
       //this.pmsHierarchyService.getTemplateTreeNew()
-        this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
+        this.pmsHierarchyService.getTemplateTreeBySPCentral([0])
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {

@@ -3,7 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api';
-import { ExampleGroupFlatNode, TemplateTree } from 'src/app/Pages/Models/response-model';
+import { finalize } from 'rxjs';
+import { ExampleGroupFlatNode, response, TemplateTree } from 'src/app/Pages/Models/response-model';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
@@ -17,7 +18,8 @@ declare let $,Swal: any;
   styleUrls: ['./add-pms-template-new.component.css']
 })
 export class AddPmsTemplateNewComponent implements OnInit{
-  selectedGroupId: number;
+filteredComponents: any[] = [];
+selectedGroupId: number;
 selectedGroupName: string;
 selectedRowData: any;
 pmsTemplateForm: FormGroup; TemplateId:any;pmsGroupForm: FormGroup;
@@ -42,7 +44,6 @@ components: any[];GroupId: any;@ViewChild('searchInput') searchInput: ElementRef
   }
 
   ngOnInit(): void {
-    
 const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -71,75 +72,31 @@ this.pmsGroupForm = this.fb.group({
       componentId: ['0'],
       componentIds: ['']
     });
-if (parseInt(this.TemplateId) > 0) {
-      this.Updatedata(this.TemplateId);
-      this.loadTemplateTree()
-    }
+
     this.linkedGroup();
     this.loadGroup();
+    this.loadTemplateTree(this.TemplateId);
   }
 
 get pmsgpfm() { return this.pmsGroupForm.controls };
 get pmscpfm() { return this.pmsComponentForm.controls };
 
-Updatedata(id) {
-    this.pmsHierarchyService.getTemplateByIdNew(id)
-      .subscribe((response) => {
-        if (response.status) {
-          this.pmsTemplateForm.patchValue(response.data);
-          this.TemplateId = response.data.templateId;
-        }
-      },
-        (error) => {
-
-        });
-  }
 
 
 
-onSubmit(form: any) {
-    this.loader.start();
-    this.pmsHierarchyService.addPMSTemplateNew(form.value)
-      .subscribe(data => {
-        if (data.message == "data added") {
-          this.swal.success('Added successfully.');
-          this.loader.stop();
-          // this.clear();
-          // this.loadata(0);
-        }
-        else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.loader.stop();
-          // this.clear();
-          // this.loaddata(0);
-        }
-        else if (data.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data');
-          this.loader.stop();
-          // this.loaddata(0);
-        }
-        else if (data.message == "not found") {
-          this.swal.info('Data exist not exist');
-          this.loader.stop();
-          // this.loaddata(0);
-        }
-        else {
 
-          (error) => {
-            //  this.loader.stop();
-          }
 
-        }
-      });
-    this.loader.stop();
-  }
+
 
 loadGroup() {
+  
   this.selectionG = [];
-    this.pmsHierarchyService.getCentralGroup()
+
+    this.pmsHierarchyService.getCentralGroup(this.TemplateId)
       .subscribe(response => {
-        this.groups = response.data;
-         this.filteredGroups = response.data;
+
+        this.groups = response.data || [];
+        this.filteredGroups = [...this.groups];
 
       });
   }
@@ -173,7 +130,7 @@ onGroupAdd() {
             // this.closeModal();
             this.loadGroup();
             this.linkedGroup();
-            this.loadTemplateTree()
+            this.loadTemplateTree(this.TemplateId)
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
@@ -196,9 +153,10 @@ onGroupAdd() {
     }
   }
 
- loadTemplateTree() {
-    this.pmsHierarchyService.getTemplateTreeNew()
+ loadTemplateTree(TemplateId: number) {
+    this.pmsHierarchyService.getTemplateTreeNew(TemplateId)
       .subscribe((data: TemplateTree[]) => {
+        
         this.dataSourceTree = this.transformData(data);
       });
   }
@@ -228,11 +186,17 @@ onGroupAdd() {
     }
     
   applyFilterGroup(filterValue: string) {
+
+    filterValue = filterValue?.trim().toUpperCase();
+
     if (filterValue.length > 0) {
-      filterValue = filterValue.trim();
-      filterValue = filterValue.toUpperCase();
-      this.groups = this.filteredGroups.filter(x => (x.groupCode.includes(filterValue) || x.groupName.includes(filterValue)));
+
+      this.groups = this.filteredGroups.filter(x => (x.groupCode?.toUpperCase().includes(filterValue) || x.groupName?.toUpperCase().includes(filterValue)));
+
+    } else {
+      this.groups = [...this.filteredGroups]
     }
+
     this.selection = [];
     this.selectionG = [];
   }
@@ -242,14 +206,29 @@ clearSearchInput2() {
     this.applyFilterComponent(this.searchInput2.nativeElement.value);
     this.groups = this.filteredGroups;
   }
+
 applyFilterComponent(filterValue: string) {
-    filterValue = filterValue.trim();
-    filterValue = filterValue.toUpperCase();
+  debugger
+
+  filterValue = filterValue?.trim().toUpperCase() || '';
+
     this.selection = [];
     this.selectionG = [];
+
+    if(filterValue.length > 0) {
+
+      this.components = this.filteredComponents.filter(x=> x.libComponentCode?.toUpperCase().includes(filterValue) || x.libComponentName?.toUpperCase().includes(filterValue));
+
+    } else {
+
+      this.components = [...this.filteredComponents];
+
+    }
+
   }
 
 onComponentAdd() {
+  debugger
     const numSelected = this.components.filter((val) => this.selection?.includes(val));
 
     if (numSelected.length <= 0) {
@@ -269,7 +248,7 @@ onComponentAdd() {
             // this.clear();
             // this.closeModal();
             this.loadComponent();
-            this.loadTemplateTree();
+            this.loadTemplateTree(this.TemplateId);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
@@ -292,11 +271,15 @@ onComponentAdd() {
     }
   }
 loadComponent() {
+  
     this.selection = [];
-    this.pmsHierarchyService.getPMSComponentNew()
+    this.loader.start('left');
+    this.pmsHierarchyService.getPMSComponentNew(this.TemplateId)
+    .pipe(finalize(() => this.loader.stop('left')))
       .subscribe(response => {
         this.components = response.data;
         
+        this.filteredComponents = [...this.components]
       });
   }
 LinkComponents(groupId) {
@@ -330,7 +313,7 @@ UnlinkData(groupId: number) {
         .subscribe(() => {
           this.swal.success('Component unlinked successfully.');
           this.loadComponent();
-          this.loadTemplateTree();
+          this.loadTemplateTree(this.TemplateId);
         });
     }
   });
@@ -374,7 +357,7 @@ changeGroup() {
     .subscribe((response) => {
       if (response) {
         this.swal.success('Group changed successfully.');
-        this.loadTemplateTree();
+        this.loadTemplateTree(this.TemplateId);
         this.closeMoveModal();
       } else {
         this.swal.error('Failed to change group.');
@@ -388,4 +371,7 @@ onTargetGroupChange(value: any) {
   this.TargetGroupID = value;
   this.moveModel.targetGroupId = value;
 }
+
+
+
 }

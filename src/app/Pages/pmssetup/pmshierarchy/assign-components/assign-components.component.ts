@@ -254,7 +254,7 @@ onVesselSelect(event: any) {
   }
 
   loadTemplateTree() {
-    this.pmsHierarchyService.getTemplateTreeNew()
+    this.pmsHierarchyService.getTemplateTreeNew(0)
       .subscribe((data: TemplateTree[]) => {
         this.dataSourceTree = this.transformData(data);
       });

@@ -55,8 +55,8 @@ export class PMSHierarchyService {
     return this.httpClient.get<any[]>(`${this.linkurl}linkedGroup`, httpOptions);
   }
 
-   getCentralGroup(): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}pmsGroupCentral`, httpOptions);
+   getCentralGroup(templateId: number): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}pmsGroupCentral?templateId=${templateId}`, httpOptions);
   }
 
   getPMSComponent(): Observable<any> {
@@ -89,12 +89,12 @@ addPMSTemplateNew(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
-  getPMSComponentNew(): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}pmsComponentNew`, httpOptions);
+  getPMSComponentNew(TemplateId: number): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}pmsComponentNew?TemplateId=` + TemplateId, httpOptions);
   }
 
- getTemplateTreeNew(): Observable<TemplateTree[]> {
-    return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTreeNew');
+ getTemplateTreeNew(TemplateId: number): Observable<TemplateTree[]> {
+    return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTreeNew?TemplateId=' + TemplateId);
   }
   AddTemplateGroupNew(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addTemplateGroupNew', formData)
@@ -148,12 +148,18 @@ moveComponent(model: any): Observable<boolean> {
   getTreeData(): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTree');
   }
-  getTemplateTreeBySP(vesselId): Observable<TemplateTree[]> {
-    const link = this.baseUrl + 'PMRequisitionMaster/';
-    return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselId}`, httpOptions);
-  }
-  getTemplateTreeBySPCentral(vesselId): Observable<TemplateTree[]> {
+
+    //   getTemplateTreeBySP(vesselIds): Observable<TemplateTree[]> {
+  //   const link = this.baseUrl + 'PMRequisitionMaster/';
+  //   return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselIds}`, httpOptions);
+  // }
+
+    getTemplateTreeBySP(vesselId): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselId}`, httpOptions);
+  }
+  
+    getTemplateTreeBySPCentral(vesselIds: number[]): Observable<TemplateTree[]> {
+      return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselIds}`, httpOptions);
   }
   getGroupTreeBySP(): Observable<TemplateTree[]> {
     const link = this.baseUrl + 'PMRequisitionMaster/';
