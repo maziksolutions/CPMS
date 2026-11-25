@@ -158,13 +158,6 @@ this.JobEditForm = this.fb.group({
       cmsId: [''],
       windowStart: ['0'],
       windowEnd: ['0'],
-      includeWindowAfter: [''],
-      isCritical: [''],
-      initialFrequency: [''],
-      safetyProcedureIds:[''],
-      operationalProcedureIds:[''],
-      scheduleReferenceIds:[''],
-      procedureReferenceIds:[''],
       overriddenColumns: ['']
 });
 
@@ -827,10 +820,10 @@ let formValues = this.JobEditForm.getRawValue();
 
 
 
-    formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
-    formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
-    formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
-    formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
+    // formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
+    // formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
+    // formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
+    // formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
 // const fmdata = new FormData();
 //     fmdata.append('data', JSON.stringify(formValues));
 

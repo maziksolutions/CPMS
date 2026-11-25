@@ -228,6 +228,7 @@ jobTypes: any[] = []
     );
   }
   routerLinkUpdate(shipMaintenanceId, vesselId) {
+    debugger
     this.router.navigateByUrl(
       '/ship/addShipMaintenance' +
         '/' +
@@ -486,7 +487,6 @@ loadVessels() {
 
 loadMachineryjobs() {
   this.machineryService.getMaintenanceMachineriess(0).subscribe((response) => {
-    debugger
     this.maintenanceMachineries = response.status ? response.data : [];
   });
 }

@@ -25,9 +25,10 @@ declare let Swal, $: any;
   styleUrls: ['./add-ship-maintenance.component.css']
 })
 export class AddShipMaintenanceComponent extends PaginatedListBase implements OnInit{
+// safetyProcedureData: any; operationalProcData: any; documentReferenceData:any; procedureReferenceData:any;
 ShipMaintenanceId:any;VesselId:any;shipMaintenanceForm: FormGroup;jobcategorylist:any[];
-isMultiSelectDisable: boolean;jobName:string;VesselName:string;pkey: number = 0; Inactivetoggle: boolean = false; Criticaltoggle: boolean = false;selectSafetyProc: string[] = [];safetyProcedureData: any;
-frequencytype: any;alternatefrequencytype: any; rights: RightsModel;jobTypes:any[];jobGroups:any[];operationalProcData: any;procedureReferenceData:any;documentReferenceData:any;
+isMultiSelectDisable: boolean;jobName:string;VesselName:string;pkey: number = 0; Inactivetoggle: boolean = false; Criticaltoggle: boolean = false;selectSafetyProc: string[] = [];
+frequencytype: any;alternatefrequencytype: any; rights: RightsModel;jobTypes:any[];jobGroups:any[];
 dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
  dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -42,7 +43,7 @@ IsPhotoMandatory: boolean = false; MOC: boolean = false; Task: boolean = false;
 
 // pageNumber: number = 0; rows: number = 200; PageTotal: number=0;
 
-constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) 
+constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private loader: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) 
 {
   super();
  }
@@ -70,7 +71,6 @@ categoryId: [''],
 responsibilityId: [''],
 maintenanceManual: [''],
 isInactive: [''],
-isCritical: [''],
 jobDescription: [''],
 procedure: [''],
 frequencyType: [''],
@@ -88,12 +88,13 @@ isConditionBased: [''],
 isUnitBased: [''],
 safetyProcedure: [''],
 operationalProcedure: [''],
-documentReference: [''],
+scheduleReference: [''],
 procedureReference: [''],
 cmsId: [''],
-initialFrequency: [''],
 permitToWork: [''],
-
+includeWindowAfter: [''],
+isCritical: [''],
+initialFrequency: [''],
 });
 
 this.searchForm = this.fb.group({
@@ -229,10 +230,10 @@ tabSelect(tab) {
 this.fillJobCategory();
 this.loadJobTypes();
 this.loadJobGroups();
-this.loadShipProcedure();
-this.loadShipProcedureReference();
-this.loadProcedure();
-this.loadReference();
+// this.loadShipProcedure();
+// this.loadShipProcedureReference();
+// this.loadProcedure();
+// this.loadReference();
 this.loadResponsibility();
 this.loadMachineryjobs();
    }
@@ -242,7 +243,7 @@ this.loadMachineryjobs();
 }
 
    getdatabymaintenance(id) {
-    this.ngxUiLoaderService.start();
+    this.loader.start();
     var safetyProcedure: any;
     var operationalProcedure: any;
     var procedureReference: any;
@@ -290,17 +291,17 @@ this.loadMachineryjobs();
           this.pkey = response.data.shipMaintenanceId;
           this.checksfrm.patchValue(response.data);
 
-          this.loadEditReference(documentReference, procedureReference);
-          this.loadEditProcedure(safetyProcedure, operationalProcedure);
-          this.loadEditShipProcedure(operationalProcedure);
-          this.loadEditShipReference(procedureReference);
+          // this.loadEditReference(documentReference, procedureReference);
+          // this.loadEditProcedure(safetyProcedure, operationalProcedure);
+          // this.loadEditShipProcedure(operationalProcedure);
+          // this.loadEditShipReference(procedureReference);
           if (response.data.manualWindow == true) {
             $("#windowStart").attr("readonly", false);
             $("#windowEnd").attr("readonly", false);
           }     
 this.cancelEditComponent();
         }
-        this.ngxUiLoaderService.stop();
+        this.loader.stop();
       },
         (error) => {
 
@@ -314,18 +315,13 @@ this.cancelEditComponent();
     return `${btoa(Id)}`;
   }
 
-  onSubmit() {
-
+onSubmit() {
+  
     if (this.ShipMaintenanceId > 0)
       this.shipMaintenanceForm.controls.shipMaintenanceId.setValue(this.ShipMaintenanceId);
     let formValues = this.shipMaintenanceForm.value;
-    formValues.safetyProcedure = this.selectedSafetyProc.join(',');
-    formValues.operationalProcedure = this.selectedOperationalProc.join(',');
-    formValues.documentReference = this.selectedDocumentReference.join(',');
-    formValues.procedureReference = this.selectedProcedureReference.join(',');
 
-    if (this.fm.asRequired.value == true) {
-    }
+    if (this.fm.asRequired.value == true) {  }
     else {
       if ((this.frequencytype == undefined) && (this.alternatefrequencytype == undefined)) {
         this.swal.error("Please select frequency type or counter field.")
@@ -333,39 +329,35 @@ this.cancelEditComponent();
       }
     }
 
-    this.ngxUiLoaderService.start();
+    this.loader.start();
     const fmdata = new FormData();
 
     fmdata.append('data', JSON.stringify(formValues));
     this.vesselLevelService.AddShipMaintenanceMaster(fmdata)
+    .pipe(finalize(() => {this.loader.stop()}))
       .subscribe(data => {
         this.jobName = this.fm.jobName.value;
         if (data.message == "data added") {
           this.ShipMaintenanceId = data.componentId;
           this.swal.success('Added successfully.');
-          this.ngxUiLoaderService.stop();
           this.cancelEditComponent();
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          this.ngxUiLoaderService.stop();
           this.cancelEditComponent();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
-          this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
-          this.ngxUiLoaderService.stop();
         }
         else {
           (error) => {
-            //  this.ngxUiLoaderService.stop();
+            this.swal.info('Something went wrong. Please try again.')
           }
         }
       });
-    this.ngxUiLoaderService.stop();
   }
 
   loadRights() {
@@ -427,157 +419,150 @@ loadJobTypes() {
         })
   }
 
+  // loadShipProcedure() {
+  //   this.libraryService.getMaintenanceProcedures(0, 'Operational')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.operationalProcData = response.data;
+  //       }
+  //       else {
+  //         this.operationalProcData = [];
+  //       }
+  //     })
+  // }
+
+  // loadShipProcedureReference() {
+  //   this.libraryService.getMaintenanceReferences(0, 'Procedure')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.procedureReferenceData = response.data;
+  //       }
+  //       else {
+  //         this.procedureReferenceData = [];
+  //       }
+  //     })
+  // }
+
+  // loadProcedure() {
+  //   this.libraryService.getMaintenanceProcedures(0, 'Safety')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.safetyProcedureData = response.data;
 
 
+  //       } else {
+  //         this.safetyProcedureData = [];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+
+  // loadReference() {
+  //   this.libraryService.getMaintenanceReferences(0, 'Schedule')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.documentReferenceData = response.data;
+  //         (document.getElementById('abc') as HTMLElement).focus();
+  //       } else {
+  //         this.documentReferenceData = [];
+  //         (document.getElementById('abc') as HTMLElement).focus();
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+
+  // onSafetyProcedureSelect(event: any) {
+  //   let isSelect = event.procedureId;
+  //   if (isSelect) {
+  //     this.selectedSafetyProc.push(event.procedureId);
+  //   }
+  // }
+  // onProcedureSafetySelectAll(event: any) {
+  //   if (event)
+  //     this.selectedSafetyProc = event.map((x: { procedureId: any; }) => x.procedureId);
+  // }
+  // onProcedureSafetyDeSelect(event: any) {
+  //   let rindex = this.selectedSafetyProc.findIndex(procedureId => procedureId == event.procedureId);
+  //   if (rindex != -1) {
+  //     this.selectedSafetyProc.splice(rindex, 1)
+  //   }
+  // }
+  // onProcedureSafetyDeSelectAll(event: any) {
+  //   this.selectedSafetyProc.length = 0;
+  //   // this.selectedCountries.splice(0, this.selectedCountries.length);
+  // }
 
 
+  // onOperationalProcedureSelect(event: any) {
+  //   let isSelect = event.procedureId;
+  //   if (isSelect) {
+  //     this.selectedOperationalProc.push(event.procedureId);
 
-  loadShipProcedure() {
-    this.libraryService.getMaintenanceProcedures(0, 'Operational')
-      .subscribe(response => {
-        if (response.status) {
-          this.operationalProcData = response.data;
-        }
-        else {
-          this.operationalProcData = [];
-        }
-      })
-  }
+  //   }
+  // }
+  // onProcedureOperationalSelectAll(event: any) {
+  //   if (event)
+  //     this.selectedOperationalProc = event.map((x: { procedureId: any; }) => x.procedureId);
+  // }
 
-  loadShipProcedureReference() {
-    this.libraryService.getMaintenanceReferences(0, 'Procedure')
-      .subscribe(response => {
-        if (response.status) {
-          this.procedureReferenceData = response.data;
-        }
-        else {
-          this.procedureReferenceData = [];
-        }
-      })
-  }
+  // onProcedureOperationalDeSelect(event: any) {
+  //   let rindex = this.selectedOperationalProc.findIndex(procedureId => procedureId == event.procedureId);
+  //   if (rindex != -1) {
+  //     this.selectedOperationalProc.splice(rindex, 1)
+  //   }
+  // }
+  // onProcedureOperationalDeSelectAll(event: any) {
+  //   this.selectedOperationalProc.length = 0;
+  //   // this.selectedCountries.splice(0, this.selectedCountries.length);
+  // }
+  // onDocumentReferenceSelect(event: any) {
+  //   let isSelect = event.referenceId;
+  //   if (isSelect) {
+  //     this.selectedDocumentReference.push(event.referenceId);
 
-  loadProcedure() {
-    this.libraryService.getMaintenanceProcedures(0, 'Safety')
-      .subscribe(response => {
-        if (response.status) {
-          this.safetyProcedureData = response.data;
+  //   }
+  // }
+  // onDocumentReferenceSelectAll(event: any) {
+  //   if (event)
+  //     this.selectedDocumentReference = event.map((x: { referenceId: any; }) => x.referenceId);
+  // }
+  // onDocumentReferenceDeSelect(event: any) {
+  //   let rindex = this.selectedDocumentReference.findIndex(referenceId => referenceId == event.referenceId);
+  //   if (rindex != -1) {
+  //     this.selectedDocumentReference.splice(rindex, 1)
+  //   }
+  // }
+  // onDocumentReferenceDeSelectAll(event: any) {
+  //   this.selectedDocumentReference.length = 0;
+  //   // this.selectedCountries.splice(0, this.selectedCountries.length);
+  // }
 
+  // onProcedureReferenceSelect(event: any) {
+  //   let isSelect = event.referenceId;
+  //   if (isSelect) {
+  //     this.selectedProcedureReference.push(event.referenceId);
 
-        } else {
-          this.safetyProcedureData = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  //   }
+  // }
+  // onProcedureReferenceSelectAll(event: any) {
+  //   if (event)
+  //     this.selectedProcedureReference = event.map((x: { referenceId: any; }) => x.referenceId);
+  // }
 
-  loadReference() {
-    this.libraryService.getMaintenanceReferences(0, 'Schedule')
-      .subscribe(response => {
-        if (response.status) {
-          this.documentReferenceData = response.data;
-          (document.getElementById('abc') as HTMLElement).focus();
-        } else {
-          this.documentReferenceData = [];
-          (document.getElementById('abc') as HTMLElement).focus();
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-
-
-  onSafetyProcedureSelect(event: any) {
-    let isSelect = event.procedureId;
-    if (isSelect) {
-      this.selectedSafetyProc.push(event.procedureId);
-    }
-  }
-  onProcedureSafetySelectAll(event: any) {
-    if (event)
-      this.selectedSafetyProc = event.map((x: { procedureId: any; }) => x.procedureId);
-  }
-  onProcedureSafetyDeSelect(event: any) {
-    let rindex = this.selectedSafetyProc.findIndex(procedureId => procedureId == event.procedureId);
-    if (rindex != -1) {
-      this.selectedSafetyProc.splice(rindex, 1)
-    }
-  }
-  onProcedureSafetyDeSelectAll(event: any) {
-    this.selectedSafetyProc.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
-
-
-  onOperationalProcedureSelect(event: any) {
-    let isSelect = event.procedureId;
-    if (isSelect) {
-      this.selectedOperationalProc.push(event.procedureId);
-
-    }
-  }
-  onProcedureOperationalSelectAll(event: any) {
-    if (event)
-      this.selectedOperationalProc = event.map((x: { procedureId: any; }) => x.procedureId);
-  }
-
-  onProcedureOperationalDeSelect(event: any) {
-    let rindex = this.selectedOperationalProc.findIndex(procedureId => procedureId == event.procedureId);
-    if (rindex != -1) {
-      this.selectedOperationalProc.splice(rindex, 1)
-    }
-  }
-  onProcedureOperationalDeSelectAll(event: any) {
-    this.selectedOperationalProc.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
-  onDocumentReferenceSelect(event: any) {
-    let isSelect = event.referenceId;
-    if (isSelect) {
-      this.selectedDocumentReference.push(event.referenceId);
-
-    }
-  }
-  onDocumentReferenceSelectAll(event: any) {
-    if (event)
-      this.selectedDocumentReference = event.map((x: { referenceId: any; }) => x.referenceId);
-  }
-  onDocumentReferenceDeSelect(event: any) {
-    let rindex = this.selectedDocumentReference.findIndex(referenceId => referenceId == event.referenceId);
-    if (rindex != -1) {
-      this.selectedDocumentReference.splice(rindex, 1)
-    }
-  }
-  onDocumentReferenceDeSelectAll(event: any) {
-    this.selectedDocumentReference.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
-
-  onProcedureReferenceSelect(event: any) {
-    let isSelect = event.referenceId;
-    if (isSelect) {
-      this.selectedProcedureReference.push(event.referenceId);
-
-    }
-  }
-  onProcedureReferenceSelectAll(event: any) {
-    if (event)
-      this.selectedProcedureReference = event.map((x: { referenceId: any; }) => x.referenceId);
-  }
-
-  onProcedureReferenceDeSelect(event: any) {
-    let rindex = this.selectedProcedureReference.findIndex(referenceId => referenceId == event.referenceId);
-    if (rindex != -1) {
-      this.selectedProcedureReference.splice(rindex, 1)
-    }
-  }
-  onProcedureReferenceDeSelectAll(event: any) {
-    this.selectedProcedureReference.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
+  // onProcedureReferenceDeSelect(event: any) {
+  //   let rindex = this.selectedProcedureReference.findIndex(referenceId => referenceId == event.referenceId);
+  //   if (rindex != -1) {
+  //     this.selectedProcedureReference.splice(rindex, 1)
+  //   }
+  // }
+  // onProcedureReferenceDeSelectAll(event: any) {
+  //   this.selectedProcedureReference.length = 0;
+  //   // this.selectedCountries.splice(0, this.selectedCountries.length);
+  // }
 
  loadResponsibility() {
     this.userManagementService.getUserPostions(0)
@@ -726,118 +711,112 @@ this.machineryService.GetMaintenanceMachineryById(id)
 })
 }
 
-  loadEditReference(documentReference, procedureReference) {
-    this.libraryService.getMaintenanceReferences(0, 'Schedule')
-      .subscribe(response => {
-        if (response.status) {
-          this.documentReferenceData = response.data;
-          (document.getElementById('abc') as HTMLElement).focus();
-          // bind operational multi secelection dropdown 
-          var objDocR = [];
-          this.selectDocumentReference = [];
-          if (documentReference != '' && documentReference != null) {
-            objDocR = documentReference.split(',')
-            this.selectedOperationalProc = documentReference.split(',');
-            objDocR.forEach((item) => {
-              this.selectDocumentReference.push(this.documentReferenceData.filter(x => x.referenceId == item));
-            })
-            const merge3 = this.selectDocumentReference.flat(1);
-            this.selectDocumentReference = merge3;
-          }
-          //#EndBind
+  // loadEditReference(documentReference, procedureReference) {
+  //   this.libraryService.getMaintenanceReferences(0, 'Schedule')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.documentReferenceData = response.data;
+  //         (document.getElementById('abc') as HTMLElement).focus();
+  //         // bind operational multi secelection dropdown 
+  //         var objDocR = [];
+  //         this.selectDocumentReference = [];
+  //         if (documentReference != '' && documentReference != null) {
+  //           objDocR = documentReference.split(',')
+  //           this.selectedOperationalProc = documentReference.split(',');
+  //           objDocR.forEach((item) => {
+  //             this.selectDocumentReference.push(this.documentReferenceData.filter(x => x.referenceId == item));
+  //           })
+  //           const merge3 = this.selectDocumentReference.flat(1);
+  //           this.selectDocumentReference = merge3;
+  //         }//#EndBind
+  //       } else {
+  //         this.documentReferenceData = [];
+  //         (document.getElementById('abc') as HTMLElement).focus();
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
 
 
-
-        } else {
-          this.documentReferenceData = [];
-          (document.getElementById('abc') as HTMLElement).focus();
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-
-  loadEditProcedure(safetyProcedure, operationalProcedure) {
-    this.libraryService.getMaintenanceProcedures(0, 'Safety')
-      .subscribe(response => {
-        if (response.status) {
+  // loadEditProcedure(safetyProcedure, operationalProcedure) {
+  //   this.libraryService.getMaintenanceProcedures(0, 'Safety')
+  //     .subscribe(response => {
+  //       if (response.status) {
           
-          this.safetyProcedureData = response.data;
-          var objSafety = [];
-          this.selectSafetyProc = [];
-          if (safetyProcedure != '' && safetyProcedure != null) {
-            objSafety = safetyProcedure.split(',')
-            this.selectedSafetyProc = safetyProcedure.split(',');
-            objSafety.forEach((item) => {
-              this.selectSafetyProc.push(this.safetyProcedureData.filter(x => x.procedureId == item));
-            })
-            const merge1 = this.selectSafetyProc.flat(1);
-            this.selectSafetyProc = merge1;
-          }
-          //#EndBind
+  //         this.safetyProcedureData = response.data;
+  //         var objSafety = [];
+  //         this.selectSafetyProc = [];
+  //         if (safetyProcedure != '' && safetyProcedure != null) {
+  //           objSafety = safetyProcedure.split(',')
+  //           this.selectedSafetyProc = safetyProcedure.split(',');
+  //           objSafety.forEach((item) => {
+  //             this.selectSafetyProc.push(this.safetyProcedureData.filter(x => x.procedureId == item));
+  //           })
+  //           const merge1 = this.selectSafetyProc.flat(1);
+  //           this.selectSafetyProc = merge1;
+  //         }
+  //         //#EndBind
 
-        } else {
-          this.safetyProcedureData = [];
+  //       } else {
+  //         this.safetyProcedureData = [];
 
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
 
 
-  loadEditShipProcedure(operationalProcedure) {
-    this.libraryService.getMaintenanceProcedures(0, 'Operational')
-      .subscribe(response => {
-        if (response.status) {
-          this.operationalProcData = response.data;
-          var objOp = [];
-          this.selectOperationalProc = [];
-          if (operationalProcedure != '' && operationalProcedure != null) {
-            objOp = operationalProcedure.split(',')
-            this.selectedOperationalProc = operationalProcedure.split(',');
-            objOp.forEach((item) => {
-              this.selectOperationalProc.push(this.operationalProcData.filter(x => x.procedureId == item));
-            })
-            const merge2 = this.selectOperationalProc.flat(1);
-            this.selectOperationalProc = merge2;
-          }
+  // loadEditShipProcedure(operationalProcedure) {
+  //   this.libraryService.getMaintenanceProcedures(0, 'Operational')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.operationalProcData = response.data;
+  //         var objOp = [];
+  //         this.selectOperationalProc = [];
+  //         if (operationalProcedure != '' && operationalProcedure != null) {
+  //           objOp = operationalProcedure.split(',')
+  //           this.selectedOperationalProc = operationalProcedure.split(',');
+  //           objOp.forEach((item) => {
+  //             this.selectOperationalProc.push(this.operationalProcData.filter(x => x.procedureId == item));
+  //           })
+  //           const merge2 = this.selectOperationalProc.flat(1);
+  //           this.selectOperationalProc = merge2;
+  //         }
+  //       }
+  //       else {
+  //         this.operationalProcData = [];
+  //       }
+  //     })
+  // }
 
-        }
-        else {
-          this.operationalProcData = [];
-        }
-      })
+  // loadEditShipReference(procedureReference) {
+  //   this.libraryService.getMaintenanceReferences(0, 'Procedure')
+  //     .subscribe(response => {
+  //       if (response.status) {
+  //         this.procedureReferenceData = response.data;
+  //         var objProcR = [];
+  //         this.selectProcedureReference = [];
+  //         if (procedureReference != '' && procedureReference != null) {
+  //           objProcR = procedureReference.split(',')
+  //           this.selectedProcedureReference = procedureReference.split(',');
+  //           objProcR.forEach((item) => {
+  //             this.selectProcedureReference.push(this.procedureReferenceData.filter(x => x.referenceId == item));
+  //           })
+  //           const merge4 = this.selectProcedureReference.flat(1);
+  //           this.selectProcedureReference = merge4;
+  //         }
 
-  }
+  //       }
+  //       else {
+  //         this.procedureReferenceData = [];
+  //       }
 
-  loadEditShipReference(procedureReference) {
-    this.libraryService.getMaintenanceReferences(0, 'Procedure')
-      .subscribe(response => {
-        if (response.status) {
-          this.procedureReferenceData = response.data;
-          var objProcR = [];
-          this.selectProcedureReference = [];
-          if (procedureReference != '' && procedureReference != null) {
-            objProcR = procedureReference.split(',')
-            this.selectedProcedureReference = procedureReference.split(',');
-            objProcR.forEach((item) => {
-              this.selectProcedureReference.push(this.procedureReferenceData.filter(x => x.referenceId == item));
-            })
-            const merge4 = this.selectProcedureReference.flat(1);
-            this.selectProcedureReference = merge4;
-          }
-
-        }
-        else {
-          this.procedureReferenceData = [];
-        }
-
-      })
-  }
+  //     })
+  // }
 
 //#region  Tab 2 
 
@@ -854,9 +833,9 @@ this.machineryService.GetMaintenanceMachineryById(id)
     this.flag = status;
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows)
-    this.ngxUiLoaderService.start();
+    this.loader.start();
     this.vesselLevelService.getShipcomponentlinkss(this.searchForm.value)
-      .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+      .pipe(finalize(() => this.loader.stop()))
       .subscribe({
         next: (response) => {
           this.flagComp = status;
@@ -893,26 +872,26 @@ this.machineryService.GetMaintenanceMachineryById(id)
     let formValues = form.value;
     formValues.shipMaintenanceId = this.ShipMaintenanceId;
 
-    this.ngxUiLoaderService.start();
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     this.vesselLevelService.addShipMainenanceChecks(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         }
         else {
           (error) => {
@@ -920,7 +899,7 @@ this.machineryService.GetMaintenanceMachineryById(id)
           }
         }
       });
-    this.ngxUiLoaderService.stop();
+    this.loader.stop();
   }
 
 

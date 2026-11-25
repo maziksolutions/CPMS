@@ -205,54 +205,22 @@
                 <div class="col-sm">
                       <fieldset class="form-group mb-0">
                          <label for="" class="m-b-5">Safety Procedure</label>
-
-<!-- <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View attached Safety Procedure"
-              tooltipPosition="bottom" type="button" (click)="openModalSafetyProcedure()" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fa fa-folder-open"></i></a> -->
-
-
-                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Safety Procedure" [ngModelOptions]="{standalone: true}"
-                        [(ngModel)]="selectSafetyProc" [data]="safetyProcedureData" class="multiselect-dropdown" [settings]="dropdownSafetyProcedureSetting" (onSelect)="onSafetyProcedureSelect($event)"
-                        (onSelectAll)="onProcedureSafetySelectAll($event)" 
-                        (onDeSelect)="onProcedureSafetyDeSelect($event)"
-                        (onDeSelectAll)="onProcedureSafetyDeSelectAll($event)">
-                        </ng-multiselect-dropdown>
+                          
+                         <textarea type="text" formControlName="safetyProcedure" class="form-control" placeholder="Enter Safety Procedure Name" rows="3" noWhiteSpace></textarea>  
                       </fieldset>
                     </div>
     
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                          <label for="" class="m-b-5">Operational Procedure</label>
-                         <!-- <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View attached Operational Procedure"
-              tooltipPosition="bottom" type="button" (click)="openModalOperationalProcedure()" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fa fa-folder-open"></i></a> -->
-                       <!-- <textarea class="form-control" id="" rows="3" formControlName="procedure"></textarea> -->
-                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Operational Procedure" [ngModelOptions]="{standalone: true}" 
-                        [data]="operationalProcData" class="multiselect-dropdown"
-                        [(ngModel)]="selectOperationalProc" [settings]="dropdownOperationalProcedureSetting" (onSelect)="onOperationalProcedureSelect($event)"
-                        (onSelectAll)="onProcedureOperationalSelectAll($event)"
-                        (onDeSelect)="onProcedureOperationalDeSelect($event)"
-                        (onDeSelectAll)="onProcedureOperationalDeSelectAll($event)"
-                        >
-                    </ng-multiselect-dropdown>
+                         <textarea type="text" formControlName="operationalProcedure" class="form-control" placeholder="Enter Operational Procedure Name" rows="3" noWhiteSpace></textarea>   
                       </fieldset>
                     </div>
     
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                          <label for="" class="m-b-5">Schedule Reference</label>
-<!-- <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View attached Schedule Reference"
-              tooltipPosition="bottom" type="button" (click)="openModalScheduleReference()" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fa fa-folder-open"></i></a> -->
-
-                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Schedule Reference" [ngModelOptions]="{standalone: true}"
-                        [data]="documentReferenceData" class="multiselect-dropdown"
-                        [(ngModel)]="selectDocumentReference" [settings]="dropdownDocumentReferenceSetting" (onSelect)="onDocumentReferenceSelect($event)" 
-                        (onSelectAll)="onDocumentReferenceSelectAll($event)"
-                        (onDeSelect)="onDocumentReferenceDeSelect($event)"
-                        (onDeSelectAll)="onDocumentReferenceDeSelectAll($event)"
-                        >
-                    </ng-multiselect-dropdown>
+                         <textarea type="text" formControlName="scheduleReference" class="form-control" placeholder="Enter Schedule Reference Name" rows="3" noWhiteSpace></textarea> 
                       </fieldset>
                     </div>
     
@@ -260,17 +228,7 @@
                       <fieldset class="form-group mb-0">
                          <label for="" class="m-b-5">Procedure Reference</label>
 
-                         <!-- <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View attached Procedure Reference"
-              tooltipPosition="bottom" type="button" (click)="openModalProcedureReference()" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fa fa-folder-open"></i></a> -->
-                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Procedure Reference" [ngModelOptions]="{standalone: true}"
-                        [data]="procedureReferenceData" class="multiselect-dropdown"
-                        [(ngModel)]="selectProcedureReference" [settings]="dropdownProcedureReferenceSetting" (onSelect)="onProcedureReferenceSelect($event)" 
-                        (onSelectAll)="onProcedureReferenceSelectAll($event)"
-                        (onDeSelect)="onProcedureReferenceDeSelect($event)"
-                        (onDeSelectAll)="onProcedureReferenceDeSelectAll($event)"
-                        >
-                    </ng-multiselect-dropdown>
+                        <textarea type="text" formControlName="procedureReference" class="form-control" placeholder="Enter Procedure Reference Name" rows="3" noWhiteSpace></textarea> 
                       </fieldset>
                     </div>
                </div>
@@ -434,14 +392,23 @@
     
                         </div>
                       </div>
+                     
                       <div class="col-sm">
                         <div class="form-check form-switch"> <br>
                           <input class="form-check-input" id="" type="checkbox" [(ngModel)]="PermitToWork"
                             formControlName="permitToWork">
-                          <label class="form-check-label text-bold-600" for="">Permit To Work</label>
+                          <label class="form-check-label text-bold-600" for="">Permit To Work mani</label>
     
-                        </div>
+                        </div>                        
                       </div>
+
+                       <div class="col-sm">
+                        <div class="form-check form-switch"> <br>
+                           <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox">
+                          <label class="m-b-5">Include Window After</label><br>   
+                        </div>                        
+                      </div>
+                                                               
                       <div class="col-sm"></div>
                     </div>
                   </div>

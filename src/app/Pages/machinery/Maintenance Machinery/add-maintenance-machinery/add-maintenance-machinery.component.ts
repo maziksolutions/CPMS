@@ -62,7 +62,22 @@ this.maintenanceForm = this.fb.group({
       jobTypeId: [''],
       jobGroupId: [''],
       categoryId: [''],
-      responsibilityId:['']
+      responsibilityId:[''],
+      initialFrequency: [''],//New
+      permitToWork: [''],
+      isPhotoMandatory: [''],
+      companyApproval: [''],
+      techForm: [''],
+      moc: [''],
+      isUnitBased: [''],
+      isConditionBased: [''],
+      riskAssessment: [''],
+      safetyChecklist: [''],
+      includeWindowAfter: [''],
+      safetyProcedure:[''],
+      operationalProcedure:[''],
+      scheduleReference:[''],
+      procedureReference:[''],
     });
 
  this.componentSearchForm = this.fb.group({

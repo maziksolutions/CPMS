@@ -166,24 +166,24 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
       responsibilityId: ['0'],
       isCritical: [''],
       cmsId: [''],
-      initialFrequency: [''],
-      permitToWork: [''],
-      isPhotoMandatory: [''],
-      companyApproval: [''],
-      techForm: [''],
-      moc: [''],
-      isUnitBased: [''],
-      isConditionBased: [''],
-      riskAssessment: [''],
-      safetyChecklist: [''],
       searchvalue: [''],
       windowStart: [''],
       windowEnd: [''],
-      includeWindowAfter: [''],
-      safetyProcedureIds:[''],
-      operationalProcedureIds:[''],
-      scheduleReferenceIds:[''],
-      procedureReferenceIds:[''],
+      // initialFrequency: [''],
+      // permitToWork: [''],
+      // isPhotoMandatory: [''],
+      // companyApproval: [''],
+      // techForm: [''],
+      // moc: [''],
+      // isUnitBased: [''],
+      // isConditionBased: [''],
+      // riskAssessment: [''],
+      // safetyChecklist: [''],
+      // includeWindowAfter: [''],
+      // safetyProcedureIds:[''],
+      // operationalProcedureIds:[''],
+      // scheduleReferenceIds:[''],
+      // procedureReferenceIds:[''],
       overriddenColumns: ['']
     });
 
@@ -932,10 +932,10 @@ openJobModal(){
       this.JobLinkForm.controls.macComponentId.setValue(this.ComponentId);
     let formValues = this.JobLinkForm.getRawValue();
     // let formValues = this.JobLinkForm.value;
-    formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
-    formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
-    formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
-    formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
+    // formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
+    // formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
+    // formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
+    // formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
 
 
 
