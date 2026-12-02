@@ -1,0 +1,99 @@
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Top 4 KPI Card Top Borders */
+.kpi-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.kpi-active {
+  background-color: #f4f8ff;
+  box-shadow: 0 0 0 2px #2c7be5;
+}
+
+.border-top-UpdatedFromParent {
+  border-top: 3px solid #00d27a !important;
+}
+.border-top-ParentChangedLocalKept {
+  border-top: 3px solid #f5803e !important;
+}
+.border-top-LocalOverride {
+  border-top: 3px solid #6b5eae !important;
+}
+.border-top-Drift {
+  border-top: 3px solid #e63757 !important;
+}
+
+/* Flag Badges */
+.flag-pill-UpdatedFromParent {
+  background-color: #d4f7e6;
+  color: #00864e;
+}
+.flag-pill-ParentChangedLocalKept {
+  background-color: #fde6d8;
+  color: #b85314;
+}
+.flag-pill-LocalOverride {
+  background-color: #e5e2f7;
+  color: #4c3f91;
+}
+.flag-pill-Drift {
+  background-color: #fad7dd;
+  color: #a81c36;
+}
+
+.badge-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Clean TreeTable without heavy borders */
+:host ::ng-deep .no-border-tree .p-treetable-tbody > tr > td {
+  border: none !important;
+}
+
+/* Right-to-Left Detail Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1040;
+}
+
+.detail-drawer {
+  position: fixed;
+  top: 0;
+  right: -460px;
+  width: 450px;
+  max-width: 95vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.25s ease-in-out;
+}
+
+.detail-drawer.open {
+  right: 0;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}

@@ -431,7 +431,7 @@ onSubmit() {
     const formData = new FormData();
     if (this.ShipComponentId > 0)
       this.shipComponentForm.controls.shipComponentId.setValue(this.ShipComponentId);
-    formData.append('data', JSON.stringify(this.shipComponentForm.value));
+    formData.append('data', JSON.stringify(this.shipComponentForm.getRawValue()));
     this.vesselLevelService.AddShipComponent(formData)
       .subscribe(data => {
         this.shipComponentName = this.fm.shipComponentName.value;
@@ -811,73 +811,6 @@ let original = { ...this.JobEditForm.getRawValue() };
 onComponentJobEditSubmit() {
     this.ngxUiLoaderService.start();
 // let formValues = this.JobEditForm.value;
-
-
-
-let formValues = this.JobEditForm.getRawValue();
-
-
-
-
-
-    // formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
-    // formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
-    // formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
-    // formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
-// const fmdata = new FormData();
-//     fmdata.append('data', JSON.stringify(formValues));
-
-
-// if (this.JobEditForm.controls.shipComponentJobLinkId.value > 0) {
-//     const ignoredControls = ['shipComponentJobLinkId', 'vesselId', 'shipComponentId', 'componentJobLinkId', 'jobName', 'jobCode', 'overriddenColumns'];
-//     const newlyChangedColumns: string[] = [];
-
-//     const columnMapping: { [key: string]: string } = {
-//       frequencyType: 'FrequencyType',
-//       frequency: 'Frequency',
-//       alternateFrequencyType: 'AlternateFrequencyType',
-//       alternateFrequency: 'AlternateFrequency',
-//       responsibilityId: 'ResponsibilityId',
-//       lastDoneDate: 'LastDoneDate',
-//       nextScheduleDate: 'NextScheduleDate',
-//       estScheduleDate: 'EstScheduleDate',
-//       lastCounterValue: 'LastCounterValue',
-//       remainingHours: 'RemainingHours',
-//       cmsId: 'CMSId',
-//       windowStart: 'WindowStart',
-//       windowEnd: 'WindowEnd',
-//       includeWindowAfter: 'IncludeWindowAfter',
-//       isCritical: 'IsCritical',
-//       initialFrequency: 'InitialFrequency',
-//       safetyProcedureIds: 'SafetyProcedureIds',
-//       operationalProcedureIds: 'OperationalProcedureIds',
-//       scheduleReferenceIds: 'ScheduleReferenceIds',
-//       procedureReferenceIds: 'ProcedureReferenceIds'
-//     };
-
-//     Object.keys(columnMapping).forEach(key => {
-//       if (!ignoredControls.includes(key)) {
-//         let origVal = this.originalJobData[key] ?? '';
-//         let currVal = formValues[key] ?? '';
-
-//         if (String(origVal).trim() !== String(currVal).trim()) {
-//           newlyChangedColumns.push(columnMapping[key]);
-//         }
-//       }
-//     });
-
-//     // Pehle se jo overridden columns DB se aaye the unhe retain karein
-//     let existingColumns: string[] = [];
-//     const currentDbOverridden = this.JobEditForm.controls.overriddenColumns.value;
-//     if (currentDbOverridden && currentDbOverridden.trim() !== '') {
-//       existingColumns = currentDbOverridden.split(',').map(x => x.trim());
-//     }
-
-//     // Purane aur naye columns ka unique merge
-//     const allOverridden = Array.from(new Set([...existingColumns, ...newlyChangedColumns]));
-//     formValues.overriddenColumns = allOverridden.join(',');
-//     this.JobEditForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
-//   }
 
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.JobEditForm.value));

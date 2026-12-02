@@ -593,6 +593,47 @@ getGuaranteeDefectClaimList(formData: any): Observable<any> {
       responseType: 'blob'
     });
   }
+
+  //#region PMS Change Register
+
+  getDashboard(filter: any): Observable<any> {
+  return this.httpClient.post<any>(`${this.linkurl}getDashboard`, filter, httpOptions);
+}
+
+getDetailHistory(id: number): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}getDetailHistory/${id}`, httpOptions);
+}
+
+toggleFlag(payload: {
+  changeRegisterId: number;
+  isOverrideFlagOn: boolean;
+  userId: number;
+  userName: string;
+}): Observable<any> {
+  return this.httpClient.post<any>(`${this.linkurl}toggleFlag`, payload, httpOptions);
+}
+
+updateReviewStatus(payload: {
+  changeRegisterIds: number[];
+  targetStatus: string;
+  userId: number;
+  userName: string;
+}): Observable<any> {
+  return this.httpClient.post<any>(`${this.linkurl}updateReviewStatus`, payload, httpOptions);
+}
+
+syncDrift(vesselIds: string, userId: number, userName: string): Observable<any> {
+  return this.httpClient.post<any>(
+    `${this.linkurl}syncDrift?vesselIds=${vesselIds}&userId=${userId}&userName=${encodeURIComponent(userName)}`,
+    {},
+    httpOptions
+  );
+}
+
+  //#endregion
+
+
+
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);

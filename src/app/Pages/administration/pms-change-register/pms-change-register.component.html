@@ -1,0 +1,375 @@
+<!-- TOP HEADER BAR -->
+<div class="card px-3 py-2 mb-2">
+  <div class="row align-items-center">
+    <div class="col-lg-5">
+      <h5 class="mb-0 fw-bold">PMS Change Register</h5>
+      <small class="text-primary fw-semibold">PMS</small>
+      <small class="text-muted"> &rsaquo; Change Register &middot; Library &rarr; Machinery &rarr; Vessel</small>
+    </div>
+    <div class="col-lg-7">
+      <div class="d-flex justify-content-end align-items-center gap-2 flex-wrap">
+        <div class="d-flex align-items-center gap-1">
+          <small class="text-muted fw-semibold">Scope:</small>
+          <p-dropdown [options]="entityTypes" optionLabel="label" optionValue="value"
+            [(ngModel)]="filterModel.entityType" (onChange)="resetPaginationAndLoad()">
+          </p-dropdown>
+        </div>
+
+        <div class="input-group" style="width: 240px;">
+          <input type="text" class="form-control form-small" placeholder="Search job, code, component..."
+            [(ngModel)]="filterModel.keyWord" (keydown.enter)="resetPaginationAndLoad()">
+          <button class="btn btn-primary form-small" type="button" (click)="resetPaginationAndLoad()">
+            <i class="fa fa-search"></i>
+          </button>
+        </div>
+
+        <button class="btn btn-outline-primary form-small" type="button" (click)="syncExistingMismatches()"
+          pTooltip="Scan existing DB differences" tooltipPosition="bottom">
+          <i class="fas fa-sync-alt me-1"></i> Sync Drift
+        </button>
+
+        <button class="btn btn-outline-secondary form-small" type="button" (click)="exportToExcel()">
+          <i class="fas fa-file-excel text-success me-1"></i> Export to Excel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP KPI SUMMARY CARDS + MINI CHARTS -->
+<div class="row g-2 mb-2">
+  <!-- 4 Flag Type Cards -->
+  <div class="col-xl-2 col-md-3 col-sm-6" *ngFor="let card of flagCards">
+    <div class="card h-100 kpi-card cursor-pointer"
+      [ngClass]="['border-top-' + card.flagType, filterModel.flagType === card.flagType ? 'kpi-active' : '']"
+      (click)="onCardClick(card.flagType)">
+      <div class="card-body p-3">
+        <h3 class="mb-1 fw-bold">{{ card.openCount }}</h3>
+        <div class="fs--1 fw-semibold text-dark text-truncate" [title]="card.label">{{ card.label }}</div>
+        <small class="text-muted">{{ card.totalCount }} total &middot; {{ card.resolvedCount }} reviewed</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flags by Vessel Chart Card -->
+  <div class="col-xl-2 col-md-6">
+    <div class="card h-100">
+      <div class="card-body p-2 px-3">
+        <div class="fs--1 fw-bold mb-1">Flags by vessel</div>
+        <div *ngFor="let v of flagsByVessel" class="d-flex align-items-center gap-2 mb-1 fs--2">
+          <span class="text-truncate" style="width: 65px;" [title]="v.name">{{ v.name }}</span>
+          <div class="progress flex-grow-1" style="height: 8px; background-color: #e9ecef;">
+            <div class="progress-bar bg-warning" [style.width]="getBarWidth(v.openCount, v.totalCount)"></div>
+            <div class="progress-bar bg-success" [style.width]="getBarWidth(v.resolvedCount, v.totalCount)"></div>
+          </div>
+          <span class="fw-semibold" style="width: 18px; text-align: right;">{{ v.openCount }}</span>
+        </div>
+        <div *ngIf="flagsByVessel.length === 0" class="text-muted fs--2 mt-2">No vessel flags</div>
+        <div class="fs--2 text-muted mt-1">
+          <span class="badge-dot bg-warning me-1"></span>open
+          <span class="badge-dot bg-success ms-2 me-1"></span>reviewed
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flags by Field Chart Card -->
+  <div class="col-xl-2 col-md-6">
+    <div class="card h-100">
+      <div class="card-body p-2 px-3">
+        <div class="fs--1 fw-bold mb-1">Flags by field</div>
+        <div *ngFor="let f of flagsByField" class="d-flex align-items-center gap-2 mb-1 fs--2">
+          <span class="text-truncate" style="width: 72px;" [title]="f.name">{{ f.name }}</span>
+          <div class="progress flex-grow-1" style="height: 8px; background-color: #e9ecef;">
+            <div class="progress-bar bg-warning" [style.width]="getBarWidth(f.openCount, f.totalCount)"></div>
+            <div class="progress-bar bg-success" [style.width]="getBarWidth(f.resolvedCount, f.totalCount)"></div>
+          </div>
+          <span class="fw-semibold" style="width: 18px; text-align: right;">{{ f.openCount }}</span>
+        </div>
+        <div *ngIf="flagsByField.length === 0" class="text-muted fs--2 mt-2">No field flags</div>
+        <div class="fs--2 text-muted mt-1">
+          <span class="badge-dot bg-warning me-1"></span>open
+          <span class="badge-dot bg-success ms-2 me-1"></span>reviewed
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SPLIT LAYOUT: LEFT HIERARCHY + RIGHT FILTER & TABLE -->
+<div class="row g-2">
+  <!-- LEFT PANEL: EXPANDABLE HIERARCHY TREE -->
+  <div class="col-lg-3 col-md-4">
+    <div class="card h-100">
+      <div class="card-body p-2">
+        <div class="fs--1 fw-bold text-muted px-2 py-1">Hierarchy &middot; open flags</div>
+
+        <!-- All Systems Root Item -->
+        <div class="d-flex justify-content-between align-items-center px-2 py-2 rounded cursor-pointer mb-1"
+          [ngClass]="{'bg-soft-primary fw-bold text-primary': selectedNodeId === null}"
+          (click)="selectAllSystems()">
+          <span class="fs--1">All systems</span>
+          <span class="badge rounded-pill bg-warning text-dark">{{ totalOpenHierarchyFlags }}</span>
+        </div>
+
+        <!-- Expandable TreeTable (Only nodes with changes) -->
+        <div style="max-height: calc(100vh - 360px); overflow-y: auto;">
+          <p-treeTable [value]="hierarchyTree" styleClass="p-treetable-sm fs--1 no-border-tree">
+            <ng-template pTemplate="body" let-node let-rowData="rowData">
+              <tr [ttRow]="node">
+                <td class="py-1 px-1 cursor-pointer"
+                  [ngClass]="{'bg-soft-primary fw-bold text-primary': activeNode === node}"
+                  (click)="onNodeSelect(node, rowData)">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="text-truncate pe-1" [title]="rowData.groupName">
+                      <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                      <i *ngIf="rowData.type === 'Group'" class="fa fa-folder text-primary me-1"></i>
+                      <i *ngIf="rowData.type === 'Component'" class="fa fa-cog text-secondary me-1"></i>
+                      <span>{{ rowData.groupName }}</span>
+                    </div>
+                    <span *ngIf="rowData.openCount > 0"
+                      class="badge rounded-pill bg-warning text-dark fs--2">
+                      {{ rowData.openCount }}
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td class="text-center text-muted fs--1 py-3">No flagged hierarchy nodes.</td>
+              </tr>
+            </ng-template>
+          </p-treeTable>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: FILTERS + BULK BAR + DATA TABLE -->
+  <div class="col-lg-9 col-md-8">
+    <div class="card">
+      <div class="card-body p-2 px-3">
+        <!-- Filter Row -->
+        <div class="row g-2 align-items-end mb-2">
+          <div class="col-md-2">
+            <label class="fs--2 fw-semibold text-muted mb-1">Vessel</label>
+            <p-dropdown [options]="vessels" optionLabel="vesselName" optionValue="vesselId"
+              [(ngModel)]="filterModel.vesselId" [filter]="true" filterBy="vesselName"
+              (onChange)="resetPaginationAndLoad()">
+            </p-dropdown>
+          </div>
+          <div class="col-md-2">
+            <label class="fs--2 fw-semibold text-muted mb-1">Field</label>
+            <p-dropdown [options]="fieldOptions" optionLabel="label" optionValue="value"
+              [(ngModel)]="filterModel.fieldName" (onChange)="resetPaginationAndLoad()">
+            </p-dropdown>
+          </div>
+          <div class="col-md-2">
+            <label class="fs--2 fw-semibold text-muted mb-1">Change made at</label>
+            <p-dropdown [options]="levelOptions" optionLabel="label" optionValue="value"
+              [(ngModel)]="filterModel.changedAtLevel" (onChange)="resetPaginationAndLoad()">
+            </p-dropdown>
+          </div>
+          <div class="col-md-2">
+            <label class="fs--2 fw-semibold text-muted mb-1">Flag type</label>
+            <p-dropdown [options]="flagTypeOptions" optionLabel="label" optionValue="value"
+              [(ngModel)]="filterModel.flagType" (onChange)="resetPaginationAndLoad()">
+            </p-dropdown>
+          </div>
+          <div class="col-md-2">
+            <label class="fs--2 fw-semibold text-muted mb-1">Status</label>
+            <p-dropdown [options]="statusOptions" optionLabel="label" optionValue="value"
+              [(ngModel)]="filterModel.status" (onChange)="resetPaginationAndLoad()">
+            </p-dropdown>
+          </div>
+          <div class="col-md-2 d-flex gap-1">
+            <div class="flex-grow-1">
+              <label class="fs--2 fw-semibold text-muted mb-1">From date</label>
+              <input type="date" class="form-control form-small" [(ngModel)]="filterModel.fromDate"
+                (change)="resetPaginationAndLoad()">
+            </div>
+            <div class="align-self-end">
+              <button class="btn btn-outline-secondary form-small" type="button" (click)="clearFilters()"
+                pTooltip="Clear filters" tooltipPosition="top">
+                <i class="fas fa-eraser"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Selection Bar (View & Review Only - No Accept/Reject per client) -->
+        <div class="d-flex align-items-center gap-2 bg-soft-primary px-3 py-2 rounded mb-2">
+          <span class="fs--1 fw-semibold text-dark">{{ selectedRows.length }} selected</span>
+          <button class="btn btn-primary btn-sm" type="button" [disabled]="selectedRows.length === 0"
+            (click)="markSelectedReviewed()">
+            Mark reviewed
+          </button>
+          <small class="text-muted ms-auto">Click any row to view change timeline &amp; 3-level comparison</small>
+        </div>
+
+        <!-- Main Data Table -->
+        <p-table [value]="items" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 455px)"
+          dataKey="changeRegisterId" [resizableColumns]="true" [(selection)]="selectedRows"
+          styleClass="p-datatable-sm fs--1 p-datatable-gridlines">
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="width: 40px;">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th>
+              <th pSortableColumn="itemCode" pResizableColumn>Code <p-sortIcon field="itemCode"></p-sortIcon></th>
+              <th pSortableColumn="itemName" pResizableColumn>Job / Item <p-sortIcon field="itemName"></p-sortIcon></th>
+              <th pSortableColumn="vesselName" pResizableColumn>Vessel <p-sortIcon field="vesselName"></p-sortIcon></th>
+              <th pSortableColumn="fieldName" pResizableColumn>Field <p-sortIcon field="fieldName"></p-sortIcon></th>
+              <th pResizableColumn>Library</th>
+              <th pResizableColumn>Machinery</th>
+              <th pResizableColumn>Vessel value</th>
+              <th pResizableColumn>Flag</th>
+              <th style="width: 95px; text-align: center;" pResizableColumn>Lock Flag</th>
+              <th pResizableColumn>Status</th>
+              <th pResizableColumn>Changed at</th>
+              <th pResizableColumn>By</th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-row>
+            <tr class="cursor-pointer" (click)="openDetailDrawer(row)">
+              <td (click)="$event.stopPropagation()">
+                <p-tableCheckbox [value]="row"></p-tableCheckbox>
+              </td>
+              <td class="fw-semibold" pTooltip="{{row.itemCode}}" tooltipPosition="bottom">{{ row.itemCode }}</td>
+              <td>
+                <div class="fw-semibold text-dark" pTooltip="{{row.itemName}}" tooltipPosition="bottom">{{ row.itemName }}</div>
+                <small class="text-muted d-block" pTooltip="{{row.componentName}}" tooltipPosition="bottom">{{ row.componentName }}</small>
+              </td>
+              <td pTooltip="{{row.vesselName}}" tooltipPosition="bottom">{{ row.vesselName }}</td>
+              <td pTooltip="{{row.fieldName}}" tooltipPosition="bottom">{{ row.fieldName }}</td>
+              <td pTooltip="{{row.libraryValue}}" tooltipPosition="bottom">{{ row.libraryValue }}</td>
+              <td pTooltip="{{row.machineryValue}}" tooltipPosition="bottom">{{ row.machineryValue }}</td>
+              <td class="fw-bold text-dark" pTooltip="{{row.vesselValue}}" tooltipPosition="bottom">{{ row.vesselValue }}</td>
+              <td >
+                <span class="badge rounded-pill" [ngClass]="'flag-pill-' + row.flagType">
+                  {{ row.flagLabel }}
+                </span>
+              </td>
+              <!-- Flag Switch ON/OFF Control -->
+              <td class="text-center" (click)="$event.stopPropagation()">
+                <div class="form-check form-switch d-inline-flex align-items-center justify-content-center m-0"
+                  pTooltip="{{ row.isOverrideFlagOn ? 'Flag ON: Cascading locked' : 'Flag OFF: Cascading allowed' }}"
+                  tooltipPosition="top">
+                  <input class="form-check-input cursor-pointer" type="checkbox"
+                    [checked]="row.isOverrideFlagOn"
+                    (change)="onToggleOverrideFlag(row, $event)">
+                </div>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="row.status === 'Open' ? 'bg-soft-warning text-warning' : 'bg-soft-success text-success'">
+                  {{ row.status }}
+                </span>
+              </td>
+              <td pTooltip="{{row.changedAtLevel}}" tooltipPosition="bottom">{{ row.changedAtLevel }}</td>
+              <td pTooltip="{{row.changedByName}}" tooltipPosition="bottom">{{ row.changedByName }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="13" class="text-center py-4 text-muted">
+                No changes or mismatches found for the selected filters.
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+
+        <!-- Paginator -->
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <small class="text-muted">Showing {{ items.length }} of {{ PageTotal }} field changes</small>
+          <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first"
+            (pageChange)="onPageChange($event)">
+          </app-table-paginator>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT-TO-LEFT DETAIL & HISTORY SLIDER DRAWER -->
+<div class="drawer-backdrop" *ngIf="showDetailDrawer" (click)="closeDetailDrawer()"></div>
+<div class="detail-drawer shadow-lg" [class.open]="showDetailDrawer" *ngIf="selectedDetail">
+  <div class="drawer-header d-flex justify-content-between align-items-start p-3 border-bottom">
+    <div>
+      <h6 class="mb-1 fw-bold">{{ selectedDetail.itemCode }} &middot; {{ selectedDetail.itemName }}</h6>
+      <small class="text-muted">{{ selectedDetail.componentName }} &middot; {{ selectedDetail.vesselName }}</small>
+    </div>
+    <button type="button" class="btn-close" (click)="closeDetailDrawer()"></button>
+  </div>
+
+  <div class="drawer-body p-3">
+    <!-- Status & Flag Badges + Switch -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill" [ngClass]="'flag-pill-' + selectedDetail.flagType">
+          {{ selectedDetail.flagLabel }}
+        </span>
+        <span class="badge" [ngClass]="selectedDetail.status === 'Open' ? 'bg-soft-warning text-warning' : 'bg-soft-success text-success'">
+          {{ selectedDetail.status }}
+        </span>
+        <span class="fw-bold fs--1">&middot; {{ selectedDetail.fieldName }}</span>
+      </div>
+
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input cursor-pointer" type="checkbox" id="drawerFlagSwitch"
+          [checked]="selectedDetail.isOverrideFlagOn"
+          (change)="onToggleOverrideFlag(selectedDetail, $event)">
+        <label class="form-check-label fs--1 fw-semibold ms-1" for="drawerFlagSwitch">
+          Lock Flag {{ selectedDetail.isOverrideFlagOn ? 'ON' : 'OFF' }}
+        </label>
+      </div>
+    </div>
+
+    <!-- 3-Level Value Chain: Library -> Machinery -> Vessel -->
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <div class="level-box flex-grow-1 p-2 border rounded bg-light">
+        <small class="text-muted d-block">Library</small>
+        <span class="fw-bold fs--1">{{ selectedDetail.libraryValue }}</span>
+      </div>
+      <span class="text-muted">&rarr;</span>
+      <div class="level-box flex-grow-1 p-2 border rounded bg-light">
+        <small class="text-muted d-block">Machinery</small>
+        <span class="fw-bold fs--1">{{ selectedDetail.machineryValue }}</span>
+      </div>
+      <span class="text-muted">&rarr;</span>
+      <div class="level-box flex-grow-1 p-2 border rounded bg-soft-primary">
+        <small class="text-muted d-block">Vessel - {{ selectedDetail.vesselName }}</small>
+        <span class="fw-bold fs--1 text-primary">{{ selectedDetail.vesselValue }}</span>
+      </div>
+    </div>
+
+    <!-- History Timeline -->
+    <h6 class="fw-bold fs--1 mb-3">History</h6>
+    <div class="timeline-wrapper ps-3 border-start border-2 border-primary">
+      <div *ngFor="let h of detailHistory" class="timeline-item position-relative mb-3">
+        <span class="timeline-dot bg-primary"></span>
+        <div class="fs--2 text-muted">
+          {{ h.eventDate | date:'yyyy-MM-dd HH:mm' }} &middot; {{ h.eventLevel }} &middot; {{ h.eventByName }}
+        </div>
+        <div class="fs--1 text-dark fw-semibold">{{ h.actionDescription }}</div>
+      </div>
+      <div *ngIf="detailHistory.length === 0" class="text-muted fs--1">
+        No history entries recorded yet.
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Footer Action -->
+  <div class="drawer-footer p-3 border-top bg-light d-flex gap-2">
+    <button *ngIf="selectedDetail.status === 'Open'" class="btn btn-primary btn-sm" type="button"
+      (click)="updateStatus([selectedDetail.changeRegisterId], 'Reviewed')">
+      Mark reviewed
+    </button>
+    <button *ngIf="selectedDetail.status === 'Reviewed'" class="btn btn-outline-secondary btn-sm" type="button"
+      (click)="updateStatus([selectedDetail.changeRegisterId], 'Open')">
+      Reopen flag
+    </button>
+  </div>
+</div>

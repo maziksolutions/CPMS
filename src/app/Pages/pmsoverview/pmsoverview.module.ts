@@ -78,6 +78,7 @@ import { PaginationModule } from '../common/pagination/pagination.module';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { InventoryExplorerCentralComponent } from './inventory-explorer-central/inventory-explorer-central.component';
 import { OverlayPanelModule } from "primeng/overlaypanel";
+import { PmsChangeRegisterComponent } from '../administration/pms-change-register/pms-change-register.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -120,6 +121,7 @@ import { OverlayPanelModule } from "primeng/overlaypanel";
     PMSOverviewCentralComponent,
     CompletedMaintenanceCentralComponent,
     InventoryExplorerCentralComponent,
+    PmsChangeRegisterComponent,
   ],
   imports: [
     CommonModule,

@@ -31,6 +31,7 @@ import { VesselActivityHistoryComponent } from './Vessel/vessel-activity-history
 import { FleetMasterComponent } from './fleet-master/fleet-master.component';
 import { ReleaseNotesComponent } from './release-notes/release-notes.component';
 import { CentralAuditLogComponent } from './central-audit-log/central-audit-log.component';
+import { PmsChangeRegisterComponent } from './pms-change-register/pms-change-register.component';
 const routes: Routes = [
   {path: '', component: AdministrationLayoutComponent,
   children:[
@@ -64,6 +65,7 @@ const routes: Routes = [
    { path: 'fleetMasterList', component:  FleetMasterComponent,canActivate:[Guard]},
     { path: 'releaseNotes', component: ReleaseNotesComponent,canActivate:[Guard]},
    { path: 'auditLog', component:CentralAuditLogComponent,canActivate:[Guard]},
+   { path: 'changeRegister', component: PmsChangeRegisterComponent , canActivate: [Guard]}
   ]}
 ];
 
