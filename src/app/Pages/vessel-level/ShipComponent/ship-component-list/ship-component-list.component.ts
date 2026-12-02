@@ -513,7 +513,7 @@ else{
       $('#btnHide').show();
       $('#btnShow').hide();
       //this.pmsHierarchyService.getTemplateTreeNew()
-        this.pmsHierarchyService.getTemplateTreeBySPCentral([0])
+        this.pmsHierarchyService.getTemplateTreeBySPCentral(this.VesselId)
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {

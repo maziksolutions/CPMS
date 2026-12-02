@@ -158,7 +158,7 @@ moveComponent(model: any): Observable<boolean> {
     return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselId}`, httpOptions);
   }
   
-    getTemplateTreeBySPCentral(vesselIds: number[]): Observable<TemplateTree[]> {
+    getTemplateTreeBySPCentral(vesselIds: string): Observable<TemplateTree[]> {
       return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselIds}`, httpOptions);
   }
   getGroupTreeBySP(): Observable<TemplateTree[]> {

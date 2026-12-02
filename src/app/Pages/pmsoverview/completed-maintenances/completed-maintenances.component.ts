@@ -229,6 +229,7 @@ else {
 
     }
     // this.loadHistoryData(0);
+    this.loadData(0);
 
   }
   get sfm() { return this.searchForm.controls };
@@ -440,7 +441,6 @@ else {
     this.shipmasterService
       .MaintenanceHistorySearchV1(this.maintenanceHistorySearchForm.value)
       .subscribe((response) => {
-        console.log(response.data);
         this.SearchPagination = 'Yes';
         this.SimplePagination = 'No';
         this.dataSource = response.data;
@@ -525,7 +525,7 @@ else {
       return '';
   }
 
- getHistoryData(event: any) {debugger
+ getHistoryData(event: any) {
     const rowData = event.data;
 
     if (rowData.maintenanceHistory && rowData.maintenanceHistory.length > 0) {

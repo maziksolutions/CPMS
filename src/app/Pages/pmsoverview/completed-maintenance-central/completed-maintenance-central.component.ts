@@ -111,7 +111,7 @@ attachmentTotal: number = 0;
       vesselId: ['0'],
       fromDate: [''],
       toDate: [''],
-      fleetId: [''],
+
       excel: [''],
       type: ['All'],
       sortField: [''],
@@ -140,8 +140,7 @@ attachmentTotal: number = 0;
       closedAsOverdue: [''],
       pageNumber: [''],
       pageSize: [this.pageSizeSearch],
-      vesselId: [''],
-      fleetId: [''],
+      vesselIds: [''],
       componentIds: [''],
       responsibilitySearch: [''],
       columnName: [''],
@@ -204,29 +203,32 @@ attachmentTotal: number = 0;
       // this.loadData(0);
     }
     else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-        this.VesselId = localStorage.getItem('searchVessel');
-        // this.loadData(0);
+      
+        const searchVessel = localStorage.getItem('searchVessel');
+
+        if (searchVessel) {
+        this.searchForm.controls.vesselId.patchValue(searchVessel);
+         this.VesselId = searchVessel;
+  
       } else {
         this.VesselId = null;
       }
-      if (localStorage.getItem('searchFleet')) {
-        this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
-        this.FleetId = localStorage.getItem('searchFleet');
-        // this.loadData(0);
-      }
-      else {
-        this.FleetId = null;
-      }
+      // if (localStorage.getItem('searchFleet')) {
+      //   this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
+      //   this.FleetId = localStorage.getItem('searchFleet');
+      //   // this.loadData(0);
+      // }
+      // else {
+      //   this.FleetId = null;
+      // }
 
       //this.loadUserFleetData();
     }
     //this.loadVessels();  
     // this.loadData(0);
 
-    this.searchForm.controls.fleetId.setValue('0');
-    this.searchForm.controls.vesselId.setValue('0');
+    // this.searchForm.controls.fleetId.setValue('0');
+    // this.searchForm.controls.vesselId.setValue('0');
     this.loadData(0);
     this.loadDefectModifyColumn();
     //  this.loadattachment(this.WorkOrderId);
@@ -397,12 +399,13 @@ attachmentTotal: number = 0;
       }
       this.VesselId = localStorage.getItem('searchVessel');
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.sfm.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
+      // this.sfm.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
       this.sfm.excel.setValue('False');
       this.sfm.sortField.setValue(this.sortField || '');
       this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
       this.ngxUiLoaderService.start();
       this.vesselLevelService.GetCompletedWorkOrderList(this.searchForm.getRawValue()).subscribe((response) => {
+        console.log('Completed Work Order List Response:', response);
           this.flag = status;
           this.SearchPagination = 'No';
           this.SimplePagination = 'Yes';
@@ -573,22 +576,21 @@ attachmentTotal: number = 0;
 
 
   SearchSubmit() {
-
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.msfm.vesselId.setValue(environment.vesselId);
     }
     if (localStorage.getItem('searchVessel')) {
-      this.msfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.msfm.vesselIds.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
     }
-    if (localStorage.getItem('searchFleet')) {
-      this.msfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
+    // if (localStorage.getItem('searchFleet')) {
+    //   this.msfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
 
-    this.msfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.msfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.msfm.vesselIds.setValue(this.VesselId == null ? 0 : this.VesselId);
+    // this.msfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.msfm.pageNumber.setValue(this.currentPageSearch);
     this.msfm.pageSize.setValue(this.rowsSearch);
     this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
@@ -597,6 +599,7 @@ attachmentTotal: number = 0;
     this.ngxUiLoaderService.start();
     this.vesselLevelService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
       .subscribe((response) => {
+        console.log('Maintenance History Search Response:', response.data);
         this.SearchPagination = 'Yes';
         this.SimplePagination = 'No';
         this.dataSource = response.data;
@@ -1158,8 +1161,7 @@ this.operationalProcedure = response.data.operationalProcedureId.split(',');
 
 
   onSubmit() {
-    // debugger
-    // this.loader.start();
+// this.loader.start();
     var message = "";
     if (this.efm.componentConditionId.value == '') {
 

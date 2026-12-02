@@ -25,6 +25,9 @@
                           </option>
                         </select>            -->
                 <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
+                 <div *ngIf="multiVesselError" class="text-danger">
+                         {{ multiVesselError }}
+                </div>
                 <select class="form-control form-small form-select" #type id="viewByDrop" formControlName="status"
                   (change)="LoadHierarchy(type.value)">
                   <option selected="" value="0">View By</option>
@@ -75,15 +78,15 @@
                   <div *ngIf="type.value=='Spare'">
                     <div class="row mb-2">
                       <div class="col-lg-6">
-                        <label class="text-bold-600 mb-0">Spare Assemblies</label>
+                        <label class="text-bold-600 mb-0">Spare Assemblies Mani</label>
                       </div>
                       <div class="col-lg-6">
                         <form [formGroup]="searchForm">
                           <div class="input-group">
                             <input type="text" class="form-control form-small"
                               (keydown.enter)="filteredDataSpareAssembly(this.VesselId)" formControlName="keyword"
-                              placeholder="Search">
-                            <button class="btn btn-primary form-small" pTooltip="Search" tooltipPosition="bottom"
+                              placeholder="Search Manif">
+                            <button class="btn btn-primary form-small" pTooltip="Search Mani" tooltipPosition="bottom"
                               (click)="filteredDataSpareAssembly(this.VesselId)" type="button" title="" aria-label=""><i
                                 class="fa fa-search" aria-hidden="true"></i></button>
                           </div>
@@ -1867,7 +1870,7 @@
         <div class="col-sm mt-0">
           <div class="form-group mb-0">
             <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group mb-0">Match All</label>
+            <label class="form-group mb-0">Match All Any</label>
             &nbsp;&nbsp;
             <p-radioButton [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType"
               class=" m-r-10"></p-radioButton>
@@ -2006,7 +2009,7 @@
         <div class="col-sm mt-0">
           <div class="form-group mb-0">
             <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group mb-0">Match All</label>
+            <label class="form-group mb-0">Match All Hanji Fer  </label>
             &nbsp;&nbsp;
             <p-radioButton [value]="9" [(ngModel)]="FilterToggleStore" formControlName="filterType"
               class=" m-r-10"></p-radioButton>

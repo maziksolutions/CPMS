@@ -496,7 +496,7 @@ getjobCompletionbyid(id): Observable<any> {
 GetCompletedWorkOrderList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderListBySP?PageNumber=${formData.pageNumber}
-      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SortField=${formData.sortField}&SortOrder=${formData.sortOrder}`, httpOptions);
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&Excel=${formData.excel}&SortField=${formData.sortField}&SortOrder=${formData.sortOrder}`, httpOptions);
   }
 
   getWorkOrderdetail(id): Observable<any> {
@@ -513,8 +513,8 @@ GetCompletedWorkOrderList(formData): Observable<any> {
     }
 
 MaintenanceHistorySearch(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&ClosedAsOverdue=${formData.closedAsOverdue}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}&Excel=${formData.excel}&UnPlanned=${formData.unPlanned}&Breakdown=${formData.breakdown}&HistoryAttachments=${formData.historyAttachments}`, httpOptions);
+    var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselIds;
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselIds}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&ClosedAsOverdue=${formData.closedAsOverdue}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}&Excel=${formData.excel}&UnPlanned=${formData.unPlanned}&Breakdown=${formData.breakdown}&HistoryAttachments=${formData.historyAttachments}`, httpOptions);
   }
 
 
@@ -566,7 +566,9 @@ GetShipPmslist(formData): Observable<any> {
       &VesselId=${formData.vesselId}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}
       &ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}
       &ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}
-      &MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);
+      &MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}&CMS=${formData.cms}`, httpOptions);
+
+    // return this.httpClient.post<any>(`${this.linkurl}ComponentSearch`, formData, httpOptions)
   }
 
 copyCounterComponents( fromVessel: number,toVessel: number, copyOption: string, serial: boolean, drawing: boolean): Observable<CopyComponentsResponse> {
