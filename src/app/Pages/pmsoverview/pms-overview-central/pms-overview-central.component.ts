@@ -22,6 +22,7 @@ import { MachineryService } from 'src/app/services/machinery.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { RouteService } from 'src/app/services/route.service';
 import { Console } from 'console';
+import { finalize } from 'rxjs';
 declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview-central',
@@ -46,6 +47,7 @@ searchForm: FormGroup; CounterNameData: any;
   ComponentCritical: boolean = false;
   selectComponent: string[] = [];
   selectComponentType: string[] = [];
+  selectComponentFilterType: String[] = [];
   selectComponentCategory: string[] = [];maintenanceHistoryData:any[];
   dropdownComponentCodeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentTypeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -118,7 +120,7 @@ searchForm: FormGroup; CounterNameData: any;
 constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService,private machineryService: MachineryService,private activeRoute: RouteService,
     private pmsHierarchyService: PMSHierarchyService,public dialog: DialogService,public vesselLevelService:VesselLevelService,
-    private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
+    private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private loader: NgxUiLoaderService
   ) {}
 
 ngOnInit(): void {
@@ -201,6 +203,7 @@ ngOnInit(): void {
       critical: [''],
       filterType: [''],
       componentFilterType: [''],
+      componentFilterTypeId: [,],
       pageNumber: [''],
       pageSize: [this.pageSize],
       type: [''],
@@ -355,12 +358,12 @@ loadCompletedJobs(id: number) {
         this.filteredVessels(localStorage.getItem('searchFleet'));
       }
 
-      this.ngxUiLoaderService.stop();
+      this.loader.stop();
     }
   }
 
   loadTemplateTree(type) {
- this.ngxUiLoaderService.start();
+ this.loader.start();
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
@@ -390,7 +393,7 @@ loadCompletedJobs(id: number) {
 
               this.filteredVessels(localStorage.getItem('searchFleet'));
             }
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           },
           error: (err) => {
             console.log(err)
@@ -427,7 +430,7 @@ else {
 
               this.filteredVessels(localStorage.getItem('searchFleet'));
             }
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           },
           error: (err) => {
             console.log(err)
@@ -454,8 +457,6 @@ if (this.targetLoc === 'Vessel') {
 this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
         .subscribe({
           next: (data: TemplateTree[]) => {
-            debugger
-            console.log("fresh data", data);
             if (data.length > 0) {
               this.firstGroupId = data[0]["groupId"];
               this.activeMaker = data[0]["groupId"];
@@ -464,9 +465,7 @@ this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
               this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
 
               this.dataSourceTree = this.transformData(data);
-              console.log( this.dataSourceTree);
               
-              console.log(this.dataSourceTree)
               if (this.targetLoc == 'Vessel') {
                 this.VesselId = environment.vesselId;
                 this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -484,15 +483,15 @@ this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
                 this.filteredVessels(localStorage.getItem('searchFleet'));
               }
 
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             }
             else {
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             }
           },
           error: err => {
-            console.log(err)
-            this.ngxUiLoaderService.stop();
+            console.log('Mani Is', err);
+            this.loader.stop();
           }
         });
     }
@@ -690,7 +689,7 @@ transformData(data: TemplateTree[]): TreeNode[] {
 
   
 loadShipComponentList(id, type) {
-  this.ngxUiLoaderService.start();
+  this.loader.start();
 
   this.pageTotal = 0;
   this.activeMaker = id;
@@ -742,12 +741,12 @@ loadShipComponentList(id, type) {
         } else {
           this.dataSource = [];
         }
-        this.ngxUiLoaderService.stop();
+        this.loader.stop();
       },
       error: (err) => {
         console.error(err);
         this.dataSource = [];
-        this.ngxUiLoaderService.stop(); // ✅ ensures loader stops on error
+        this.loader.stop(); // ✅ ensures loader stops on error
       }
     });
 
@@ -813,7 +812,7 @@ loadShipComponentList(id, type) {
     else {
       this.ShipCompId = id;
       this.ShiPmsId = id;
-      this.ngxUiLoaderService.start();
+      this.loader.start();
       this.pmsHierarchyService.GetShipComponentById(id)
         .subscribe((response) => {
           if (response.status) {
@@ -837,13 +836,13 @@ loadShipComponentList(id, type) {
                 defaultTab.click();
               }
             }, 100);
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           } else {
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           }
         },
           (error) => {
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           });
     }
   }
@@ -924,27 +923,23 @@ loadShipComponentList(id, type) {
   //#region Vessel  Multi Select Dropdown
 
   onvesselSelect(event: any) {
-    debugger
     let isSelect = event.vesselId;
     if (isSelect) {
       this.selectVessel.push(event.vesselId);
     }
   }
   onVesseSelectAll(event: any) {
-    debugger
     if (event)
       this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
   }
 
   onVesselDeSelect(event: any) {
-    debugger
     let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
     if (rindex != -1) {
       this.selectVessel.splice(rindex, 1)
     }
   }
   onVesselDeSelectAll(event: any) {
-    debugger
     this.selectVessel.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
@@ -990,6 +985,7 @@ loadShipComponentList(id, type) {
     }
   }
 
+
   onComponentTypeSelectAll(event: any) {
     if (event)
       this.selectComponentType = event.map((x: { componentTypeId: any; }) => x.componentTypeId);
@@ -1009,21 +1005,21 @@ loadShipComponentList(id, type) {
   //#region  Component Multiselect Dropdown
 
   onComponentSelect(event: any) {
-    let isSelect = event.componentId;
+    let isSelect = event.macComponentId;
     if (isSelect) {
 
-      this.selectComponent.push(event.componentId);
+      this.selectComponent.push(event.macComponentId);
 
     }
   }
 
   onComponentSelectAll(event: any) {
     if (event)
-      this.selectComponent = event.map((x: { componentId: any; }) => x.componentId);
+      this.selectComponent = event.map((x: { macComponentId: any; }) => x.macComponentId);
   }
 
   onComponentDeSelect(event: any) {
-    let rindex = this.selectComponent.findIndex(componentId => componentId == event.componentId);
+    let rindex = this.selectComponent.findIndex(macComponentId => macComponentId == event.macComponentId);
     if (rindex != -1) {
       this.selectComponent.splice(rindex, 1)
     }
@@ -1095,6 +1091,7 @@ loadShipComponentList(id, type) {
       this.ssfm.component.setValue(this.selectComponent.join(','));
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
+      
       // if (localStorage.getItem('searchVessel')) {
       //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
       //   this.VesselId = localStorage.getItem('searchVessel');
@@ -1128,7 +1125,7 @@ loadShipComponentList(id, type) {
       //     this.VesselId == null ? 0 : this.VesselId
       //   );
       // }
-this.ssfm.vesselId.setValue(this.VesselId);
+     this.ssfm.vesselId.setValue(this.VesselId);
 
       this.vesselLevelService.ComponentSearch(this.OverviewSearchForm.getRawValue())
         .subscribe((response) => {
@@ -1140,6 +1137,10 @@ this.ssfm.vesselId.setValue(this.VesselId);
         })
     }
   }
+
+
+
+
   CrearHierarchy() {
 
     this.activeNode = null;
@@ -1156,6 +1157,7 @@ this.ssfm.vesselId.setValue(this.VesselId);
       this.ssfm.vesselsss.setValue('');
     }
     this.ssfm.componentsss.setValue('');
+    this.ssfm.componentFilterTypeId.setValue('');
     this.ssfm.componentCodesss.setValue('');
     this.ssfm.componentTypesss.setValue('');
     this.ssfm.categoriesss.setValue('');
@@ -1170,6 +1172,7 @@ this.ssfm.vesselId.setValue(this.VesselId);
     this.shipComponentData = [];
     this.activeMaker = null;
     this.activeNode = null;
+    this.loadShipComponentList(1, 'component');
   }
 
 
@@ -1480,7 +1483,7 @@ openMaintenance(id: any) {
       }
       else {
         if (exceltype == 'critical') {
-          this.ngxUiLoaderService.start();
+          this.loader.start();
           this.shipmasterService.GetCrticalSpare(this.VesselId, exceltype)
             .subscribe(response => {
 
@@ -1488,11 +1491,11 @@ openMaintenance(id: any) {
 
                saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
 
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             });
         }
        else if (exceltype == 'owner') {
-          this.ngxUiLoaderService.start();
+          this.loader.start();
           this.shipmasterService.GetCrticalSpare(this.VesselId,exceltype)
             .subscribe(response => {
 
@@ -1500,7 +1503,7 @@ openMaintenance(id: any) {
 
                saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
 
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             });
         }
         else {
@@ -1584,7 +1587,7 @@ else{
     }
 
     const vesselIds = this.selectedVessel.toString();
-    this.ngxUiLoaderService.start();
+    this.loader.start();
 
     this.shipmasterService.copyShipComponents(vesselIds, this.selectedOption)
       .subscribe((data: Blob) => {
@@ -1606,10 +1609,10 @@ else{
         const modalInstance = (window as any).bootstrap.Modal.getInstance(modal);
         modalInstance.hide();
 
-        this.ngxUiLoaderService.stop();
+        this.loader.stop();
       },
         (error) => {
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
           this.swal.error('Something went wrong');
         }
       );
@@ -1649,7 +1652,7 @@ else{
   }
 
 copyCounterComponents(){
- this.ngxUiLoaderService.start();
+ this.loader.start();
 
   const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
   const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
@@ -1657,26 +1660,26 @@ copyCounterComponents(){
   const serial = this.copyCounterComponentForm.controls.serial.value;
   const drawing = this.copyCounterComponentForm.controls.drawing.value;
   if (!fromVessel || fromVessel <= 0) {
-    this.ngxUiLoaderService.stop();
+    this.loader.stop();
     this.swal.error("Please select From Vessel.");
     return;
   }
 
   if (!toVessel || toVessel <= 0) {
-    this.ngxUiLoaderService.stop();
+    this.loader.stop();
     this.swal.error("Please select target Vessel.");
     return;
   }
 
   if (toVessel== fromVessel) {
-    this.ngxUiLoaderService.stop();
+    this.loader.stop();
     this.swal.error("Please select different target Vessel.");
     return;
   }
      this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption, serial, drawing)
       .subscribe({
         next: (result) => {
-          this.ngxUiLoaderService.stop(); 
+          this.loader.stop(); 
           if (result.status) {
             this.swal.success("Data copied successfully");
             this.copyCounterComponentForm.reset();
@@ -1689,7 +1692,7 @@ copyCounterComponents(){
           }
         },
         error: (err) => {
-          this.ngxUiLoaderService.stop(); 
+          this.loader.stop(); 
           console.error("CopyComponents error:", err);
           this.swal.error("An error occurred while copying components.");
         }
@@ -1705,16 +1708,15 @@ copyCounterComponents(){
   }
 
   search($event: any) {
-  //  const vesselId = this.searchForm.controls.vesselId.value;
-  //  if (vesselId=='0') {
-  //   this.swal.error('Please select vessel');
-  //   return;
-  // }
-  // this.shipmasterService.loadCMSIddata(vesselId, $event.query).subscribe(
-  //   (response) => {
-  //     this.selected = response; 
-  //   }
-  // );
+   const vesselId = this.searchForm.controls.vesselId.value;
+
+   if (!vesselId) { return; }
+
+    this.shipmasterService.loadCMSIddata(vesselId, $event.query).subscribe(
+    (response) => {
+      this.selected = response; 
+    }
+  );
 }
 
 getSearchVesselIds(): number[] {

@@ -17,6 +17,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { LazyLoadEvent } from 'primeng/api';
 import { TableLazyLoadEvent } from 'primeng/table';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-certificate-explorer',
@@ -84,7 +85,6 @@ export class CertificateExplorerComponent implements OnInit {
       status: ['0'],
       keyword: [''],
       excel: [''],
-      fleetId: [''],
       type: ['Default'],
       certType: [''],
       vesselId: [this.VesselId],
@@ -95,8 +95,7 @@ export class CertificateExplorerComponent implements OnInit {
       filterType: [''],
       location: [''],
       vessel: [''],
-      vesselId: [''],
-      fleetId: [''],
+      vesselIds: [''],
       pageNumber: [''],
       pageSize: [this.pageSizeS],
       dateType: [''],
@@ -274,10 +273,10 @@ loadTypeView(type){
     this.sfm.pageSize.setValue(this.rows);
 
     this.sfm.excel.setValue('False');
-    if (localStorage.getItem('searchFleet')) {
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
+    // if (localStorage.getItem('searchFleet')) {
+    //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.sfm.vesselId.setValue(environment.vesselId);
@@ -285,7 +284,7 @@ loadTypeView(type){
     else {
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     }
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    // this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -295,7 +294,8 @@ loadTypeView(type){
       this.ngxUiLoaderService.start();
       this.sfm.pdfType.setValue('Yes');
       this.shipmasterService.CertificatePDF(this.searchForm.value)
-        .subscribe(response => {
+      .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+        .subscribe({next: response => {
 
           let filename = "VesselCertificateStatus" + moment(new Date()).format("DDMMYYhhmmss").toString();
           let a = document.createElement("a");
@@ -304,8 +304,7 @@ loadTypeView(type){
           a.download = filename;
           a.click();
           document.body.removeChild(a);
-          this.ngxUiLoaderService.stop();
-        });
+        }});
     }
     else if (this.ClickPdf == "Excel") {
       
@@ -315,18 +314,17 @@ loadTypeView(type){
       this.sfm.pdfType.setValue('No');
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorers(this.searchForm.getRawValue())
-        .subscribe(response => {
+        .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+        .subscribe({next:response => {
           this.flag = status;
           this.SearchPagination = "No";
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
             this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
-          this.ngxUiLoaderService.stop()
-        });
+        }});
     }
     else {
-      
       this.ClickPdf = "";
       this.ngxUiLoaderService.start();
       this.sfm.excel.setValue('False');
@@ -334,7 +332,8 @@ loadTypeView(type){
 
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
-        .subscribe(response => {
+        .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+        .subscribe({next: response => {
           this.flag = status;
           this.SearchPagination = "No";
           this.ClickPdf = "";
@@ -356,7 +355,7 @@ loadTypeView(type){
           });
           // console.log(response.data);    
           
-          if(this.sfm.allData.value == true){            
+          if(this.sfm.allData.value == true){
           this.certificateData = this.groupByCategory1(this.dataSource);
           // this.sfm.type.setValue("Default")
           }
@@ -373,8 +372,7 @@ loadTypeView(type){
 
           
           this.PageTotal = response.total;
-          this.ngxUiLoaderService.stop()
-        });
+        }});
     }
   }
 
@@ -538,7 +536,7 @@ loadEmployee(event: TableLazyLoadEvent) {
 
   SearchSubmit() {
     this.isSearch = true;
-    if (this.isSearch == true) {
+      if (this.isSearch == true) {
       this.scefm.pageNumber.setValue(this.currentPageS);
       this.scefm.pageSize.setValue(this.pageSizeS);
 
@@ -586,29 +584,32 @@ loadEmployee(event: TableLazyLoadEvent) {
       if (this.selectedLocationPort.length > 0) {
         this.scefm.portId.setValue(this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(','))
       }
+      
       if (localStorage.getItem('searchVessel')) {
         this.scefm.vessel.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
+
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
-        this.scefm.vesselId.setValue(environment.vesselId);
+        this.scefm.vesselIds.setValue(environment.vesselId);
 
       }
 
-      if (localStorage.getItem('searchFleet')) {
-        this.scefm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
-      this.scefm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      // if (localStorage.getItem('searchFleet')) {
+      //   this.scefm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      //   // this.FleetId = localStorage.getItem('searchFleet');
+      // }
+      this.scefm.vesselIds.setValue(this.VesselId == null ? 0 : this.VesselId);
+      // this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
       if (this.ClickPdf == "PDF") {
         this.ClickPdf = "";
         this.ngxUiLoaderService.start();
         this.sfm.pdfType.setValue('Yes');
         this.shipmasterService.CertificateSearchPDF(this.CertificateExplorerSearchForm.value)
-          .subscribe(response => {
+        .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+          .subscribe( {next: response => {
 
             let filename = "VesselCertificateStatus" + moment(new Date()).format("DDMMYYhhmmss").toString();
             let a = document.createElement("a");
@@ -617,9 +618,7 @@ loadEmployee(event: TableLazyLoadEvent) {
             a.download = filename;
             a.click();
             document.body.removeChild(a);
-
-            this.ngxUiLoaderService.stop();
-          });
+          }});
       }
       else if (this.ClickPdf == "Excel") {
         this.ClickPdf = "";
@@ -627,32 +626,31 @@ loadEmployee(event: TableLazyLoadEvent) {
         this.scefm.pdfType.setValue('No');
         this.ngxUiLoaderService.start();
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
-          .subscribe((response) => {
+        .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+          .subscribe({next: (response) => {
             this.flag = status;
             this.SearchPagination = "No";
 
             if (response.data.length == 0){
               this.swal.info('No data to Export');
-              this.ngxUiLoaderService.stop();
               }
             else
               this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
-            this.ngxUiLoaderService.stop();
-          });
+          }});
 
       }
       else {
         this.ngxUiLoaderService.start();
         this.scefm.pdfType.setValue('No');
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
-          .subscribe((response) => {
+        .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+          .subscribe({next: (response) => {
             this.SearchPagination = 'Yes';
             this.ClickPdf = "";
             this.dataSource = response.data;
             this.certificateData = this.groupByCategory(this.dataSource);
             this.pageTotal = response.total;
-            this.ngxUiLoaderService.stop();
-          })
+          }})
       }
     }
   }

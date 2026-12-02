@@ -2136,7 +2136,8 @@ export class InventoryExplorerComponent {
     }
   }
   loadSpareAssemblyByVessel() {
-    this.shipmasterService.shipSpareAssemblyByVessel(localStorage.getItem('searchVessel')).subscribe({
+    const vesselIds = localStorage.getItem('searchVessel') ?? '';
+    this.shipmasterService.shipSpareAssemblyByVessel(vesselIds).subscribe({
       next: (response) => {
         if (response.status) {
           this.spareAssembliesDrop = response.data;

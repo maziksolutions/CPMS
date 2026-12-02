@@ -15,7 +15,7 @@ import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { CalendarEvent, CalendarView } from 'angular-calendar';
 import { startOfDay } from 'date-fns/startOfDay';
 import { endOfDay } from 'date-fns';
-import { Subject } from 'rxjs';
+import { finalize, Subject } from 'rxjs';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
@@ -420,7 +420,7 @@ checkedJobPlanSourceCalender: any[] = [];
       frequency:[''],
       type:[''],
       cmsId:[''],
-      cms:[],
+      cms:[false],
       operationalAttachments:['']
     });
 
@@ -857,7 +857,8 @@ this.activeRoute.getVessel().subscribe(vesselId => {
     }
     this.ngxUiLoaderService.start();
     this.vesselLevelService.MFCompleteSearchBySP(this.MaintenanceDirectSearchForm.value)
-      .subscribe((response) => {
+    .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+      .subscribe( {next: (response) => {
         this.SearchPagination = 'Yes';
         this.CalendarPagination = 'No';
         this.SimplePagination = 'No';
@@ -873,8 +874,10 @@ this.activeRoute.getVessel().subscribe(vesselId => {
         this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
         this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
         this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
-      this.ngxUiLoaderService.stop();
-      })      
+      },
+    error: (error) => {
+       console.error('API Error:', error);
+    }})      
   }
 
   ResetDirectSearch() {
@@ -914,6 +917,8 @@ this.activeRoute.getVessel().subscribe(vesselId => {
     this.sdpfm.componentCritical.setValue(false);
     this.sdpfm.maintenanceCritical.setValue(false);
     this.sdpfm.ownerEssential.setValue(false);
+    this.sdpfm.cms.setValue(false);
+    this.sdpfm.operationalAttachments.setValue(false);
     this.sdpfm.priorityId.setValue('');
     this.DirectDueinMonth = null;
 

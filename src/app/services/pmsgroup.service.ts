@@ -175,8 +175,8 @@ export class PmsgroupService {
   GetPMSGroupdata(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filter/${status}`, httpOptions);
   }
-  GetPMSGroupdataInventory(status, vesselId): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterGroupdataInventory/${status}/${vesselId}`, httpOptions);
+  GetPMSGroupdataInventory(status: number, vesselIds: string | null): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterGroupdataInventory/${status}/${vesselIds}`, httpOptions);
   }
   GetPMSGroupdatas(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filters/${status}`, httpOptions);

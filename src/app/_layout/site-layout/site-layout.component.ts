@@ -250,8 +250,8 @@ url.includes('/library/spareAssemblyLibrary')
     });
     this.xyzForm = this.fb.group({
       vesselId: [''],
-      fleetId: [''],
-      companyId: [''],
+      fleetId: [[]],
+      companyId: [[]],
     });
 this.xyzForm.get('vesselId')!.valueChanges.subscribe(() => this.filteredData());
     this.sepPassForm = this.fb.group({
@@ -983,61 +983,158 @@ loadRightsMachinery() {
   //#endregion
 
 
-loadDropdowns() {
-  if (this.targetLoc != 'Office') return;   // vessel login has a fixed vessel
+loadDropdowns() { 
+
+  if (this.targetLoc !== 'Office') return;
 
   this.userManagementService.getUserVesselHierarchy().subscribe(res => {
+
     const data = res?.data ?? [];
-    const complete = data.filter((x: any) => x.companyId && x.fleetId);
 
-    this.allData    = data;
-    this.companies  = this.distinct(complete, 'companyId', 'companyName');
-    this.fleets     = [];
-    this.vessellist = [];
+    this.allData = data.filter((x: any) =>
+      x.companyId && x.fleetId
+    );
 
-    if (this.companies.length === 0) return;
+    this.companies = this.distinct(
+      this.allData,
+      'companyId',
+      'companyName'
+    );
 
-    // searchVessel can now be "5" or "5,7,9"
-    const savedVessels: number[] = (localStorage.getItem('searchVessel') ?? '')
-      .split(',')
-      .map(Number)
-      .filter(n => n > 0);
-    const savedFleet = +(localStorage.getItem('searchFleet') ?? 0);
-    const savedComp  = +(localStorage.getItem('searchCompany') ?? 0);
+    // Initially select all companies
+const allCompanyIds = this.companies.map(
+  x => x.companyId
+);
 
-    const vRow = savedVessels.length
-      ? this.allData.find(x => x.vesselId === savedVessels[0])
-      : null;
-    const fRow = savedFleet ? this.allData.find(x => x.fleetId === savedFleet) : null;
+this.xyzForm.patchValue({
+  companyId: allCompanyIds
+}, { emitEvent: false });
 
-    if (vRow) {
-      // restore company + fleet, then only the saved vessels that belong to that fleet
-      this.selectCompany(vRow.companyId, vRow.fleetId);
-      const valid = this.vessellist
-        .map(v => v.vesselId)
-        .filter(id => savedVessels.includes(id));
-      this.xyzForm.patchValue({ vesselId: valid }, { emitEvent: false });
-    } else if (fRow) {
-      this.selectCompany(fRow.companyId, fRow.fleetId);
-    } else if (savedComp && this.companies.find(c => c.companyId === savedComp)) {
-      this.selectCompany(savedComp);
-    } else {
-      this.selectCompany(this.companies[0].companyId);
-    }
+this.onCompanyChange(allCompanyIds);
 
-    this.filteredData();   // saves the selection and calls setVessel
   });
 }
 
-onCompanyChange(companyId: any) {
-  this.selectCompany(+companyId);
+onCompanyChange(companyIds: number[]) {
+
+  // CASE 1: No company selected
+if (!companyIds || companyIds.length === 0) {
+
+  const allCompanyIds = this.companies.map(
+    x => x.companyId
+  );
+
+  this.xyzForm.patchValue({
+    companyId: allCompanyIds
+  }, { emitEvent: false });
+
+  // Restore dependent dropdowns
+  this.onCompanyChange(allCompanyIds);
+
+  return;
+}
+
+  // CASE 2: One or more companies selected
+
+  this.fleets = this.distinct(
+    this.allData.filter(x =>
+      companyIds.includes(Number(x.companyId))
+    ),
+    'fleetId',
+    'fleetName'
+  );
+
+  // Select all available fleets
+  const allFleetIds = this.fleets.map(x => x.fleetId);
+
+  this.xyzForm.patchValue({
+    fleetId: allFleetIds
+  }, { emitEvent: false });
+
+  // Select all available vessels of those fleets
+  this.onFleetChange(allFleetIds);
+}
+
+updateVessels(
+  fleetIds: number[],
+  initialLoad = false,
+  previousVesselIds: number[] = []
+) {
+
+  this.vessellist = this.distinct(
+    this.allData.filter(x =>
+      fleetIds.includes(Number(x.fleetId)) && x.vesselId
+    ),
+    'vesselId',
+    'vesselName'
+  );
+
+  const allVesselIds = this.vessellist.map(
+    x => x.vesselId
+  );
+
+  const selectedVesselIds = initialLoad
+    ? allVesselIds
+    : previousVesselIds.filter(id =>
+        allVesselIds.includes(id)
+      );
+
+  this.xyzForm.patchValue({
+    vesselId: selectedVesselIds
+  }, { emitEvent: false });
+
   this.filteredData();
 }
 
-onFleetChange(fleetId: any) {
-  this.selectFleet(+fleetId);
+
+onFleetChange(fleetIds: number[]) {
+
+  // CASE 1: All fleets unchecked
+  if (!fleetIds || fleetIds.length === 0) {
+
+    const allFleetIds = this.fleets.map(
+      x => x.fleetId
+    );
+
+    // Select all fleets again
+    this.xyzForm.patchValue({
+      fleetId: allFleetIds
+    }, { emitEvent: false });
+
+    // Restore all vessels
+    this.updateVessels(allFleetIds, true);
+
+    return;
+  }
+
+  // CASE 2: One or more fleets selected
+
+  this.updateVessels(fleetIds, true);
+}
+
+
+onVesselChange(vesselIds: number[]) {
+  
+
+  // CASE 1: All vessels unchecked
+  if (!vesselIds || vesselIds.length === 0) {
+
+    const allVesselIds = this.vessellist.map(
+      x => x.vesselId
+    );
+
+    this.xyzForm.patchValue({
+      vesselId: allVesselIds
+    }, { emitEvent: false });
+
+    this.filteredData();
+    return;
+  }
+
+  // CASE 2: One or more vessels selected
   this.filteredData();
 }
+
 
 private selectCompany(companyId: number, fleetId?: number) {
   const byCompany = this.allData.filter(x => x.companyId == companyId);

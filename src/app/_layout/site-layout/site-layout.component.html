@@ -842,36 +842,43 @@
          <li routerLinkActive="active" class="nav-item me-3" *ngIf="targetLoc=='Office'">
   <form [formGroup]="xyzForm" id="headerFilters" class="d-flex align-items-center gap-2">
 
-    <p-dropdown id="headerCompany"
+    <p-multiSelect id="headerCompany"
       styleClass="hdr-control hdr-company"
       panelStyleClass="hdr-panel"
       [options]="companies"
       formControlName="companyId"
       optionLabel="companyName"
       optionValue="companyId"
-      placeholder="Select Company"
-      [filter]="companies.length > 8"
+      filterPlaceHolder="Search Company"
+      defaultLabel="All Companies"
+      [filter]="true"
       pTooltip="Company" tooltipPosition="bottom"
       appendTo="body"
-      (onChange)="onCompanyChange($event.value)">
+      [maxSelectedLabels]="1"
+      selectedItemsLabel="{0} Companies"
+      (onChange)="onCompanyChange($event.value)"
+      >
       <ng-template let-c pTemplate="item">{{ (c.companyName || '') | titlecase }}</ng-template>
       <ng-template let-c pTemplate="selectedItem">{{ (c.companyName || '') | titlecase }}</ng-template>
-    </p-dropdown>
+    </p-multiSelect>
 
-    <p-dropdown id="headerFleet"
+    <p-multiSelect id="headerFleet"
       styleClass="hdr-control hdr-fleet"
       panelStyleClass="hdr-panel"
       [options]="fleets"
       formControlName="fleetId"
       optionLabel="fleetName"
       optionValue="fleetId"
-      placeholder="Select Group"
-      pTooltip="Vessel Group" tooltipPosition="bottom"
+      defaultLabel="All Fleets"
+      pTooltip="Vessel Group Mani" tooltipPosition="bottom"
       appendTo="body"
+      [maxSelectedLabels]="1"
+      selectedItemsLabel="{0} Fleets"
+      filterPlaceHolder="Search Fleet Name"
       (onChange)="onFleetChange($event.value)">
       <ng-template let-f pTemplate="item">{{ (f.fleetName || '') | titlecase }}</ng-template>
       <ng-template let-f pTemplate="selectedItem">{{ (f.fleetName || '') | titlecase }}</ng-template>
-    </p-dropdown>
+    </p-multiSelect>
 
     <p-multiSelect id="headerVessel"
       styleClass="hdr-control hdr-vessel"
@@ -886,8 +893,9 @@
       [filter]="true"
       filterPlaceHolder="Search ship"
       [showClear]="false"
-      pTooltip="Ship" tooltipPosition="bottom"
-      appendTo="body">
+      pTooltip="Ship Mani" tooltipPosition="bottom"
+      appendTo="body"
+      (onChange)="onVesselChange($event.value)">
       <ng-template let-v pTemplate="item">{{ (v.vesselName || '') | titlecase }}</ng-template>
     </p-multiSelect>
 
