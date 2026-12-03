@@ -36,6 +36,7 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class MaintenanceForecastCentralComponent implements OnInit{
+  jobFilesMap: any = {}; jobfileListDirect: files[] = []; causeType:any;
 SimplePagination: string; 
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
@@ -45,6 +46,7 @@ SimplePagination: string;
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();
   directPageTotalSearch: number = 0;
+  compConditions: any;
   colorChange: string; colorChangeYellow: string;
   modalData: {
     action: string;
@@ -303,6 +305,7 @@ checkedJobPlanSourceCalender: any[] = [];
 
 
   ngOnInit(): void {
+    debugger;
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -639,6 +642,8 @@ checkedJobPlanSourceCalender: any[] = [];
 
     this.loadCause();
     this.loadPriority();
+    this.loadCompCondition();
+    this.loadType();
 
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
@@ -687,7 +692,8 @@ this.activeRoute.getVessel().subscribe(vesselId => {
         this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
       }
       else {
-        // this.loadDirectComponentJobLink(0);
+        debugger;
+        this.loadDirectComponentJobLink(0);
       }
       this.isMultiSelectDisable = true;
     }
@@ -1669,10 +1675,14 @@ this.ngxUiLoaderService.stop();
   }
 
   openModalDirect() {
+    debugger
     if (this.selectionDir.length > 0) {
       $("#openModalDirect").modal('show');
       $(".abcd").val('');
       this.dataJobPlanSource1 = this.selectionDir;
+      console.log(
+  'hello ' + JSON.stringify(this.dataJobPlanSource1, null, 2)
+);
     }
     else
       this.swal.error('Please select maintenance to complete directly.')
@@ -1782,14 +1792,16 @@ else {
       this.ngxUiLoaderService.stop();
   }
 closeModalDirectCalender() {
-    this.JobPlanForm.reset();
-    this.jpfm.maintenancePlanningId.setValue(0);
-    this.jpfm.responsibilityId.setValue(0);
-    this.jpfm.shipComponentJobLinkId.setValue(0);
-    $("#openModalDirectCalender").modal('hide');
-    this.selectedDate = null;
-     this.dataJobPlanSourceCalender = [];
-  }
+  this.JobPlanForm.reset();
+  this.jpfm.maintenancePlanningId.setValue(0);
+  this.jpfm.responsibilityId.setValue(0);
+  this.jpfm.shipComponentJobLinkId.setValue(0);
+  $("#openModalDirectCalender").modal('hide');
+  this.selectedDate = null;
+  this.dataJobPlanSourceCalender = [];
+  this.jobFilesMap = {};          // NEW (sirf agar yeh modal bhi jobFilesMap use karta hai)
+  this.jobfileListDirect = [];    // NEW
+}
 
   closeModalpostpone() {
     this.JobPlanForm.reset();
@@ -1801,7 +1813,37 @@ closeModalDirectCalender() {
     this.selection = [];
   }
 
+  resetDirectModal() {
+  // files
+  this.jobFilesMap = {};
+  this.jobfileListDirect = [];
+
+  // Angular se bind wale fields
+  (this.dataJobPlanSource1 || []).forEach((row: any) => {
+    row.selectedRemarkId = null;
+    row.completionRemarks = '';
+    row.tooltipRemark = '';
+    row.filteredRowCauses = null;
+  });
+
+  // HTML ke fields
+  $('#tblDirectJobPlan tr').each(function () {
+    const id = $(this).find('label:first').attr('id');
+    if (!id) return;
+
+    $('#completionDate' + id).val('');
+    $('#currentCounterReading' + id).val('');
+    $('#before' + id).val('');
+    $('#after' + id).val('');
+    $('#maintenanceType' + id).val('');
+    $('#maintenanceCause' + id).val('0');
+    $('#completionRemarks' + id).val('');
+    $('#overDueRemarks' + id).val('');
+  });
+}
+
   closeModalDirect() {
+    this.resetDirectModal(); 
     this.JobPlanForm.reset();
     this.jpfm.maintenancePlanningId.setValue(0);
     this.jpfm.responsibilityId.setValue(0);
@@ -1987,6 +2029,7 @@ this.sfm.type.setValue('MtoP')
 
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
+    debugger
     this.selectedDate = null;
     (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     // if (localStorage.getItem('searchVessel')) {
@@ -2671,99 +2714,207 @@ this.SearchPaginationMtoP = 'No';
     }
   }
 
-  JobPlanDirect() {
-    var flag;
-    let jobPlanJson: any[] = [];
-    $("#tblDirectJobPlan tr").each(function () {
-      var shipComponentJobLinkId = $(this).find("label:first").attr('id');
-      var maintenanceId = $(this).find("span:first").html();
-      // var jobForcastId = $(this).find("b:first").html();
-      if (shipComponentJobLinkId > 0) {
 
-        if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
-          flag = 'Remarks Missing';
-          return;
-        }
+//   JobPlanDirect() {
+//     var flag;
+//     let jobPlanJson: any[] = [];
+//     $("#tblDirectJobPlan tr").each(function () {
+//       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+//       var maintenanceId = $(this).find("span:first").html();
+//       // var jobForcastId = $(this).find("b:first").html();
+//       if (shipComponentJobLinkId > 0) {
 
-        if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
-          flag = 'Counter Missing';
-          return;
-        }
-         if ($('#completionRemarks' + shipComponentJobLinkId).val() != null && $('#completionRemarks' + shipComponentJobLinkId).val() != undefined && $('#completionRemarks' + shipComponentJobLinkId).val() == '') {
-          flag = 'CompletionRemark Missing';
-          return;
-        }
+//         if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
+//           flag = 'Remarks Missing';
+//           return;
+//         }
+
+//         if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
+//           flag = 'Counter Missing';
+//           return;
+//         }
+//          if ($('#completionRemarks' + shipComponentJobLinkId).val() != null && $('#completionRemarks' + shipComponentJobLinkId).val() != undefined && $('#completionRemarks' + shipComponentJobLinkId).val() == '') {
+//           flag = 'CompletionRemark Missing';
+//           return;
+//         }
 
       
-if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
-      const old = $('#PrevCounter' + shipComponentJobLinkId).text();
-     if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() != '' && old != '') {
-          var current=$('#currentCounterReading' + shipComponentJobLinkId).val();                
-          if(parseInt(current)<parseInt(old))
-          {
-              flag = 'Invalid counter';
-              return;    
-          }                
-        }
-    }         
+// if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
+//       const old = $('#PrevCounter' + shipComponentJobLinkId).text();
+//      if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() != '' && old != '') {
+//           var current=$('#currentCounterReading' + shipComponentJobLinkId).val();                
+//           if(parseInt(current)<parseInt(old))
+//           {
+//               flag = 'Invalid counter';
+//               return;    
+//           }                
+//         }
+//     }         
 
-        if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
-          flag = 'Date Missing';
-          return;
-        }
-        else {
-          jobPlanJson.push({
-            shipComponentJobLinkId: shipComponentJobLinkId,
-            completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
-            CurrentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
-            maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
-            completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
-            overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
-            maintenancePlanningId: 0,
-            workOrderStatus: 'Completed'
-          })
+//         if (
+//           $('#completionDate' + shipComponentJobLinkId).val() == null ||
+//           $('#completionDate' + shipComponentJobLinkId).val() == undefined ||
+//           $('#completionDate' + shipComponentJobLinkId).val() == ''
+//         ) {
+//           flag = 'Date Missing';
+//           return;
+//         } else {
+//           jobPlanJson.push({
+//             shipComponentJobLinkId: shipComponentJobLinkId,
+//             completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
+//             CurrentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
+//             maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
+//             completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
+//             overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
+//             maintenancePlanningId: 0,
+//             workOrderStatus: 'Completed'
+//           })
+//         }
+//       }
+//     })
+//     if (flag == 'Date Missing') {
+//       this.swal.error('Completion date is missing. Please select completion date.');
+//       flag = '';
+//     } else if (flag == 'CompletionRemark Missing') {
+//       this.swal.error(
+//         'Completion Remark is missing. Please enter Completion remarks',
+//       );
+//       flag = '';
+//     }
+//     else if (flag == 'Remarks Missing') {
+//       this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+//       flag = '';
+//     }
+//      else if (flag == 'Invalid counter') {
+//       this.swal.error('Please check counters value, current ocunter value cannot be less than previous counter value.');
+//       flag = '';
+//     } else if (flag == 'Counter Missing') {
+//       this.swal.error(
+//         'For counter based maintenances, counter reading is required. Please enter current counter reading.',
+//       );
+//       flag = '';
+//     } else {
+//       this.ngxUiLoaderService.start();
+//       const formData = new FormData();
+//       formData.append('data', JSON.stringify(jobPlanJson));
+//       this.vesselLevelService.JobPlanDirectSubmit(formData).subscribe(data => {
+//         if (data.message) {
+//           this.swal.success('Direct Job Completed Successfully.')
+//           this.ngxUiLoaderService.stop();
+//           this.selectionDir = [];
+//           this.closeModalDirect();
+//           this.loadDirectComponentJobLink(0);
+//         }
+//            this.ngxUiLoaderService.stop();
+//       });
+//       this.ngxUiLoaderService.stop();
+//     }
+//   }
+
+JobPlanDirect() {
+  var flag;
+  let jobPlanJson: any[] = [];
+  $("#tblDirectJobPlan tr").each(function () {
+    var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+    if (shipComponentJobLinkId > 0) {
+
+      if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
+        flag = 'Remarks Missing';
+        return;
+      }
+
+      if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
+        flag = 'Counter Missing';
+        return;
+      }
+      if ($('#completionRemarks' + shipComponentJobLinkId).val() != null && $('#completionRemarks' + shipComponentJobLinkId).val() != undefined && $('#completionRemarks' + shipComponentJobLinkId).val() == '') {
+        flag = 'CompletionRemark Missing';
+        return;
+      }
+
+      if ($('#PrevCounter' + shipComponentJobLinkId).length > 0) {
+        const old = $('#PrevCounter' + shipComponentJobLinkId).text();
+        if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() != '' && old != '') {
+          var current = $('#currentCounterReading' + shipComponentJobLinkId).val();
+          if (parseInt(current) < parseInt(old)) {
+            flag = 'Invalid counter';
+            return;
+          }
         }
       }
-    })
-    if (flag == 'Date Missing') {
-      this.swal.error('Completion date is missing. Please select completion date.');
-      flag = '';
+
+      if (
+        $('#completionDate' + shipComponentJobLinkId).val() == null ||
+        $('#completionDate' + shipComponentJobLinkId).val() == undefined ||
+        $('#completionDate' + shipComponentJobLinkId).val() == ''
+      ) {
+        flag = 'Date Missing';
+        return;
+      } else {
+        jobPlanJson.push({
+          shipComponentJobLinkId: shipComponentJobLinkId,
+          completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
+          currentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
+          maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
+          completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
+          overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
+          componentConditionId: $('#before' + shipComponentJobLinkId).val(),
+          componentConditionAfterId: $('#after' + shipComponentJobLinkId).val(),
+          workOrderStatus: 'Completed'
+        })
+      }
     }
-     else if (flag == 'CompletionRemark Missing') {
-      this.swal.error('Completion Remark is missing. Please enter Completion remarks');
-      flag = '';
-    }
-    else if (flag == 'Remarks Missing') {
-      this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
-      flag = '';
-    }
-     else if (flag == 'Invalid counter') {
-      this.swal.error('Please check counters value, current ocunter value cannot be less than previous counter value.');
-      flag = '';
-    }
-    else if (flag == 'Counter Missing') {
-      this.swal.error('For counter based maintenances, counter reading is required. Please enter current counter reading.');
-      flag = '';
-    }
-    else {
-      this.ngxUiLoaderService.start();
-      const formData = new FormData();
-      formData.append('data', JSON.stringify(jobPlanJson));
-      this.vesselLevelService.JobPlanDirectSubmit(formData).subscribe(data => {
+  })
+
+  if (flag == 'Date Missing') {
+    this.swal.error('Completion date is missing. Please select completion date.');
+    flag = '';
+  } else if (flag == 'CompletionRemark Missing') {
+    this.swal.error('Completion Remark is missing. Please enter Completion remarks');
+    flag = '';
+  } else if (flag == 'Remarks Missing') {
+    this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+    flag = '';
+  } else if (flag == 'Invalid counter') {
+    this.swal.error('Please check counters value, current counter value cannot be less than previous counter value.');
+    flag = '';
+  } else if (flag == 'Counter Missing') {
+    this.swal.error('For counter based maintenances, counter reading is required. Please enter current counter reading.');
+    flag = '';
+  } else {
+    this.ngxUiLoaderService.start();
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(jobPlanJson));
+
+    // har job ki files "files_{jobLinkId}" naam se
+    jobPlanJson.forEach(job => {
+      const files = this.jobFilesMap[job.shipComponentJobLinkId];
+      if (files && files.length > 0) {
+        files.forEach((f: File) => {
+          formData.append('files_' + job.shipComponentJobLinkId, f, f.name);
+        });
+      }
+    });
+
+    this.vesselLevelService.JobPlanDirectSubmit(formData).subscribe({
+      next: data => {
+        this.ngxUiLoaderService.stop();
         if (data.message) {
-          this.swal.success('Direct Job Completed Successfully.')
-          this.ngxUiLoaderService.stop();
+          this.swal.success('Direct Job Completed Successfully.');
+          this.jobFilesMap = {};
+          this.jobfileListDirect = [];
           this.selectionDir = [];
           this.closeModalDirect();
           this.loadDirectComponentJobLink(0);
         }
-           this.ngxUiLoaderService.stop();
-      });
-      this.ngxUiLoaderService.stop();
-    }
-    
+      },
+      error: () => {
+        this.ngxUiLoaderService.stop();
+        this.swal.error('Something went wrong. Please try again.');
+      }
+    });
   }
-
+}
 
 JobPlanDirectCalender(){
   let flag;
@@ -2816,6 +2967,7 @@ if ($('#dueDate' + shipComponentJobLinkId).val() >$('#completionDate' + shipComp
         }
 
 jobPlanJson.push({
+  
             shipComponentJobLinkId: shipComponentJobLinkId,
             responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
             completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
@@ -3422,7 +3574,9 @@ loadLazyData(event: any) {
     // return new Array('Not Due', dateBefore.format('DD.MM.YYYY') + ' - ' + dateAfter.format('DD.MM.YYYY'));
   }
 
-  checkDirectDue(next, est, start, end) {
+  checkDirectDue(next, est, start, end,applyWindowAfter) {
+
+    end = applyWindowAfter ? (end || 0) : 0;
 
     if (start != null) {
 
@@ -4610,5 +4764,101 @@ search($event: any) {
   );
 }
 
+  loadCompCondition() {
+    this.unitmasterService.getComponentConditions(0)
+      .subscribe(response => {
+        this.compConditions = response.data;
+      })
+  }
 
+  FileSelectDirectJob(event: any, shipComponentJobLinkId: any) {
+    if (event.target.files.length > 0) {
+      
+      if (this.jobFilesMap[shipComponentJobLinkId] == undefined) {
+        this.jobFilesMap[shipComponentJobLinkId] = [];
+      }
+
+      for (var i = 0; i < event.target.files.length; i++) {
+        var selectedFile = event.target.files[i];
+        
+        var exists = this.jobFilesMap[shipComponentJobLinkId].some(x => x.name === selectedFile.name);
+        
+        if (!exists) {
+          this.jobFilesMap[shipComponentJobLinkId].push(selectedFile);
+
+          this.jobfileListDirect.push({
+            id: shipComponentJobLinkId,
+            file: selectedFile,
+            fileName: selectedFile.name
+          });
+        }
+      }
+    }
+    event.target.value = ''; 
+  }
+
+  RemoveFile(jobLinkId: any, index: number) {
+    var fileToRemove = this.jobFilesMap[jobLinkId][index];
+    this.jobFilesMap[jobLinkId].splice(index, 1);
+    this.jobFilesMap[jobLinkId] = this.jobFilesMap[jobLinkId].slice();
+    var mainListIndex = this.jobfileListDirect.findIndex(
+      x => x.id === jobLinkId && x.file.name === fileToRemove.name
+    );
+    if (mainListIndex > -1) {
+      this.jobfileListDirect.splice(mainListIndex, 1);
+    }
+  }
+
+  onChangeType(planCrew: any, type: string) {
+  planCrew.filteredRowCauses = this.cause.filter((x: any) => x.type === type);
+  planCrew.completionRemarks = '';
+  planCrew.tooltipRemark = '';
+  planCrew.selectedRemarkId = null;
+  planCrew.suggestedRemarksList = []; 
+  
+  planCrew.maintenanceCause = "0";
+}
+
+  loadType() {
+    this.pmsGroupService.getType(0)
+      .subscribe(response => {
+        this.causeType = response.data;
+      });
+  }
+
+  onCauseSelect(planCrew: any, event: any) {
+  let causeList = planCrew.filteredRowCauses || this.cause;
+  let causeName = causeList.find((c: any) => c.maintenanceCauseId == event.target.value)?.maintenanceCause;
+  planCrew.completionRemarks = '';
+  planCrew.tooltipRemark = '';
+  planCrew.selectedRemarkId = null;
+
+  if (planCrew.shipComponentName && planCrew.jobName && causeName) {
+    this.shipmasterService.getSuggestedRemark(planCrew.shipComponentName, planCrew.jobName, causeName)
+      .subscribe((res: any) => {
+        if (res?.status && res?.data && res.data.length > 0) {
+          
+          planCrew.suggestedRemarksList = res.data; 
+          planCrew.selectedRemarkId = null;
+          
+        } else {
+          planCrew.suggestedRemarksList = [];
+          planCrew.selectedRemarkId = null;
+          planCrew.completionRemarks = '';
+          planCrew.tooltipRemark = '';
+        }
+      });
+  }
+}
+onRemarkChange(planCrew: any) {
+  if (planCrew.selectedRemarkId && planCrew.suggestedRemarksList) {
+    
+    let selectedItem = planCrew.suggestedRemarksList.find((r: any) => r.remarkId === planCrew.selectedRemarkId);
+    
+    if (selectedItem) {
+      planCrew.completionRemarks = selectedItem.standardRemark;
+      planCrew.tooltipRemark = selectedItem.simpleRemark;
+    }
+  }
+}
 }

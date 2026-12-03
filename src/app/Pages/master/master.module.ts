@@ -52,7 +52,10 @@ import { IssuedByComponent } from './issued-by/issued-by.component';
 import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
 import { DefectChartConfigurationComponent } from './defect-chart-configuration/defect-chart-configuration.component';
 import { PaginationModule } from '../common/pagination/pagination.module';
-
+import{CompletionRemarksMenuComponent} from './completion-remarks-menu/completion-remarks-menu.component';
+import{MaintenancecauseFallBacksComponent} from './maintenancecause-fall-backs/maintenancecause-fall-backs.component';
+import { ClassificationRulesComponent } from './classification-rules/classification-rules.component'; 
+import { CompletionRemarksComponent } from './completion-remarks/completion-remarks.component';
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -89,7 +92,12 @@ import { PaginationModule } from '../common/pagination/pagination.module';
     CertificateSchedulerComponent,
     IssuedByComponent,
     OverdueActivityRatioComponent,
-    DefectChartConfigurationComponent,    
+    DefectChartConfigurationComponent,   
+    CompletionRemarksMenuComponent ,
+    MaintenancecauseFallBacksComponent,
+    ClassificationRulesComponent,
+    CompletionRemarksComponent
+
   ],
   imports: [
     CommonModule,

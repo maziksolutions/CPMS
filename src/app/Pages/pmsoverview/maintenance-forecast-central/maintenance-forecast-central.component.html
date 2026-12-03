@@ -30,7 +30,7 @@
                 (click)="generateExcelDirect()" aria-label=""><i class="fas fa-file-excel"></i></a>
 
               <a class="btn btn-primary m-r-5" href="javascript:void(0)" (click)="openModalDirect()"
-                *ngIf="rights?.addRight" pTooltip="Direct Completion" tooltipPosition="bottom" type="button"
+                *ngIf="rights?.addRight" pTooltip="Direct Completion XYZ" tooltipPosition="bottom" type="button"
                 data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-check-square"></i></a>
 
               <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Calendar View"
@@ -506,7 +506,7 @@
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel
+                            Vessel Mani
                             <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -1307,7 +1307,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel
+                            Vessel Hnaji
                             <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>-->
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -1635,7 +1635,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel
+                            Vessel Go
                             <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -2288,12 +2288,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 <div class="modal fade" id="openModalDirect" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog mt-6  modal-xl" role="document">
+
+
+    <div class="modal-dialog mt-6  modal-xl" role="document">
     <div class="modal-content border-0">
       <form (ngSubmit)="JobPlanDirect()" [formGroup]="JobPlanForm">
-        <div class="modal-header">
+        <div class="modal-header" style="background: #00215ceb; color: #fff;">
           <div class="col-xl-6 col-lg-12">
-            <h5 class="modal-title">Direct Maintenance Completion
+            <h5 class="modal-title">Direct Maintenance Completion Guru
             </h5>
           </div>
           <div class="col-xl-6 col-lg-12">
@@ -2311,102 +2313,366 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
         </div>
         <div class="modal-body" style="font-weight: 400;">
           <div class="form">
-            <div class="table-responsive scrollbar">
+           
+<div class="table-responsive scrollbar" style="max-height: calc(100vh - 200px); overflow-y: auto; overflow-x: auto;">
+
+  <table id="tblDirectJobPlan"  class="table table-hover table-striped scrollbar-visible table-sm small table-bordered" style="min-width: 85vw !important;">
+
+    <thead>
+      <tr>
+        <th style="vertical-align: top;width: 25%; background: #eef5ff;">Maintenance / Component</th>       
+        <th style="vertical-align: top;width: 140px;  background: #eef5ff;">
+          <i class="far fa-calendar-check mr-1"></i> Completion Date<br> <i class="pi pi-gauge"></i> Counter
+        </th>
+          <th style="vertical-align: top;width: 140px;  background: #eef5ff;">
+          <i class="pi pi-cog mr-1"></i> Component Condition
+        </th>
+        <th style="vertical-align: top;width: 15%;  background: #eef5ff;">
+          <i class="pi pi-wrench mr-1"></i> Cause
+        </th>
+        <th style="vertical-align: top; width: 25%; background: #eef5ff;">
+          <i class="pi pi-comment mr-1"></i> Remarks
+        </th>
+        <th style="vertical-align: top;width: 10%;  background: #eef5ff;">
+          <i class="fas fa-paperclip mr-1"></i> Attachments
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let planCrew of dataJobPlanSource1">
+
+        <!-- Maintenance / Component / Responsibility -->
+        <td style="vertical-align: top;">
+
+          <label id="{{planCrew.shipComponentJobLinkId}}"
+            class="m-0 font-weight-bold"  style="color: #00227e !important; font-size: 14px !important;">
+            <strong>{{planCrew.jobName}}</strong>
+          </label>
+
+          <span hidden>{{planCrew.shipMaintenanceId}}</span>
+          <b hidden>{{planCrew.jobForcastId}}</b>
+
+          <div class="text-muted mt-1 fs--2" style="color: #010b18 !important; font-weight: bold;">
+            <i class="fas fa-cog mr-1"></i>
+            {{planCrew.shipComponentName}} 
+            <!-- - {{planCrew.shipComponentCode}} -->
+            | <i class="pi pi-user mr-1"></i>
+            {{planCrew.userPosition}}
+          </div>      
+
+        </td>
+       
+        <!-- Completion Date -->
+        <td style="vertical-align: top;">
+
+      <div class="d-flex align-items-center mb-2"
+            title="Due Date">
+
+            <i class="pi pi-calendar text-secondary mr-2"
+              style="width: 18px; text-align: center;">
+            </i>
+
+            <input type="date"
+              #dueDate
+              [value]="(planCrew.nextScheduleDate != null ?
+                (planCrew.nextScheduleDate | date:'yyyy-MM-dd') :
+                (planCrew.estScheduleDate | date:'yyyy-MM-dd'))"
+              [max]="todayDirect"
+              id="{{'dueDate'+planCrew.shipComponentJobLinkId}}"
+              class="form-control form-small"
+              onkeydown="return false;"
+              disabled>
+
+          </div>
 
 
-              <table id="tblDirectJobPlan"
-                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
-                <thead>
-                  <tr>
-                    <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
-                    <th style="width: 150px; text-wrap:  wrap;">Component</th>
-                    <th style="width: 110px;">Due Date</th>
-                    <th style="width: 130px;">Completion Date</th>
-                    <th style="width: 150px;">Current Counter</th>
-                    <th style="width: 150px;">Maintenance Cause</th>
-                    <th style="width: 150px;">Responsibility</th>
-                    <th style="width: 150px;">Completion Remarks
-                      <!-- <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted" [ngClass]="{'notvalid': isprocedureChecked==false}" href="#openProcedure" matTooltip="Maintenance procedure detail" type="button" data-bs-toggle="modal" 
-                      aria-expanded="false"><i
-                      class="fas fa-cogs"></i></a> -->
-                    </th>
-                    <th style="width: 150px;">Overdue Remarks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let planCrew of dataJobPlanSource1">
-                    <td style=" text-wrap:  wrap;">
-                      <label id="{{planCrew.shipComponentJobLinkId}}" class="m-0">{{planCrew.jobName}}</label>
-                      <span hidden>{{planCrew.shipMaintenanceId}}</span>
-                      <b hidden>{{planCrew.jobForcastId}}</b>
-                    </td>
-                    <td style=" text-wrap:  wrap;">
-                      {{planCrew.shipComponentName}}
-                      -{{planCrew.shipComponentCode}}
-                    </td>
-                    <td>
-                      <input type="date" #dueDate
-                        [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))"
-                        [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}'
-                        class="form-control form-small" onkeydown="return false;" disabled>
-                    </td>
-                    <td>
-                      <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'"
-                        [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
-                        style="border: 1px solid #ff6363;" class="form-control form-small abcd"
-                        onkeydown="return false;">
-                    </td>
-                    <td>
-                      <input type="number" min="0" style="border: 1px solid #ff6363;"
-                        *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
-                        id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
-                        class="form-control form-small m-l-5">
-                      <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"><em>Prev
-                          Counter:</em></span>
-                      <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
-                        id='{{"PrevCounter"+planCrew.shipComponentJobLinkId}}'><em>{{planCrew.currentCounterValue}}</em></span>
+ <div class="d-flex align-items-center mb-2"
+            title="Completion Date">
+ <i class="pi pi-calendar-plus text-secondary mr-2"
+              style="width: 18px; text-align: center;">
+            </i>
+          <input type="date"
+            #CompletionDate
+            [value]="this.selectedDate | date:'yyyy-MM-dd'"
+            [max]="todayDirect"
+            id="{{'completionDate'+planCrew.shipComponentJobLinkId}}"
+            style="border: 1px solid #ffa4a4;"
+            class="form-control form-small abcd"
+            onkeydown="return false;">
+  </div>
 
-                    </td>
-                    <td style="padding-right: 13px !important;">
-                      <select class="m-l-5 form-control form-small form-select"
-                        id='{{"maintenanceCause"+planCrew.shipComponentJobLinkId}}'>
-                        <option value="0" disabled selected>Select Cause</option>
-                        <option *ngFor="let item of cause" value="{{item.maintenanceCauseId}}">
-                          {{item.maintenanceCause | titlecase}}
-                        </option>
-                      </select>
-                      <!-- {{planCrew.maintenanceCause}} -->
-                      <!-- <input type="date" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
-                    </td>
-                    <td>
-                      <!-- <span id='{{"PrevRes"+planCrew.shipComponentJobLinkId}}'>{{planCrew.responisbility}}</span> -->
-                      <select class="m-l-5 form-control form-small form-select ggg"
-                        id='{{"responsibilities"+planCrew.shipComponentJobLinkId}}' disabled>
-                        <option value="0" disabled>Select Responsibility</option>
-                        <option value="{{planCrew.responsibilityId}}" selected="{{planCrew.responsibilityId}}">
-                          {{planCrew.userPosition}}</option>
-                        <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
-                          {{item.positionName | titlecase}}
-                        </option>
-                      </select>
-                    </td>
-                    <!-- <td>
-                    <input type="number"  min="0" id='{{"timeTaken"+planCrew.shipComponentJobLinkId}}' class="form-control form-small">
-                  </td> -->
-                    <td>
-                      <textarea rows="1" id='{{"completionRemarks"+planCrew.shipComponentJobLinkId}}'
-                        class="form-control m-l-5 abcd"></textarea>
-                    </td>
-                    <td>
-                      <textarea rows="1" style="border: 1px solid #ff6363; width: 95%;"
-                        id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd"
-                        *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'"></textarea>
-                      <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+
+             <div *ngIf="planCrew.alternateFrequency > 0 &&
+            planCrew.alternateFrequencyType == 'Hourly'">
+
+  <div class="d-flex align-items-center">
+
+    <i class="pi pi-gauge text-secondary mr-2"></i>
+
+    <input type="number"
+      min="0"
+      style="border: 1px solid #ffa4a4; width: 90px;"
+      id="{{'currentCounterReading'+planCrew.shipComponentJobLinkId}}"
+      class="form-control form-small mr-2">
+
+    <small class="text-muted text-nowrap" > &nbsp;
+     
+      <em id="{{'PrevCounter'+planCrew.shipComponentJobLinkId}}" style="color: #333 !important; font-size: 11px !important;">
+         <i class="pi pi-chart-line mr-1 text-secondary"></i>&nbsp; {{planCrew.currentCounterValue}}</em>
+    </small>
+
+  </div>
+
+</div>
+
+
+        </td>
+<!-- <td>
+  <fieldset class="form-group mb-2">
+  <div class="dropdownwithset">
+    <select class="form-control"
+        id="{{'before'+planCrew.shipComponentJobLinkId}}">
+  <option value="">Select Condition Before</option>
+  <option *ngFor="let item of compConditions"
+          [value]="item.componentConditionId">
+    {{ item.componentCondition }}
+  </option>
+</select>
+  </div>
+</fieldset>
+<fieldset class="form-group mb-2">
+  <div class="dropdownwithset">
+    <select class="form-control"
+        id="{{'after'+planCrew.shipComponentJobLinkId}}">
+  <option value="">Select Condition After</option>
+  <option *ngFor="let item of compConditions"
+          [value]="item.componentConditionId">
+    {{ item.componentCondition }}
+  </option>
+</select>
+  </div>
+</fieldset>
+</td> -->
+<td style="vertical-align: top;">
+  <div class="d-flex align-items-center mb-2" >
+    <i class="pi pi-hammer text-secondary mr-2"
+      style="width: 18px; text-align: center;">
+    </i>
+    <select class="form-control form-small"
+      id="{{'before'+planCrew.shipComponentJobLinkId}}" style="width: 130px;">
+      <option value="">Condition Before</option>
+      <option *ngFor="let item of compConditions"
+        [value]="item.componentConditionId">
+        {{ item.componentCondition }}
+      </option>
+    </select>
+  </div>
+
+  <div class="d-flex align-items-center mb-2" title="After Maintenance">
+    <i class="pi pi-file-check text-secondary mr-2"
+      style="width: 18px; text-align: center;">
+    </i>
+    <select class="form-control form-small" id="{{'after'+planCrew.shipComponentJobLinkId}}" style="width: 130px;">
+      <option value="">Condition After</option>
+      <option *ngFor="let item of compConditions"
+        [value]="item.componentConditionId">
+        {{ item.componentCondition }}
+      </option>
+    </select>
+  </div>
+</td>
+        <!-- Maintenance Cause Type / Cause -->
+        <td style="vertical-align: top;">
+
+          <div class="d-flex align-items-center mb-2"
+            title="Maintenance Cause Type">
+
+            <i class="pi pi-list text-secondary mr-2"
+              style="width: 18px; text-align: center;">
+            </i>
+
+            <select class="form-control form-small"
+              style="border: 1px solid #ffa4a4;"
+              id="{{'maintenanceType'+planCrew.shipComponentJobLinkId}}"
+              #rowTypeSelect
+              (change)="onChangeType(planCrew, rowTypeSelect.value)">
+
+              <option value="" disabled selected>Select Type</option>
+
+              <option *ngFor="let item of causeType" [value]="item">
+                {{item | titlecase}}
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="d-flex align-items-center"
+            title="Maintenance Cause">
+
+            <i class="pi pi-wrench text-secondary mr-2"
+              style="width: 18px; text-align: center;">
+            </i>
+
+            <select class="form-control form-small form-select ggg"
+              id="{{'maintenanceCause'+planCrew.shipComponentJobLinkId}}"
+              (change)="onCauseSelect(planCrew, $event)">
+
+              <option value="0" disabled selected>Select Cause</option>
+
+              <option *ngFor="let item of (planCrew.filteredRowCauses || cause)"
+                [value]="item.maintenanceCauseId">
+                {{item.maintenanceCause | titlecase}}
+              </option>
+
+            </select>
+
+          </div>
+
+        </td>
+
+        <!-- Remarks -->
+        <td style="vertical-align: top;">
+
+          <!-- Suggestion Remarks -->
+          <div class="d-flex align-items-center mb-2"
+            title="Suggestion Remarks">
+
+            <i class="pi pi-comment text-info mr-2"
+              style="width: 20px; min-width: 20px; text-align: center;">
+            </i>
+
+            <select
+              class="form-control form-small form-select"
+              style="border: 1px solid #17a2b8; width: 100%;"
+              [(ngModel)]="planCrew.selectedRemarkId"
+              [ngModelOptions]="{standalone: true}"
+              (change)="onRemarkChange(planCrew)">
+
+              <option [ngValue]="null" disabled>Select Suggestion</option>
+
+              <option *ngFor="let item of planCrew.suggestedRemarksList"
+                [title]="item.standardRemark"
+                [value]="item.remarkId">
+
+                {{item.standardRemark | slice:0:50}}
+                {{item.standardRemark.length > 50 ? '...' : ''}}
+
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- Completion Remarks -->
+          <div class="d-flex align-items-start mb-2"
+            title="Completion Remarks">
+
+            <i class="pi pi-align-lef text-primary mr-2 mt-2"
+              style="width: 20px; min-width: 20px; text-align: center;">
+            </i>
+
+            <textarea
+              placeholder="Completion Remarks"
+              style="border: 1px solid #ffa4a4; width: 100%; resize: vertical;"
+              id="{{'completionRemarks'+planCrew.shipComponentJobLinkId}}"
+              name="{{'completionRemarks'+planCrew.shipComponentJobLinkId}}"
+              class="form-control abcd ggg completionRemarkss"
+              [(ngModel)]="planCrew.completionRemarks"
+              [ngModelOptions]="{standalone: true}"
+              [pTooltip]="planCrew.tooltipRemark"
+              tooltipPosition="top">
+            </textarea>
+
+          </div>
+
+          <!-- Overdue Remarks -->
+          <div class="d-flex align-items-start"
+            *ngIf="checkDirectDue(
+              planCrew.nextScheduleDate,
+              planCrew.estScheduleDate,
+              planCrew.windowStart,
+              planCrew.windowEnd,
+              planCrew.applyWindowAfter
+            ) == 'OverDue'"
+            title="Overdue Remarks">
+
+            <i class="pi pi-exclamation-triangle text-warning mr-2 mt-2"
+              style="width: 20px; min-width: 20px; text-align: center;">
+            </i>
+
+            <textarea
+              rows="2"
+              placeholder="Overdue Remarks"
+              style="border: 1px solid #ffa4a4; width: 100%; resize: vertical;"
+              id="{{'overDueRemarks'+planCrew.shipComponentJobLinkId}}"
+              class="form-control abcd">
+            </textarea>
+
+          </div>
+
+        </td>
+
+        <!-- Attachments -->
+        <td style="vertical-align: top;">
+
+          <a class="btn btn-primary btn-sm form-small"
+            (click)="jobDirectfileInput.click()">
+
+            <i class="fas fa-paperclip"></i> Select Files
+
+          </a>
+
+          <input style="display: none"
+            #jobDirectfileInput
+            type="file"
+            multiple="true"
+            (change)="FileSelectDirectJob($event, planCrew.shipComponentJobLinkId)" />
+
+          <div class="mt-2"
+            *ngIf="jobFilesMap[planCrew.shipComponentJobLinkId]?.length > 0">
+
+            <ul class="list-unstyled mb-0" style="font-size: 0.8rem;">
+
+              <li *ngFor="let fileObj of jobFilesMap[planCrew.shipComponentJobLinkId]; let i = index"
+                class="d-flex justify-content-between align-items-center mb-1 bg-light p-1 rounded">
+
+                <span class="text-truncate"
+                  style="max-width: 110px;"
+                  title="{{fileObj.name}}">
+
+                  <i class="fas fa-file-alt text-secondary"></i>
+                  {{fileObj.name}}
+                  ({{fileObj.size/1024 | number:'1.0-0'}} KB)
+
+                </span>
+
+                <a class="px-2 cursor-pointer"
+                  type="button"
+                  (click)="RemoveFile(planCrew.shipComponentJobLinkId, i)"
+                  title="Delete File">
+
+                  <i class="fas fa-trash text-danger"></i>
+
+                </a>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
 
           </div>
         </div>
@@ -2550,7 +2816,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <textarea rows="1" style="border: 1px solid #ff6363; width: 95%;"
                         id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}'
                         class="form-control m-l-5 abcd ggg overDueRemarkss"
-                        *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'"></textarea>
+                        *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd,planCrew.applyWindowAfter)=='OverDue'"></textarea>
                       <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
                     </td>
                   </tr>

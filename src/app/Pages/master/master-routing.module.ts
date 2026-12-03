@@ -37,7 +37,10 @@ import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/ce
 import { IssuedByComponent } from './issued-by/issued-by.component';
 import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
 import { DefectChartConfigurationComponent } from './defect-chart-configuration/defect-chart-configuration.component';
-
+import { ClassificationRulesComponent } from './classification-rules/classification-rules.component';
+import { CompletionRemarksComponent } from './completion-remarks/completion-remarks.component';
+import{MaintenancecauseFallBacksComponent} from './maintenancecause-fall-backs/maintenancecause-fall-backs.component';
+import { CompletionRemarksMenuComponent } from './completion-remarks-menu/completion-remarks-menu.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -74,6 +77,10 @@ const routes: Routes = [
       { path: 'issuedBy', component: IssuedByComponent,canActivate:[Guard]}, 
       { path: 'overdueActivityRatio', component: OverdueActivityRatioComponent,canActivate:[Guard]},
       { path: 'defectChartConfiguration', component: DefectChartConfigurationComponent,canActivate:[Guard]},
+      { path: 'classsififcationRules', component: ClassificationRulesComponent,canActivate:[Guard]},
+      { path: 'completionRemarks', component: CompletionRemarksComponent,canActivate:[Guard]},
+      { path: 'maintenanceFallBacks', component: MaintenancecauseFallBacksComponent,canActivate:[Guard]},
+      { path: 'CompletionRemarksMenu', component: CompletionRemarksMenuComponent,canActivate:[Guard]},
       //{ path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
       
       

@@ -1,0 +1,15 @@
+.nav-link {
+    color: #0d6efd;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: #e2eaf5;
+    color: #084298;
+    cursor: pointer;
+}
+
+.nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+}

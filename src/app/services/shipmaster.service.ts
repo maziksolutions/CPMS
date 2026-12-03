@@ -1767,6 +1767,12 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     return this.httpClient.post<any>(this.linkurl + 'rptOverDue', httpOptions)
       .pipe(catchError(this.handleError));
   }
+
+  getSuggestedRemark(component: string, jobName: string, cause: string): Observable<any> {
+  return this.httpClient.get<any>(`${this.linkurl}GetSuggestedRemark`, {
+    params: { component, jobName, cause }
+  });
+}
   //#endregion
 
 

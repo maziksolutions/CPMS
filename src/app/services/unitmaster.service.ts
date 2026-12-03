@@ -722,6 +722,62 @@ ImportDefects(formData: any): Observable<any> {
    .pipe(catchError(this.handleError));
 }
 
+//new
+addCauseFallbacks(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCauseFallbacks', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getCauseFallbacks(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getCauseFallbacks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getCauseFallbacksById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getCauseFallbacksById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveCauseFallbacks(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveCauseFallbacks/`, componentType, httpOptions);  
+}  
+UnarchiveCauseFallbacks(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveCauseFallbacks/`, componentType, httpOptions);  
+}
+
+
+addClassificationRules(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addClassificationRules', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getClassificationRules(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getClassificationRules?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getClassificationRulesById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getClassificationRulesById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveClassificationRules(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveClassificationRules/`, componentType, httpOptions);  
+}  
+UnarchiveClassificationRules(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveClassificationRules/`, componentType, httpOptions);  
+}
+
+
+addCompletionRemarks(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCompletionRemarks', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getCompletionRemarks(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getCompletionRemarks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getCompletionRemarksById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getCompletionRemarksById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveCompletionRemarks(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveCompletionRemarks/`, componentType, httpOptions);  
+}  
+UnarchiveCompletionRemarks(componentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveCompletionRemarks/`, componentType, httpOptions);  
+}
 
 
 }

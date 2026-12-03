@@ -103,8 +103,11 @@ export enum configurationEnum {
   vesselCertificate = 'vesselCertificate',
   certificateScheduler = 'certificateScheduler',
   defectChartConfiguration = 'defectChartConfiguration',
-
+  completionRemarks='completionRemarks',
+  classsififcationRules='classsififcationRules',
+  maintenanceFallBacks='maintenanceFallBacks'
 }
+
 export enum pmsOverviewEnum {
   maintenanceForecast = 'maintenanceForecast',
   defect = 'defect',
@@ -190,3 +193,4 @@ export enum VesselLevelNavEnum {
 ShipMaintenance = 'shipMaintenance',
 ShipSpare = 'shipSpare',
 }
+
