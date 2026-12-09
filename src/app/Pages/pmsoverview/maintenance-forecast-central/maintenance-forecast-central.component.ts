@@ -2029,7 +2029,6 @@ this.sfm.type.setValue('MtoP')
 
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
-    debugger
     this.selectedDate = null;
     (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     // if (localStorage.getItem('searchVessel')) {
