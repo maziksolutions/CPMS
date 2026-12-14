@@ -240,6 +240,8 @@ this.loadMachineryjobs();
    if(tab=='tab2'){
     this.loadmaintenanceJobLink(0);
 }
+if (tab == 'tab3') {
+  }
 }
 
    getdatabymaintenance(id) {

@@ -1,71 +1,79 @@
 <div class="card px-3 py-2 mb-3">
-    <!--/.bg-holder-->
-  
-    <div class="position-relative">
-      <div class="row">
-        <div class="col-lg-6">
-          <h5 class="mb-0 font-medium-1">Ship Maintenance Master</h5>
-          <span class="btn-sm ps-0 text-primary fw-bold">Master<span
-              class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Vessel Level<span
-              class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Ship Maintenance Master</span>
-        </div>
-        <div class="col-lg-6">
-          <div class="float-end" style="color: #0066d9; font-weight: 800;">
-            <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{VesselName}}
-            </div>
+  <!--/.bg-holder-->
+
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-6">
+        <h5 class="mb-0 font-medium-1">Ship Maintenance Master</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Vessel Level<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Ship Maintenance
+          Master</span>
+      </div>
+      <div class="col-lg-6">
+        <div class="float-end" style="color: #0066d9; font-weight: 800;">
+          <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{VesselName}}
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="card mb-3">
-    <div class="card-body">
-        <div class="tab-content">
-            <div class="tab-pane preview-tab-pane active" role="tabpanel"
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel"
         aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
-<ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" (click)="tabSelect('tab1')" href="#tab1" role="tab"
-                aria-selected="true">Maintenance Details</a></li>
-                 <li class="nav-item" *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" (click)="tabSelect('tab2')" data-bs-toggle="tab" href="#tab2" role="tab"
-                aria-selected="false">Linked Components</a></li>
-            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link"  data-bs-toggle="tab" href="#tab3" role="tab"
-                aria-selected="false">Checks</a></li>
 
-                <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                [routerLink]="['/ship/shipMaintenance/'+getLink(ShipMaintenanceId)+'/'+getLink(VesselId)]" data-bs-placement="top" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom"
-                 aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
-                  class="fas fa-arrow-left"></i></button></li>
-</ul>
+        <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" (click)="tabSelect('tab1')" href="#tab1"
+              role="tab" aria-selected="true">Maintenance Details</a></li>
+          <li class="nav-item" *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" (click)="tabSelect('tab2')"
+              data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">Linked Components</a></li>
+          <li class="nav-item" *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab3"
+              role="tab" aria-selected="false">Checks</a></li>
 
-<div class="tab-content border-top py-2" id="myTabContent">
-    <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-        <form (ngSubmit)="onSubmit()" [formGroup]="shipMaintenanceForm">
-             <div class="row">
+          <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+              [routerLink]="['/ship/shipMaintenance/'+getLink(ShipMaintenanceId)+'/'+getLink(VesselId)]"
+              data-bs-placement="top" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom" aria-label=""
+              style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
+          </li>
+        </ul>
+
+        <!-- Tab 1 -->
+        <div class="tab-content border-top py-2" id="myTabContent">
+          <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+            <form (ngSubmit)="onSubmit()" [formGroup]="shipMaintenanceForm">
+              <div class="row">
                 <div class="col-xl-6 col-lg-12">
-                      <h5 class="card-title proper-case font-medium-1">Details</h5>
-                    </div>
-                    <div class="col-xl-6 col-lg-12">
-                      <div class="float-end">
-                        <button class="btn btn-primary form-small m-r-5" type="submit" [disabled]="shipMaintenanceForm.invalid" id="btnSubmit"
-                          data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"
-                          aria-label=""><i class="fas fa-save"></i></button>
-    
-                          <button *ngIf="ShipMaintenanceId>0"  type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit" (click)="editComponent()" pTooltip="Edit" tooltipPosition="bottom"
-                          data-bs-placement="top" aria-label=""><i class="fas fa-edit"></i></button>
-                        <!-- <button class="btn btn-danger form-small" [routerLink]="['/PMSmaster/listmaintenance']" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>  -->
-                      </div>
-                    </div>
-             </div>
+                  <h5 class="card-title proper-case font-medium-1">Details</h5>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+                  <div class="float-end">
+                    <button class="btn btn-primary form-small m-r-5" type="submit"
+                      [disabled]="shipMaintenanceForm.invalid" id="btnSubmit" data-bs-toggle="tooltip"
+                      data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
+                        class="fas fa-save"></i></button>
+
+                    <button *ngIf="ShipMaintenanceId>0" type="button" class="btn btn-primary form-small m-r-5"
+                      data-bs-toggle="tooltip" id="btnEdit" (click)="editComponent()" pTooltip="Edit"
+                      tooltipPosition="bottom" data-bs-placement="top" aria-label=""><i
+                        class="fas fa-edit"></i></button>
+                    <!-- <button class="btn btn-danger form-small" [routerLink]="['/PMSmaster/listmaintenance']" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>  -->
+                  </div>
+                </div>
+              </div>
               <hr class="mb-3">
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Maintenance Machinery</label>
                     <div class="dropdownwithset">
-                      <p-dropdown #maintenanceId [options]="maintenanceMachineries" [disabled]="IsChildMaintenanceDisable"
-                        optionLabel="jobName" dataKey="macMaintenanceId" optionValue="macMaintenanceId"
-                        formControlName="macMaintenanceId" [filter]="true" filterBy="jobName" [showClear]="true"
-                        placeholder="Select Maintenance Machinery" (onChange)="fillMaintenanceCode(maintenanceId.value)" >
+                      <p-dropdown #maintenanceId [options]="maintenanceMachineries"
+                        [disabled]="IsChildMaintenanceDisable" optionLabel="jobName" dataKey="macMaintenanceId"
+                        optionValue="macMaintenanceId" formControlName="macMaintenanceId" [filter]="true"
+                        filterBy="jobName" [showClear]="true" placeholder="Select Maintenance Machinery"
+                        (onChange)="fillMaintenanceCode(maintenanceId.value)">
                         <ng-template pTemplate="maintenanceLibraries" let-selectedOption>
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.jobName }}</div>
@@ -81,430 +89,415 @@
                   </fieldset>
                 </div>
                 <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Code</label>
-                        <input readonly [value]="this.jobCode" type="text" class="form-control form-small">
-                      </fieldset>
-                    </div>
-                    <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Name</label>
-                        <input formControlName="jobName" type="text" class="form-control form-small" required noWhiteSpace id="abc">
-                      </fieldset>
-                    </div>
-                    <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Category</label>
-                        <div class="dropdownwithset">
-                          <p-dropdown 
-                          [options]="jobcategorylist"
-                          optionLabel="categoryName"
-                          dataKey="categoryId" 
-                           optionValue="categoryId"
-                          formControlName="categoryId"
-                          [filter]="true"
-                          [disabled]="isMultiSelectDisable"
-                          filterBy="categoryName"
-                          [showClear]="true"
-                          placeholder="Select Maintenance Category">
-                          <ng-template pTemplate="jobcategorylist" let-selectedOption>
-                            <div class="flex align-items-center gap-2">
-                                <div>{{ selectedOption.categoryName }}</div>
-                            </div>
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Code</label>
+                    <input readonly [value]="this.jobCode" type="text" class="form-control form-small">
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Name</label>
+                    <input formControlName="jobName" type="text" class="form-control form-small" required noWhiteSpace
+                      id="abc">
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Category</label>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="jobcategorylist" optionLabel="categoryName" dataKey="categoryId"
+                        optionValue="categoryId" formControlName="categoryId" [filter]="true"
+                        [disabled]="isMultiSelectDisable" filterBy="categoryName" [showClear]="true"
+                        placeholder="Select Maintenance Category">
+                        <ng-template pTemplate="jobcategorylist" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.categoryName }}</div>
+                          </div>
                         </ng-template>
                         <ng-template let-country pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                              <div>{{ country.categoryName }}</div>
+                            <div>{{ country.categoryName }}</div>
                           </div>
-                      </ng-template>        
-                        </p-dropdown>
-                      </div>
-                      </fieldset>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
+                  </fieldset>
+                </div>
               </div>
-               <div class="row g-3 mb-1">
+              <div class="row g-3 mb-1">
                 <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Type</label>
-                        <div class="dropdownwithset">
-                          <p-dropdown 
-                          [options]="jobTypes"
-                          optionLabel="jobType"
-                          dataKey="jobTypeId" 
-                           optionValue="jobTypeId"
-                          formControlName="jobTypeId"
-                          [filter]="true"
-                          [disabled]="isMultiSelectDisable"
-                          filterBy="jobType"
-                          [showClear]="true"
-                          placeholder="Select Maintenance Type">
-                          <ng-template pTemplate="jobTypes" let-selectedOption>
-                            <div class="flex align-items-center gap-2">
-                                <div>{{ selectedOption.jobType }}</div>
-                            </div>
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Type</label>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="jobTypes" optionLabel="jobType" dataKey="jobTypeId" optionValue="jobTypeId"
+                        formControlName="jobTypeId" [filter]="true" [disabled]="isMultiSelectDisable" filterBy="jobType"
+                        [showClear]="true" placeholder="Select Maintenance Type">
+                        <ng-template pTemplate="jobTypes" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.jobType }}</div>
+                          </div>
                         </ng-template>
                         <ng-template let-country pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                              <div>{{ country.jobType }}</div>
+                            <div>{{ country.jobType }}</div>
                           </div>
-                      </ng-template>        
-                        </p-dropdown>
-                      </div>
-                      </fieldset>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
-                 <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Group</label>
-                        <div class="dropdownwithset">
-                          <p-dropdown 
-                          [options]="jobGroups"
-                          optionLabel="jobGroup"
-                          dataKey="jobGroupId" 
-                           optionValue="jobGroupId"
-                          formControlName="jobGroupId"
-                          [filter]="true"
-                          [disabled]="isMultiSelectDisable"
-                          filterBy="jobGroup"
-                          [showClear]="true"
-                          placeholder="Select Maintenance Group">
-                          <ng-template pTemplate="jobGroups" let-selectedOption>
-                            <div class="flex align-items-center gap-2">
-                                <div>{{ selectedOption.jobGroup }}</div>
-                            </div>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Group</label>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="jobGroups" optionLabel="jobGroup" dataKey="jobGroupId"
+                        optionValue="jobGroupId" formControlName="jobGroupId" [filter]="true"
+                        [disabled]="isMultiSelectDisable" filterBy="jobGroup" [showClear]="true"
+                        placeholder="Select Maintenance Group">
+                        <ng-template pTemplate="jobGroups" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.jobGroup }}</div>
+                          </div>
                         </ng-template>
                         <ng-template let-country pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                              <div>{{ country.jobGroup }}</div>
+                            <div>{{ country.jobGroup }}</div>
                           </div>
-                      </ng-template>        
-                        </p-dropdown>
-                      </div>
-                      </fieldset>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
-                    <div class="col-sm">
-                      <div class="form-group mb-0">
-                        <div class="form-check form-switch p-l-0">
-                          <label class="form-check-label text-bold-600" for="">Inactive</label><br>
-                          <input class="form-check-input float-none m-l-0" id="" type="checkbox"
-                            [(ngModel)]="Inactivetoggle" formControlName="isInactive">
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-sm">
-                      <div class="form-group mb-0">
-                        <div class="form-check form-switch p-l-0">
-                          <label class="form-check-label text-bold-600" for="">Critical</label><br>
-                          <input class="form-check-input float-none m-l-0" id="" type="checkbox"
-                            [(ngModel)]="Criticaltoggle" formControlName="isCritical">
-                        </div>
-                      </div>
-                    </div>
-                    
-               </div>
-               <div class="row g-3 mb-2">
+                  </fieldset>
+                </div>
                 <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                         <label for="" class="m-b-5">Safety Procedure</label>
-                          
-                         <textarea type="text" formControlName="safetyProcedure" class="form-control" placeholder="Enter Safety Procedure Name" rows="3" noWhiteSpace></textarea>  
-                      </fieldset>
+                  <div class="form-group mb-0">
+                    <div class="form-check form-switch p-l-0">
+                      <label class="form-check-label text-bold-600" for="">Inactive</label><br>
+                      <input class="form-check-input float-none m-l-0" id="" type="checkbox"
+                        [(ngModel)]="Inactivetoggle" formControlName="isInactive">
                     </div>
-    
-                    <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                         <label for="" class="m-b-5">Operational Procedure</label>
-                         <textarea type="text" formControlName="operationalProcedure" class="form-control" placeholder="Enter Operational Procedure Name" rows="3" noWhiteSpace></textarea>   
-                      </fieldset>
-                    </div>
-    
-                    <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                         <label for="" class="m-b-5">Schedule Reference</label>
-                         <textarea type="text" formControlName="scheduleReference" class="form-control" placeholder="Enter Schedule Reference Name" rows="3" noWhiteSpace></textarea> 
-                      </fieldset>
-                    </div>
-    
-                    <div class="col-sm">
-                      <fieldset class="form-group mb-0">
-                         <label for="" class="m-b-5">Procedure Reference</label>
-
-                        <textarea type="text" formControlName="procedureReference" class="form-control" placeholder="Enter Procedure Reference Name" rows="3" noWhiteSpace></textarea> 
-                      </fieldset>
-                    </div>
-               </div>
-                  <div class="row g-3 mb-5">
-      <div class="col-3">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">CMS Id</label>
-                        <input formControlName="cmsId" type="text" class="form-control form-small">
-                      </fieldset>
-                    </div>
-                    <div class="col-9">
-                      <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Maintenance Description</label>
-                        <textarea class="form-control" id="" rows="3" formControlName="jobDescription" required noWhiteSpace></textarea>
-                      </fieldset>
-                    </div>
-    </div>
-
-<div class="row">
-                  <div class="col-xl-6 col-lg-12">
-                    <h5 class="card-title proper-case">Maintenance Schedule</h5>
-                  </div>
-                  <div class="col-xl-6 col-lg-12">
-    
                   </div>
                 </div>
-<hr class="mb-3">
-                <div class="row">
-                  <div class="col-xl-12 col-lg-12">
-                    <div class="row g-3 mb-1">
-                      <div class="col-sm">
-                        <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Responsibility</label>
-                          <div class="dropdownwithset">
-                            <p-dropdown 
-                            [options]="responsibilities"
-                            optionLabel="positionName"
-                            dataKey="userPositionId" 
-                             optionValue="userPositionId"
-                            formControlName="responsibilityId"
-                            [filter]="true"
-                            [disabled]="isMultiSelectDisable"
-                            filterBy="positionName"
-                            [showClear]="true"
+                <div class="col-sm">
+                  <div class="form-group mb-0">
+                    <div class="form-check form-switch p-l-0">
+                      <label class="form-check-label text-bold-600" for="">Critical</label><br>
+                      <input class="form-check-input float-none m-l-0" id="" type="checkbox"
+                        [(ngModel)]="Criticaltoggle" formControlName="isCritical">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="row g-3 mb-2">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Safety Procedure</label>
+
+                    <textarea type="text" formControlName="safetyProcedure" class="form-control"
+                      placeholder="Enter Safety Procedure Name" rows="3" noWhiteSpace></textarea>
+                  </fieldset>
+                </div>
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Operational Procedure</label>
+                    <textarea type="text" formControlName="operationalProcedure" class="form-control"
+                      placeholder="Enter Operational Procedure Name" rows="3" noWhiteSpace></textarea>
+                  </fieldset>
+                </div>
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Schedule Reference</label>
+                    <textarea type="text" formControlName="scheduleReference" class="form-control"
+                      placeholder="Enter Schedule Reference Name" rows="3" noWhiteSpace></textarea>
+                  </fieldset>
+                </div>
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Procedure Reference</label>
+
+                    <textarea type="text" formControlName="procedureReference" class="form-control"
+                      placeholder="Enter Procedure Reference Name" rows="3" noWhiteSpace></textarea>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="row g-3 mb-5">
+                <div class="col-3">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">CMS Id</label>
+                    <input formControlName="cmsId" type="text" class="form-control form-small">
+                  </fieldset>
+                </div>
+                <div class="col-9">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Maintenance Description</label>
+                    <textarea class="form-control" id="" rows="3" formControlName="jobDescription" required
+                      noWhiteSpace></textarea>
+                  </fieldset>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-6 col-lg-12">
+                  <h5 class="card-title proper-case">Maintenance Schedule</h5>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+
+                </div>
+              </div>
+              <hr class="mb-3">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <div class="row g-3 mb-1">
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Responsibility</label>
+                        <div class="dropdownwithset">
+                          <p-dropdown [options]="responsibilities" optionLabel="positionName" dataKey="userPositionId"
+                            optionValue="userPositionId" formControlName="responsibilityId" [filter]="true"
+                            [disabled]="isMultiSelectDisable" filterBy="positionName" [showClear]="true"
                             placeholder="Select Responsibility">
                             <ng-template pTemplate="responsibilities" let-selectedOption>
                               <div class="flex align-items-center gap-2">
-                                  <div>{{ selectedOption.positionName }}</div>
+                                <div>{{ selectedOption.positionName }}</div>
                               </div>
-                          </ng-template>
-                          <ng-template let-country pTemplate="item">
-                            <div class="flex align-items-center gap-2">
+                            </ng-template>
+                            <ng-template let-country pTemplate="item">
+                              <div class="flex align-items-center gap-2">
                                 <div>{{ country.positionName }}</div>
-                            </div>
-                        </ng-template>        
+                              </div>
+                            </ng-template>
                           </p-dropdown>
                         </div>
-                        </fieldset>
-                      </div>
-    
-                      <div class="col-sm">
-                        <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Calendar Frequency</label>
-                          <select class="form-control form-small form-select" id=""
-                            (change)="calculatewindowsday('frequency')" [(ngModel)]="frequencytype"  
-                            formControlName="frequencyType" required>
-                            <option value="null">NA</option>
-                            <option>Weekly</option>
-                            <option>Monthly</option>
-                            <option>Yearly</option>
-                          </select>
-                        </fieldset>
-                      </div>
-    
-                         <div class="col-sm">
-                          <fieldset class="form-group mb-0">
-                            <label for="" class="m-b-5">Interval</label>
-                            <input type="number"  min="0" class="form-control form-small" maxlength="15"  (change)="calculatewindowsday('frequency')" [(ngModel)]="frequency" placeholder="0" formControlName="frequency" onkeydown="if(event.key==='.')" oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');"  >
-    
-                          </fieldset>
-                        </div>
-                        <div class="col-sm">
-                          <fieldset class="form-group mb-0">
-                            <label for="" class="m-b-5">Counter</label>
-                            <select class="form-control form-small form-select" id=""
-                              (change)="calculatewindowsday('alternatefrequency')" [(ngModel)]="alternatefrequencytype"
-                              formControlName="alternateFrequencyType">
-                              <option value="null">NA</option>
-                              <option>Hourly</option>
-                            </select>
-                          </fieldset>
-                        </div>
-                        <div class="col-sm">
-                          <fieldset class="form-group mb-0">
-                            <label for="" class="m-b-5">Hours</label>
-                            <input type="number"  min="0" class="form-control form-small"
-                              (change)="calculatewindowsday('alternatefrequency')" [(ngModel)]="alternatefrequency"
-                              placeholder="0.0" formControlName="alternateFrequency">
-                          </fieldset>
-                        </div>
+                      </fieldset>
                     </div>
-                    <div class="row g-3">
-                      <div class="col-sm">
+
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Calendar Frequency</label>
+                        <select class="form-control form-small form-select" id=""
+                          (change)="calculatewindowsday('frequency')" [(ngModel)]="frequencytype"
+                          formControlName="frequencyType" required>
+                          <option value="null">NA</option>
+                          <option>Weekly</option>
+                          <option>Monthly</option>
+                          <option>Yearly</option>
+                        </select>
+                      </fieldset>
+                    </div>
+
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Interval</label>
+                        <input type="number" min="0" class="form-control form-small" maxlength="15"
+                          (change)="calculatewindowsday('frequency')" [(ngModel)]="frequency" placeholder="0"
+                          formControlName="frequency" onkeydown="if(event.key==='.')"
+                          oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');">
+
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Counter</label>
+                        <select class="form-control form-small form-select" id=""
+                          (change)="calculatewindowsday('alternatefrequency')" [(ngModel)]="alternatefrequencytype"
+                          formControlName="alternateFrequencyType">
+                          <option value="null">NA</option>
+                          <option>Hourly</option>
+                        </select>
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Hours</label>
+                        <input type="number" min="0" class="form-control form-small"
+                          (change)="calculatewindowsday('alternatefrequency')" [(ngModel)]="alternatefrequency"
+                          placeholder="0.0" formControlName="alternateFrequency">
+                      </fieldset>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-sm">
                       <div class="form-group mb-0">
                         <div class="form-check form-switch mb-0">
                           <br>
-                          <input class="form-check-input" id="" formControlName="manualWindow" type="checkbox" (change)="setManualWindow($event)"> 
-                          <label class="text-bold-600 mb-0" for="">Manual Window Period</label>                             
+                          <input class="form-check-input" id="" formControlName="manualWindow" type="checkbox"
+                            (change)="setManualWindow($event)">
+                          <label class="text-bold-600 mb-0" for="">Manual Window Period</label>
                         </div>
                       </div>
-                      </div>                 
-                      <div class="col-sm">
-                        <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Window Period Start(Days)</label>
-                          <input type="number"  min="0" id="windowStart" class="form-control form-small" [readonly]="true" [(ngModel)]="windowperiodstart" (change)="checkData()" formControlName="windowStart">
-                        </fieldset>
-                      </div>
-                      <div class="col-sm">
-                        <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Window Period End(Days)</label>
-                          <input type="number"  min="0" id="windowEnd" (change)="checkEnd()" class="form-control form-small" [readonly]="true"
-                            [(ngModel)]="windowperiodend" formControlName="windowEnd">
-                        </fieldset>
-                      </div>
-                   <!-- </div>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Window Period Start(Days)</label>
+                        <input type="number" min="0" id="windowStart" class="form-control form-small" [readonly]="true"
+                          [(ngModel)]="windowperiodstart" (change)="checkData()" formControlName="windowStart">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Window Period End(Days)</label>
+                        <input type="number" min="0" id="windowEnd" (change)="checkEnd()"
+                          class="form-control form-small" [readonly]="true" [(ngModel)]="windowperiodend"
+                          formControlName="windowEnd">
+                      </fieldset>
+                    </div>
+                    <!-- </div>
     
                     <div class="row g-3 mb-1"> -->
-                      <div class="col-sm">
-                        <div class="form-group mb-0">
-                          <div class="form-check form-switch"> <br>
-                            <input class="form-check-input" id="" type="checkbox" [(ngModel)]="AsRequired"
-                              formControlName="asRequired" (change)="checkAsRequired()">
-                            <label class="form-check-label text-bold-600" for="">As Required</label>
-    
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-sm">
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
                         <div class="form-check form-switch"> <br>
-                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="ConditionBased"
-                            formControlName="isConditionBased">
-                          <label class="form-check-label text-bold-600" for="">Condition Based Maintenance</label>
-                        </div>
-                      </div>
-                      
-                    </div>
-                    <div class="row g-3 mb-3">
-<div class="col-sm">
-                        <div class="form-check form-switch"> <br>
-                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="UnitBased"
-                            formControlName="isUnitBased">
-                          <label class="form-check-label text-bold-600" for="">Unit Based Maintenance</label>
-    
-                        </div>
-                      </div>
-                      <div class="col-sm">
-                        <div class="form-check form-switch"> <br>
-                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="InitialFrequency"
-                            formControlName="initialFrequency">
-                          <label class="form-check-label text-bold-600" for="">Initial Frequency</label>
-    
-                        </div>
-                      </div>
-                     
-                      <div class="col-sm">
-                        <div class="form-check form-switch"> <br>
-                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="PermitToWork"
-                            formControlName="permitToWork">
-                          <label class="form-check-label text-bold-600" for="">Permit To Work mani</label>
-    
-                        </div>                        
-                      </div>
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="AsRequired"
+                            formControlName="asRequired" (change)="checkAsRequired()">
+                          <label class="form-check-label text-bold-600" for="">As Required</label>
 
-                       <div class="col-sm">
-                        <div class="form-check form-switch"> <br>
-                           <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox">
-                          <label class="m-b-5">Include Window After</label><br>   
-                        </div>                        
+                        </div>
                       </div>
-                                                               
-                      <div class="col-sm"></div>
                     </div>
+                    <div class="col-sm">
+                      <div class="form-check form-switch"> <br>
+                        <input class="form-check-input" id="" type="checkbox" [(ngModel)]="ConditionBased"
+                          formControlName="isConditionBased">
+                        <label class="form-check-label text-bold-600" for="">Condition Based Maintenance</label>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm">
+                      <div class="form-check form-switch"> <br>
+                        <input class="form-check-input" id="" type="checkbox" [(ngModel)]="UnitBased"
+                          formControlName="isUnitBased">
+                        <label class="form-check-label text-bold-600" for="">Unit Based Maintenance</label>
+
+                      </div>
+                    </div>
+                    <div class="col-sm">
+                      <div class="form-check form-switch"> <br>
+                        <input class="form-check-input" id="" type="checkbox" [(ngModel)]="InitialFrequency"
+                          formControlName="initialFrequency">
+                        <label class="form-check-label text-bold-600" for="">Initial Frequency</label>
+
+                      </div>
+                    </div>
+
+                    <div class="col-sm">
+                      <div class="form-check form-switch"> <br>
+                        <input class="form-check-input" id="" type="checkbox" [(ngModel)]="PermitToWork"
+                          formControlName="permitToWork">
+                        <label class="form-check-label text-bold-600" for="">Permit To Work mani</label>
+
+                      </div>
+                    </div>
+
+                    <div class="col-sm">
+                      <div class="form-check form-switch"> <br>
+                        <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox">
+                        <label class="m-b-5">Include Window After</label><br>
+                      </div>
+                    </div>
+
+                    <div class="col-sm"></div>
                   </div>
                 </div>
-        </form>
-    </div>
-    <div class="tab-pane fade" id="tab2" role="tabpanel">
-         <div class="row">
-                  <div class="col-xl-5 col-lg-12">
-                    <h6 class="proper-case font-medium-1">Components <br> 
-                      <span class="fs--1">{{jobName}}</span>
-                    </h6>
-                  </div>
-                  <div class="col-xl-7 col-lg-12">
-                    <form [formGroup]="searchForm" >
-                    <div class="form-inline float-end">
-                      <input type="text" class="form-control form-small p-t-3 p-b-3"
-                         placeholder="Search" formControlName="keyword" (keydown.enter)="applyFilter()"
-                        style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                      <button class="btn btn-primary form-small p-t-3 p-b-3" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
-                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                        data-toggle="tooltip" data-trigger="hover" data-placement="top" data-title="Search"
-                        data-original-title="" title=""><i class="fa fa-search" aria-hidden="true"></i></button> &nbsp;
-                        <button class="btn btn-primary form-small m-r-5"
-                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                        data-bs-placement="top" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                    </div>
-                  </form>
-                  </div>
-                </div>
-                  <hr class="mb-2 mt-1">
-                  <div class="row">
-                  <div class="col-xl-12 col-lg-12">
+              </div>
+            </form>
+          </div>
 
-                      <p-table #dt1 [value]="componentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  
-                  >
+          <!-- Tab 2  -->
+          <div class="tab-pane fade" id="tab2" role="tabpanel">
+            <div class="row">
+              <div class="col-xl-5 col-lg-12">
+                <h6 class="proper-case font-medium-1">Components <br>
+                  <span class="fs--1">{{jobName}}</span>
+                </h6>
+              </div>
+              <div class="col-xl-7 col-lg-12">
+                <form [formGroup]="searchForm">
+                  <div class="form-inline float-end">
+                    <input type="text" class="form-control form-small p-t-3 p-b-3" placeholder="Search"
+                      formControlName="keyword" (keydown.enter)="applyFilter()"
+                      style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                    <button class="btn btn-primary form-small p-t-3 p-b-3" pTooltip="Search" tooltipPosition="bottom"
+                      (click)="applyFilter()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                      type="button" data-toggle="tooltip" data-trigger="hover" data-placement="top" data-title="Search"
+                      data-original-title="" title=""><i class="fa fa-search" aria-hidden="true"></i></button> &nbsp;
+                    <button class="btn btn-primary form-small m-r-5"
+                      style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                      data-bs-toggle="tooltip" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                      data-bs-placement="top" (click)="clearSearchInput()" aria-label=""><i
+                        class="fa fa-solid fa-eraser"></i></button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <hr class="mb-2 mt-1">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+
+                <p-table #dt1 [value]="componentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                  dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                   <ng-template pTemplate="header">
                     <tr>
-                        <th pSortableColumn="shipComponentName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Name
-                              <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="shipComponentName"></p-sortIcon>
-                            </div>      
-                          </th>
-          
-                      <th pSortableColumn="shipComponentCode" pResizableColumn >
+                      <th pSortableColumn="shipComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Code
+                          Name
+                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="shipComponentName"></p-sortIcon>
+                        </div>
+                      </th>
+
+                      <th pSortableColumn="shipComponentCode" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Code
                           <p-columnFilter type="text" field="shipComponentCode" display="menu"></p-columnFilter>
                           <p-sortIcon field="shipComponentCode"></p-sortIcon>
-                        </div>      
+                        </div>
                       </th>
-                      <th pSortableColumn="macComponentName" pResizableColumn >
+                      <th pSortableColumn="macComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Machinery Component Name
+                          Machinery Component Name
                           <p-columnFilter type="text" field="macComponentName" display="menu"></p-columnFilter>
                           <p-sortIcon field="macComponentName"></p-sortIcon>
-                        </div>      
+                        </div>
                       </th>
-                      <th pSortableColumn="makerName" pResizableColumn >
+                      <th pSortableColumn="makerName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Maker
+                          Maker
                           <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
                           <p-sortIcon field="makerName"></p-sortIcon>
-                        </div>      
+                        </div>
                       </th>
-                      <th pSortableColumn="isCritical" pResizableColumn >
+                      <th pSortableColumn="isCritical" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Critical
+                          Critical
                           <p-columnFilter type="text" field="isCritical" display="menu"></p-columnFilter>
                           <p-sortIcon field="isCritical"></p-sortIcon>
-                        </div>      
+                        </div>
                       </th>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
                     <tr>
-                    <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                        <span>{{data.shipComponentName}}</span>     
-                    </td>
-                    <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
+                      <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                        <span>{{data.shipComponentName}}</span>
+                      </td>
+                      <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
                         {{data.shipComponentCode}}
-                    </td>
-                    <td pTooltip="{{data.macComponentName}}" tooltipPosition="bottom">
+                      </td>
+                      <td pTooltip="{{data.macComponentName}}" tooltipPosition="bottom">
                         <span> {{data.macComponentName}} </span>
-                    </td>
-                    <td pTooltip="{{data.makerName}}" tooltipPosition="bottom">
+                      </td>
+                      <td pTooltip="{{data.makerName}}" tooltipPosition="bottom">
                         <span> {{data.makerName}}</span>
-                    </td>
-                    <td>
-                        {{data.isCritical==true?'Yes':'No'}}  
-                    </td>
+                      </td>
+                      <td>
+                        {{data.isCritical==true?'Yes':'No'}}
+                      </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
@@ -515,109 +508,126 @@
                 </p-table>
 
                 <div class="flex justify-content-center">
-                    <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+                  <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
                   <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first"
                     (pageChange)="onPageChange($event)">
                   </app-table-paginator>
-    <div class="tab-pane fade" id="tab3" role="tabpanel">
-        <form (ngSubmit)="Submitcheck(checksfrm)" [formGroup]="checksfrm">
-                  <div class="row">
-                    <div class="col-xl-5 col-lg-12">
-                      <h6 class="proper-case font-medium-1">Checks <br>
-                        <span class="fs--1">{{jobName}}</span>
-                      </h6>
+
+
+                  <!-- Tab 3 -->
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 -->
+          <div class="tab-pane fade" id="tab3" role="tabpanel">
+
+            <form (ngSubmit)="Submitcheck(checksfrm)" [formGroup]="checksfrm">
+              <div class="row">
+                <div class="col-xl-5 col-lg-12">
+                  <h6 class="proper-case font-medium-1">Checks Mani<br>
+                    <span class="fs--1">{{jobName}}</span>
+                  </h6>
+                </div>
+                <div class="col-xl-7 col-lg-12">
+                  <div class="float-end">
+                    <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                      id="btnSubmit2" pTooltip="Save" tooltipPosition="bottom" title="" aria-label=""><i
+                        class="fas fa-save"></i></button>
+
+                    <button *ngIf=" ShipMaintenanceId>0" type="button" class="btn btn-primary form-small m-r-5"
+                      data-bs-toggle="tooltip" id="btnEdit2" (click)="editComponent()" pTooltip="Edit"
+                      tooltipPosition="bottom" data-bs-placement="top" title="" aria-label=""><i
+                        class="fas fa-edit"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="mb-2 mt-1">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <div class="row g-3 mb-1">
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="RiskAssesment"
+                            formControlName="riskAssesment">
+                          <label class="form-check-label text-bold-600" for="">Risk Assesment</label>
+                        </div>
+                      </div>
                     </div>
-                    <div class="col-xl-7 col-lg-12">
-                      <div class="float-end">
-                        <button  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" id="btnSubmit2" pTooltip="Save" tooltipPosition="bottom"
-                          title=""  aria-label=""><i class="fas fa-save"></i></button>
-    
-                          <button *ngIf=" ShipMaintenanceId>0"  type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit2" (click)="editComponent()" pTooltip="Edit" tooltipPosition="bottom"
-                          data-bs-placement="top" title="" aria-label=""><i class="fas fa-edit"></i></button>
+
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="SafetyChecklist"
+                            formControlName="safetyChecklist">
+                          <label class="form-check-label text-bold-600" for="">Safety Checklist</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="CompanyApproval"
+                            formControlName="companyApproval">
+                          <label class="form-check-label text-bold-600" for="">Company Approval</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="TechForm"
+                            formControlName="techForm">
+                          <label class="form-check-label text-bold-600" for="">Tech Form</label>
+                        </div>
                       </div>
                     </div>
                   </div>
-    
-                  <hr class="mb-2 mt-1">
-                  <div class="row">
-                    <div class="col-xl-12 col-lg-12">
-                      <div class="row g-3 mb-1">
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="RiskAssesment"
-                                formControlName="riskAssesment">
-                              <label class="form-check-label text-bold-600" for="">Risk Assesment</label>
-                            </div>
-                          </div>
+                  <div class="row g-3 mb-1">
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="MOC" formControlName="moc">
+                          <label class="form-check-label text-bold-600" for="">Management of Change
+                            (MOC)</label>
                         </div>
-    
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="SafetyChecklist"
-                                formControlName="safetyChecklist">
-                              <label class="form-check-label text-bold-600" for="">Safety Checklist</label>
-                            </div>
-                          </div>
-                        </div>
-    
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="CompanyApproval"
-                                formControlName="companyApproval">
-                              <label class="form-check-label text-bold-600" for="">Company Approval</label>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="TechForm"
-                                formControlName="techForm">
-                              <label class="form-check-label text-bold-600" for="">Tech Form</label>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="row g-3 mb-1">
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="MOC" formControlName="moc">
-                              <label class="form-check-label text-bold-600" for="">Management of Change (MOC)</label>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="IsPhotoMandatory"
-                                formControlName="isPhotoMandatory">
-                              <label class="form-check-label text-bold-600" for="">Is Photo/Attachment Mandatory</label>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm">
-                          <div class="form-group mb-0">
-                            <div class="form-check form-switch">
-                              <input class="form-check-input" id="" type="checkbox" [(ngModel)]="Task"
-                                formControlName="task">
-                              <label class="form-check-label text-bold-600" for="">Task</label>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm"></div>
                       </div>
                     </div>
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="IsPhotoMandatory"
+                            formControlName="isPhotoMandatory">
+                          <label class="form-check-label text-bold-600" for="">Is Photo/Attachment
+                            Mandatory</label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm">
+                      <div class="form-group mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="Task"
+                            formControlName="task">
+                          <label class="form-check-label text-bold-600" for="">Task</label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm"></div>
                   </div>
-    
-                </form>
-    </div>
-</div>
+                </div>
+              </div>
+
+            </form>
+          </div>
         </div>
-        </div>
+      </div>
     </div>
   </div>
+</div>

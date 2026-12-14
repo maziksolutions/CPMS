@@ -154,9 +154,12 @@ moveComponent(model: any): Observable<boolean> {
   //   return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselIds}`, httpOptions);
   // }
 
-    getTemplateTreeBySP(vesselId): Observable<TemplateTree[]> {
-    return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselId}`, httpOptions);
-  }
+getTemplateTreeBySP(vesselId: number | string | number[]): Observable<TemplateTree[]> {
+  const ids: number[] = Array.isArray(vesselId) ? vesselId : String(vesselId)
+        .split(',').map(x => Number(x.trim())).filter(x => !isNaN(x));
+
+  return this.httpClient.post<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP`,ids, httpOptions);
+}
   
     getTemplateTreeBySPCentral(vesselIds: string): Observable<TemplateTree[]> {
       return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselIds}`, httpOptions);

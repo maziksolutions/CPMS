@@ -290,7 +290,9 @@ AddComponentSpareLink(formData): Observable<any> {
 
 GetmaintenanceDirectComplete(formData): Observable<any> {
     // var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+    // return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+     return this.httpClient.post<any>(`${this.linkurl}shipMaintenanceDirectCompleteBySP`,
+    formData,httpOptions);
   }
 
 MFCompleteSearchBySP(formData): Observable<any> {
@@ -301,8 +303,9 @@ MFCompleteSearchBySP(formData): Observable<any> {
 
  GetmaintenanceDirectByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    
     return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}
-      &PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}
+      &PageSize=${formData.pageSize}&VesselId=${vesselId}&SelectedDate=${formData.selectedDate}
       &Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
 
@@ -375,10 +378,19 @@ loadMaintenanceDirectCMSIddata(vesselId: number, query: string) {
 //#region  Maintenance Forecast Calendar View
 
 
-  LoadDueCountsCalender(id, today, fleetId): Observable<any> {
-      var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
-      return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
-    }
+  // LoadDueCountsCalender(id, today, fleetId): Observable<any> {
+  //     var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+  //     return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
+  //   }
+
+  LoadDueCountsCalender(id: string, today: string): Observable<any> {
+
+  var vesselId = environment.location == 'Vessel' ? environment.vesselId.toString() : id;
+
+  const request = {id: vesselId, today: today };
+
+  return this.httpClient.post<any>( `${this.linkurl}LoadDueCountsCalender`, request, httpOptions);
+}
 
  LoadDueCountsCalenderMtoP(id, today, fleetId): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
@@ -399,10 +411,16 @@ LoadDueCountsCalenderWO(id, today, fleetId): Observable<any> {
       return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
     }
      GetPostponeByCalender(formData): Observable<any> {
-        var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-        return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-          &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
-          &Excel=${formData.excel}`, httpOptions);
+        const vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+
+      const requestBody = { ...formData, vesselId: vesselId };
+
+        return this.httpClient.post<any>(`${this.linkurl}GetPostponeByCalender`,requestBody,httpOptions);
+
+        // return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+        //   &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+        //   &Excel=${formData.excel}`, httpOptions);
+        
       }
 //#endregion
 

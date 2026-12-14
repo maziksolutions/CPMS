@@ -454,7 +454,9 @@ if (this.targetLoc === 'Vessel') {
   if (ids.length > 0) vesselIdsForTree = ids.join(',');
 }
 
-this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
+const ids = vesselIdsForTree.split(',').map(Number);
+
+this.pmsHierarchyService.getTemplateTreeBySP(ids)
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {
@@ -490,7 +492,6 @@ this.pmsHierarchyService.getTemplateTreeBySP(vesselIdsForTree)
             }
           },
           error: err => {
-            console.log('Mani Is', err);
             this.loader.stop();
           }
         });
