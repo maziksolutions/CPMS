@@ -30,10 +30,10 @@
                 (click)="generateExcelDirect()" aria-label=""><i class="fas fa-file-excel"></i></a>
 
               <a class="btn btn-primary m-r-5" href="javascript:void(0)" (click)="openModalDirect()"
-                *ngIf="rights?.addRight" pTooltip="Direct Completion XYZ" tooltipPosition="bottom" type="button"
+                *ngIf="rights?.addRight" pTooltip="Direct Completion" tooltipPosition="bottom" type="button"
                 data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-check-square"></i></a>
 
-              <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Calendar View xyz"
+              <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Calendar View"
                 tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderDirect()" data-bs-toggle="collapse"
                 data-bs-target="#calenderDirect" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
 
@@ -510,7 +510,7 @@
                     <ng-template pTemplate="header">
                       <tr>
 
-                        <th style="min-width:70px !important;" pResizableColumn>
+                        <th style="min-width:72px !important;" pResizableColumn>
                           <p-tableHeaderCheckbox>
 
                           </p-tableHeaderCheckbox>
@@ -518,7 +518,7 @@
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel Mani
+                            Vessel
                             <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -1320,7 +1320,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel Hnaji
+                            Vessel
                             <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>-->
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -1648,7 +1648,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel Go
+                            Vessel
                             <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                             <p-sortIcon field="vesselName"></p-sortIcon>
                           </div>
@@ -2534,7 +2534,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               id="{{'maintenanceCause'+planCrew.shipComponentJobLinkId}}"
               (change)="onCauseSelect(planCrew, $event)">
 
-              <option value="0" disabled selected>Select Cause Guru</option>
+              <option value="0" disabled selected>Select Cause</option>
 
               <option *ngFor="let item of (planCrew.filteredRowCauses || cause)"
                 [value]="item.maintenanceCauseId">
@@ -2714,7 +2714,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
   <div class="modal-header" style="background: #00215ceb; color: #fff;">
     <div class="col-xl-6 col-lg-12">
-      <h5 class="modal-title">Direct Maintenance Completion Mani Kay
+      <h5 class="modal-title">Direct Maintenance Completion
       </h5>
     </div>
 
@@ -2998,7 +2998,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 id="{{'maintenanceCause'+planCrew.shipComponentJobLinkId}}"
                 (change)="onCauseSelect(planCrew, $event)">
 
-                <option value="0" disabled selected>Select Cause  Mani</option>
+                <option value="0" disabled selected>Select Cause</option>
 
                 <option *ngFor="let item of (planCrew.filteredRowCauses || cause)"
                   [value]="item.maintenanceCauseId">
