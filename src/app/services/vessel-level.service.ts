@@ -311,7 +311,14 @@ MFCompleteSearchBySP(formData): Observable<any> {
 
   GetmaintenanceForecastBySP(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+    // return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+
+  const request = {
+    PageNumber: formData.pageNumber,FromDate: formData.fromDate, ToDate: formData.toDate,PageSize: formData.pageSize,
+    Status: formData.status,KeyWord: formData.keyword,VesselId: vesselId, Excel: formData.excel,Type: formData.type, Site: formData.site
+  };
+
+  return this.httpClient.post<any>(`${this.linkurl}shipMaintenanceDirectCompleteBySP`, request, httpOptions);
   }
 
  GetmaintenanceForecastById(id): Observable<any> {
@@ -333,9 +340,17 @@ JobPlanPostpone(formData): Observable<any> {
 
 
  GetPostPoneJobs(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}
-      &ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}
-      &VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+    // return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}
+    //   &ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+ 
+    //Gurmani
+  var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+
+  const request = {PageNumber: formData.pageNumber,
+    FromDate: formData.fromDate,ToDate: formData.toDate,PageSize: formData.pageSize,Status: formData.status,KeyWord: formData.keyword,
+    VesselId: vesselId,Excel: formData.excel};
+
+  return this.httpClient.post<any>(`${this.linkurl}postponeJobs`,request,httpOptions);
   }
 
  ApprovePostpone(formData): Observable<any> {

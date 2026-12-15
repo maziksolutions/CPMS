@@ -79,6 +79,8 @@
                                 Select Ship Category
                             </option>
 
+                            <option selected="" value="">All</option>
+
                             <option *ngFor="let item of shipTypes"
                                     [ngValue]="item.shipId">
                                 {{ item.type | titlecase }}

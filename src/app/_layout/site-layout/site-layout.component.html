@@ -876,7 +876,7 @@
       optionLabel="fleetName"
       optionValue="fleetId"
       defaultLabel="All Fleets"
-      pTooltip="Vessel Group Mani" tooltipPosition="bottom"
+      pTooltip="Vessel Group" tooltipPosition="bottom"
       appendTo="body"
       [maxSelectedLabels]="1"
       selectedItemsLabel="{0} Fleets"
@@ -899,7 +899,7 @@
       [filter]="true"
       filterPlaceHolder="Search ship"
       [showClear]="false"
-      pTooltip="Ship Mani" tooltipPosition="bottom"
+      pTooltip="Ship" tooltipPosition="bottom"
       appendTo="body"
       (onChange)="onVesselChange($event.value)">
       <ng-template let-v pTemplate="item">{{ (v.vesselName || '') | titlecase }}</ng-template>
