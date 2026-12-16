@@ -90,7 +90,7 @@
   <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
     <div class="flex justify-content-end align-items-center ">
       <div class="input-group">
-        <input type="text" pInputText placeholder="Search hierarchy Mani" class="form-control treeDataClear"
+        <input type="text" pInputText placeholder="Search Hierarchy" class="form-control treeDataClear"
           (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
         <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
           style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"

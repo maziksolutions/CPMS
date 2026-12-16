@@ -12,6 +12,7 @@ import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { LibraryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs';
 declare let Swal,$: any;
 @Component({
   selector: 'app-pmstemplate-new',
@@ -41,7 +42,7 @@ const userSession = localStorage.getItem(Keys.token);
 
  this.pmsTemplateForm = this.fb.group({
         templateId: [0],
-        shipId: [0],
+        shipId: [''],
         templateCode: ['', [Validators.required]],
         templateName:['', [Validators.required]]
       });
@@ -217,8 +218,16 @@ getLink(Id) {
   }
 
 onSubmit(form: any) {
+
+      if (form.value.shipId === '') {
+        this.swal.info('Please select Ship Category');
+        return;
+    }
+
     this.loader.start();
+
     this.pmsHierarchyService.addPMSTemplateNew(form.value)
+    .pipe(finalize(() => {this.loader.stop(); }))
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
@@ -243,22 +252,20 @@ onSubmit(form: any) {
         else {
 
           (error) => {
-            //  this.loader.stop();
           }
 
         }
       });
-    this.loader.stop();
   }
 
     clear() {
       this.TemplateId = 0;
 
-    this.pmsTemplateForm.reset({
-      templateId: [0],
-      shipId: [0],
-      templateCode: [''],
-      templateName: ['']
+      this.pmsTemplateForm.reset({
+      templateId: 0,
+      shipId: '',
+      templateCode: '',
+      templateName: ''
     })
     
     document.getElementById('collapse1')?.classList.remove('show');
