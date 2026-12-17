@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ExampleGroupFlatNode, TemplateTree } from '../../Models/response-model';
@@ -13,7 +13,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
-import * as  moment from 'moment';    
+import * as moment from 'moment';
 import { TreeNode } from 'primeng/api';
 import { environment } from 'src/environments/environment';
 import { MaintenanceDetailsComponent } from '../maintenance-details/maintenance-details.component';
@@ -21,21 +21,25 @@ import { saveAs } from 'file-saver';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { RouteService } from 'src/app/services/route.service';
-import { Console } from 'console';
-import { finalize } from 'rxjs';
-declare let  Swal, $: any;
+import { Subject, Subscription, distinctUntilChanged, finalize, takeUntil } from 'rxjs';
+
+declare let Swal, $: any;
+
 @Component({
   selector: 'app-pms-overview-central',
   templateUrl: './pms-overview-central.component.html',
   styleUrls: ['./pms-overview-central.component.css'],
   providers: [DialogService]
 })
-export class PMSOverviewCentralComponent implements OnInit{
-searchForm: FormGroup; CounterNameData: any;
+export class PMSOverviewCentralComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
+  private treeSub?: Subscription;
+
+  searchForm: FormGroup; CounterNameData: any;
   ShipCompId: any = 0; workingPositions: any;
   pageSize = 200; pageSizeS = 200; makerpageSize = 200; completedPageSize = 200; currentPageMaker = 0; currentPage = 0; currentPageS = 0; page: number = 1; pageTotal: number = 0; pageTotalMaker: number = 0; spageTotal: number;
-  dataSource: any[];
-  vessels: any; searchString: any = "";
+  dataSource: any[] = [];
+  vessels: any[] = []; searchString: any = "";
   FilterToggle: string = '8'; activeMaker: any;
   selectGroup: string[] = [];
   isSearch: boolean = false;
@@ -48,7 +52,7 @@ searchForm: FormGroup; CounterNameData: any;
   selectComponent: string[] = [];
   selectComponentType: string[] = [];
   selectComponentFilterType: String[] = [];
-  selectComponentCategory: string[] = [];maintenanceHistoryData:any[];
+  selectComponentCategory: string[] = []; maintenanceHistoryData: any[];
   dropdownComponentCodeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentTypeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentCategorySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -61,13 +65,10 @@ searchForm: FormGroup; CounterNameData: any;
   selectVessel: string[] = [];
   dataCompletedSource: any[];
 
-  //#region  Linked Maintenance table
-
+  //#region Linked Maintenance table
   dataJobSource: any[];
   flag;
-
   attachmentdataSource: any[];
-
   dataSpareSource: any[];
   //#endregion
   Type: any;
@@ -75,11 +76,10 @@ searchForm: FormGroup; CounterNameData: any;
   attachmentJobdataSource: any[];
   workOrderDetails: any;
   workSparesdataSource: any[];
-
   //#endregion
   sepData: any[];
 
-  public dataSourceTree: any; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
+  public dataSourceTree: TreeNode[] = []; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
   linkedSpare: any; footPrint: any; activeNode: any;
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
   priorityName: any;
@@ -107,31 +107,44 @@ searchForm: FormGroup; CounterNameData: any;
   ReferenceData: any;
   DocumentReferenceData: any;
   myFleet: any;
-  fullVesselList: any;
+  fullVesselList: any[] = [];
   CompletedId: number;
   defaultFleetId: any;
   vesselName: string; isMultiSelectDisable: boolean; selectedVessel: any[] = [];
   SearchPagination: string;
   inventoryTypes: any;
-  FleetId: string | null;selectedVesselName: string = '';displayWorkOrderModal: boolean = false;
-  checkFlag: boolean = false; sepTotal: number = 0;copyCounterComponentForm: FormGroup;toVessels:any;fromVessels:any;
-  selectedOption: string | null = null; vesselsName: any;vesselss: any;selected: any[];cms:boolean =false;showSidebar: boolean = false;
+  FleetId: string | null; selectedVesselName: string = ''; displayWorkOrderModal: boolean = false;
+  checkFlag: boolean = false; sepTotal: number = 0; copyCounterComponentForm: FormGroup; toVessels: any; fromVessels: any;
+  selectedOption: string | null = null; vesselsName: any; vesselss: any; selected: any[]; cms: boolean = false; showSidebar: boolean = false;
 
-constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
-    private unitmasterService: UnitmasterService,private machineryService: MachineryService,private activeRoute: RouteService,
-    private pmsHierarchyService: PMSHierarchyService,public dialog: DialogService,public vesselLevelService:VesselLevelService,
-    private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private loader: NgxUiLoaderService
+  constructor(
+    private swal: SwalToastService,
+    private pmsService: PmsgroupService,
+    private fb: FormBuilder,
+    private unitmasterService: UnitmasterService,
+    private machineryService: MachineryService,
+    private activeRoute: RouteService,
+    private pmsHierarchyService: PMSHierarchyService,
+    public dialog: DialogService,
+    public vesselLevelService: VesselLevelService,
+    private typemasterService: TypemasterService,
+    private shipmasterService: ShipmasterService,
+    private vesselManagementService: VesselManagementService,
+    private exportExcelService: ExportExcelService,
+    private userManagementService: UserManagementService,
+    private authStatusService: AuthStatusService,
+    private loader: NgxUiLoaderService
   ) {}
 
-ngOnInit(): void {
+  ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
-   
-    if (environment.location == 'Vessel')
-    {
+
+    if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
     }
+
     this.ComponentNameToggle = true;
     this.componentForm = this.fb.group({
       shipComponentId: [0],
@@ -216,26 +229,31 @@ ngOnInit(): void {
       componentCodesss: [''],
       componentTypesss: [''],
       categoriesss: [''],
-      cmsId:[''],
-      cms:[false],
+      cmsId: [''],
+      cms: [false],
     });
-     this.OverviewSearchForm.get('cms')?.valueChanges.subscribe((isChecked: boolean) => {
-      const cmsIdControl = this.OverviewSearchForm.get('cmsId');
 
-      if (isChecked) {
-        cmsIdControl?.disable();
-        cmsIdControl?.setValue('');
-      } else {
-        cmsIdControl?.enable();
-      }
-    });
-      this.copyCounterComponentForm = this.fb.group({
+    this.OverviewSearchForm.get('cms')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((isChecked: boolean) => {
+        const cmsIdControl = this.OverviewSearchForm.get('cmsId');
+
+        if (isChecked) {
+          cmsIdControl?.disable();
+          cmsIdControl?.setValue('');
+        } else {
+          cmsIdControl?.enable();
+        }
+      });
+
+    this.copyCounterComponentForm = this.fb.group({
       fromVessel: [''],
       toVessel: [''],
       copyOption: ['All'],
       serial: [false],
       drawing: [false]
     });
+
     this.dropdownVesselSetting = {
       singleSelection: false,
       idField: 'vesselId',
@@ -292,51 +310,61 @@ ngOnInit(): void {
     };
     this.isMultiSelectDisable = false;
 
-if (environment.location == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.vesselName = environment.vesselname;
-      }
-      else {    
-       this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
-        this.activeRoute.getVessel().subscribe(vesselId => {
-        this.VesselId = vesselId || null;
-        this.searchForm.controls.vesselId.setValue(vesselId || 0);
-
-        this.currentPage = 0;
-        this.page = 1;
-
-  this.loadTemplateTree('Default');          // reload tree for the checked vessel(s)
-
-  if (vesselId) {
-    this.loadShipComponentList(1, 'component');
-  } else {
-    this.dataSource = [];
-    this.pageTotal = 0;
-      }
-    });
-      }
     this.loadVessels();
     this.loadReference();
-    this.loadTemplateTree('Default');
-    // this.loadShipComponentList(1, 'component');
+
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.vesselName = environment.vesselname;
+      this.loadTemplateTree('Default');
+    } else {
+      this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.activeRoute.getVessel()
+        .pipe(
+          distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
+          takeUntil(this.destroy$)
+        )
+        .subscribe(vesselId => {
+          this.VesselId = vesselId || null;
+          this.searchForm.controls.vesselId.setValue(vesselId || 0);
+
+          this.currentPage = 0;
+          this.page = 1;
+
+          this.loadTemplateTree('Default');
+
+          if (vesselId) {
+            this.loadShipComponentList(1, 'component');
+          } else {
+            this.dataSource = [];
+            this.pageTotal = 0;
+          }
+        });
+    }
   }
-get fm() { return this.shipComponentForm.controls };
-  get sfm() { return this.searchForm.controls };
-  get ssfm() { return this.OverviewSearchForm.controls };
 
+  ngOnDestroy(): void {
+    this.treeSub?.unsubscribe();
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
+  get fm() { return this.shipComponentForm.controls; }
+  get sfm() { return this.searchForm.controls; }
+  get ssfm() { return this.OverviewSearchForm.controls; }
 
-loadCompletedJobs(id: number) {
+  loadCompletedJobs(id: number) {
     this.CompletedId = id;
     this.vesselLevelService.GetCompletedjobs(id)
       .subscribe((response) => {
         this.dataCompletedSource = response.data;
       });
   }
+
   loadTemplateTreeNew(type) {
     var Newdata: any = localStorage.getItem('TemplateTree');
     var data = JSON.parse(Newdata);
-    if (data.length > 0) {
+    if (data && data.length > 0) {
       this.firstGroupId = data[0]["groupId"];
       this.activeMaker = data[0]["groupId"];
 
@@ -347,14 +375,11 @@ loadCompletedJobs(id: number) {
         this.VesselId = environment.vesselId;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
 
-        if (this.vessels.length > 0) {
-          this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-          const merge1 = this.selectedVessel.flat(1);
-          this.selectedVessel = merge1;
+        if (this.vessels && this.vessels.length > 0) {
+          this.selectedVessel = this.vessels.filter(x => x.vesselId == this.VesselId);
         }
         this.isMultiSelectDisable = true;
-      }
-      else {
+      } else {
         this.filteredVessels(localStorage.getItem('searchFleet'));
       }
 
@@ -363,177 +388,165 @@ loadCompletedJobs(id: number) {
   }
 
   loadTemplateTree(type) {
- this.loader.start();
+    this.treeSub?.unsubscribe();
+    this.loader.start();
+
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
-      this.pmsHierarchyService.getTemplateTreeNew(0)
+      this.treeSub = this.pmsHierarchyService.getTemplateTreeNew(0)
+        .pipe(finalize(() => this.loader.stop()))
         .subscribe({
-          next: (data: TemplateTree[]) => {
-            this.activeMaker = data[0]["groupId"];
-            this.searchForm.controls.type.setValue('group');
-            this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
-            this.dataSourceTree = this.transformData(data);
-            if (this.targetLoc == 'Vessel') {
-              this.VesselId = environment.vesselId;
-              this.searchForm.controls.vesselId.setValue(environment.vesselId);
-              // this.searchForm.controls.vesselId.disable();        
-
-
-              if (this.vessels.length > 0) {
-                this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-                const merge1 = this.selectedVessel.flat(1);
-                this.selectedVessel = merge1;
-              }
-
-              this.isMultiSelectDisable = true;
-              //this.loadShipComponentList(data[0]["groupId"], 'group')
-            }
-            else {
-
-              this.filteredVessels(localStorage.getItem('searchFleet'));
-            }
-            this.loader.stop();
-          },
-          error: (err) => {
-            console.log(err)
-          }
-        });
-        
-    }
-else {
-     if(this.targetLoc=='Vessel' && (this.VesselId==192 || this.VesselId==159 || this.VesselId==167))
-      {       
-          this.pmsHierarchyService.getTreeData()
-        .subscribe({
-          next: (data: TemplateTree[]) => {
-            this.activeMaker = data[0]["groupId"];
-            this.searchForm.controls.type.setValue('group');
-            this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
-            this.dataSourceTree = this.transformData(data);
-            if (this.targetLoc == 'Vessel') {
-              this.VesselId = environment.vesselId;
-              this.searchForm.controls.vesselId.setValue(environment.vesselId);
-              // this.searchForm.controls.vesselId.disable();        
-
-
-              if (this.vessels.length > 0) {
-                this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-                const merge1 = this.selectedVessel.flat(1);
-                this.selectedVessel = merge1;
-              }
-
-              this.isMultiSelectDisable = true;
-              //this.loadShipComponentList(data[0]["groupId"], 'group')
-            }
-            else {
-
-              this.filteredVessels(localStorage.getItem('searchFleet'));
-            }
-            this.loader.stop();
-          },
-          error: (err) => {
-            console.log(err)
-          }
-        });
-}
-else{
-      $('#btnHide').show();
-      $('#btnShow').hide();
-
-let vesselIdsForTree = '0';
-
-if (this.targetLoc === 'Vessel') {
-  vesselIdsForTree = String(environment.vesselId);
-} else if (this.VesselId) {
-  vesselIdsForTree = Array.isArray(this.VesselId)
-    ? this.VesselId.join(',')
-    : String(this.VesselId);
-} else {
-  const ids = this.getSearchVesselIds();
-  if (ids.length > 0) vesselIdsForTree = ids.join(',');
-}
-
-const ids = vesselIdsForTree.split(',').map(Number);
-
-this.pmsHierarchyService.getTemplateTreeBySP(ids)
-        .subscribe({
-          next: (data: TemplateTree[]) => {
+          next: (res: any) => {
+            const data: TemplateTree[] = Array.isArray(res) ? res : (res?.data || []);
             if (data.length > 0) {
-              this.firstGroupId = data[0]["groupId"];
               this.activeMaker = data[0]["groupId"];
-
               this.searchForm.controls.type.setValue('group');
               this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
-
               this.dataSourceTree = this.transformData(data);
-              
+
               if (this.targetLoc == 'Vessel') {
                 this.VesselId = environment.vesselId;
                 this.searchForm.controls.vesselId.setValue(environment.vesselId);
-                // this.searchForm.controls.vesselId.disable(); 
-
-                if (this.vessels.length > 0) {
-                  this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-                  const merge1 = this.selectedVessel.flat(1);
-                  this.selectedVessel = merge1;
+                if (this.vessels && this.vessels.length > 0) {
+                  this.selectedVessel = this.vessels.filter(x => x.vesselId == this.VesselId);
                 }
-
                 this.isMultiSelectDisable = true;
-              }
-              else {
+              } else {
                 this.filteredVessels(localStorage.getItem('searchFleet'));
               }
-
-              this.loader.stop();
-            }
-            else {
-              this.loader.stop();
+            } else {
+              this.dataSourceTree = [];
             }
           },
-          error: err => {
-            this.loader.stop();
+          error: (err) => {
+            console.error(err);
+            this.dataSourceTree = [];
           }
         });
-    }
-   }
-  }
-  
-transformData(data: TemplateTree[]): TreeNode[] {
-  if (!data || !Array.isArray(data)) {
-    return [];
-  }
+    } else {
+      if (this.targetLoc == 'Vessel' && (this.VesselId == 192 || this.VesselId == 159 || this.VesselId == 167)) {
+        this.treeSub = this.pmsHierarchyService.getTreeData()
+          .pipe(finalize(() => this.loader.stop()))
+          .subscribe({
+            next: (res: any) => {
+              const data: TemplateTree[] = Array.isArray(res) ? res : (res?.data || []);
+              if (data.length > 0) {
+                this.activeMaker = data[0]["groupId"];
+                this.searchForm.controls.type.setValue('group');
+                this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+                this.dataSourceTree = this.transformData(data);
 
-  return data.map(node => {
-    // Pehle children ko recursively transform karein (Multi-level N-depth tak apne aap jayega)
-    let childNodes: TreeNode[] = [];
+                if (this.targetLoc == 'Vessel') {
+                  this.VesselId = environment.vesselId;
+                  this.searchForm.controls.vesselId.setValue(environment.vesselId);
+                  if (this.vessels && this.vessels.length > 0) {
+                    this.selectedVessel = this.vessels.filter(x => x.vesselId == this.VesselId);
+                  }
+                  this.isMultiSelectDisable = true;
+                } else {
+                  this.filteredVessels(localStorage.getItem('searchFleet'));
+                }
+              } else {
+                this.dataSourceTree = [];
+              }
+            },
+            error: (err) => {
+              console.error(err);
+              this.dataSourceTree = [];
+            }
+          });
+      } else {
+        $('#btnHide').show();
+        $('#btnShow').hide();
 
-    if (node.subGroup) {
-      if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
-        childNodes = this.transformData(Object.values(node.subGroup));
-      } else if (Array.isArray(node.subGroup) && node.subGroup.length > 0) {
-        childNodes = this.transformData(node.subGroup);
+        let vesselIdsForTree = '0';
+
+        if (this.targetLoc === 'Vessel') {
+          vesselIdsForTree = String(environment.vesselId);
+        } else if (this.VesselId) {
+          vesselIdsForTree = Array.isArray(this.VesselId)
+            ? this.VesselId.join(',')
+            : String(this.VesselId);
+        } else {
+          const ids = this.getSearchVesselIds();
+          if (ids.length > 0) {
+            vesselIdsForTree = ids.join(',');
+          }
+        }
+
+        this.treeSub = this.pmsHierarchyService.getTemplateTreeBySPCentral(vesselIdsForTree)
+          .pipe(finalize(() => this.loader.stop()))
+          .subscribe({
+            next: (res: any) => {
+              const data: TemplateTree[] = Array.isArray(res) ? res : (res?.data || []);
+              if (data.length > 0) {
+                this.firstGroupId = data[0]["groupId"];
+                this.activeMaker = data[0]["groupId"];
+
+                this.searchForm.controls.type.setValue('group');
+                this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+
+                this.dataSourceTree = this.transformData(data);
+
+                if (this.targetLoc == 'Vessel') {
+                  this.VesselId = environment.vesselId;
+                  this.searchForm.controls.vesselId.setValue(environment.vesselId);
+
+                  if (this.vessels && this.vessels.length > 0) {
+                    this.selectedVessel = this.vessels.filter(x => x.vesselId == this.VesselId);
+                  }
+
+                  this.isMultiSelectDisable = true;
+                } else {
+                  this.filteredVessels(localStorage.getItem('searchFleet'));
+                }
+              } else {
+                this.dataSourceTree = [];
+              }
+            },
+            error: (err) => {
+              console.error(err);
+              this.dataSourceTree = [];
+            }
+          });
       }
     }
+  }
 
-    const treeNode: TreeNode = {
-      label: node.groupName,
-      data: {
-        groupId: node.groupId,
-        type: node.type,
-        groupType: (node as any).groupType, // Optional: 'Group' | 'SubGroup' | 'Component' | 'SubComponent'
-        groupName: node.groupName,
-        subGroup: node.subGroup || [],
-      },
-      children: childNodes // Hamesha array rahega (empty [] ya filled)
-    };
+  transformData(data: TemplateTree[]): TreeNode[] {
+    if (!data || !Array.isArray(data)) {
+      return [];
+    }
 
-    return treeNode;
-  });
-}
+    return data.map(node => {
+      let childNodes: TreeNode[] = [];
 
+      if (node.subGroup) {
+        if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
+          childNodes = this.transformData(Object.values(node.subGroup));
+        } else if (Array.isArray(node.subGroup) && node.subGroup.length > 0) {
+          childNodes = this.transformData(node.subGroup);
+        }
+      }
 
- loadMakers() {
+      const treeNode: TreeNode = {
+        label: node.groupName,
+        data: {
+          groupId: node.groupId,
+          type: node.type,
+          groupType: (node as any).groupType,
+          groupName: node.groupName,
+          subGroup: node.subGroup || [],
+        },
+        children: childNodes
+      };
+
+      return treeNode;
+    });
+  }
+
+  loadMakers() {
     this.typemasterService.getMakers(0)
       .subscribe((response) => {
         if (response.status) {
@@ -542,8 +555,9 @@ transformData(data: TemplateTree[]): TreeNode[] {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   clearSearchMaker() {
     this.sfm.keyword.setValue('');
     this.searchMaker();
@@ -556,32 +570,30 @@ transformData(data: TemplateTree[]): TreeNode[] {
         .subscribe((response) => {
           if (response.status) {
             this.makers = response.data;
-          }
-          else {
+          } else {
             this.makers = [];
           }
         },
           (error) => {
             console.log(error);
-          })
-    }
-    else {
+          });
+    } else {
       this.typemasterService.getMakersBySearch(0, this.Text)
         .subscribe((response) => {
           if (response.status) {
             this.makers = response.data;
-          }
-          else {
+          } else {
             this.makers = [];
           }
         },
           (error) => {
             console.log(error);
-          })
+          });
     }
   }
+
   ViewByChange(type) {
-     this.SearchReset();
+    this.SearchReset();
     if (type == 'Maker') {
       this.loadMakers();
       this.ShiPmsId = 0;
@@ -595,8 +607,8 @@ transformData(data: TemplateTree[]): TreeNode[] {
       this.loadShipComponentList(1, 'component');
       this.FetchComponentData(null);
     }
-
   }
+
   loadDataByMaker(id) {
     this.componentName = '';
     this.componentType = '';
@@ -617,16 +629,7 @@ transformData(data: TemplateTree[]): TreeNode[] {
     this.activeMaker = id;
     this.sfm.pageNumber.setValue(this.currentPageMaker);
     this.sfm.pageSize.setValue(this.makerpageSize);
-    // if (this.targetLoc == 'Vessel') {
-    //   this.VesselId = environment.vesselId;
-    //   this.sfm.vesselId.setValue(environment.vesselId);
-    // }
-    // else if (this.VesselId == undefined || this.VesselId == null) {
-    //   this.sfm.vesselId.setValue(0);
-    // }
-    // else {
-    //   this.sfm.vesselId.setValue(this.VesselId);
-    // }
+
     const searchVesselIds = this.getSearchVesselIds();
 
     if (this.targetLoc === 'Vessel') {
@@ -648,23 +651,18 @@ transformData(data: TemplateTree[]): TreeNode[] {
     this.pmsHierarchyService.GetShipPmslistByMakerCentral(this.searchForm.value)
       .subscribe(response => {
         if (response.status) {
-          // this.dataSource = new MatTableDataSource(response.data);
           this.SearchPagination = 'No';
           this.dataSource = response.data;
           this.pageTotalMaker = response.total;
-        }
-        else {
+        } else {
           this.dataSource = [];
         }
       });
   }
-  //#region  Ship Components
+
+  //#region Ship Components
   onPageChange(event: any) {
-    if (event == undefined) {
-
-    }
-    else {
-
+    if (event != undefined) {
       if (this.sfm.types.value == 'Maker') {
         this.makerpageSize = event.rows;
         this.currentPageMaker = event.page;
@@ -677,123 +675,74 @@ transformData(data: TemplateTree[]): TreeNode[] {
       }
     }
   }
-  onPageChangeSearch(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
+  onPageChangeSearch(event: any) {
+    if (event != undefined) {
       this.pageSizeS = event.rows;
       this.currentPageS = event.page;
       this.SearchSubmit();
     }
   }
 
-  
-loadShipComponentList(id, type) {
-  this.loader.start();
+  loadShipComponentList(id, type) {
+    this.loader.start();
 
-  this.pageTotal = 0;
-  this.activeMaker = id;
-  this.Type = type;
-  this.sfm.componentId.setValue(id);
-  this.sfm.type.setValue(type);
-  this.sfm.pageNumber.setValue(this.currentPage);
-  this.sfm.pageSize.setValue(this.pageSize);
+    this.pageTotal = 0;
+    this.activeMaker = id;
+    this.Type = type;
+    this.sfm.componentId.setValue(id);
+    this.sfm.type.setValue(type);
+    this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageSize.setValue(this.pageSize);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
 
-  // if (localStorage.getItem('searchVessel')) {
-  //   this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-  //   this.VesselId = localStorage.getItem('searchVessel');
-  // }
-
-  // if (localStorage.getItem('searchFleet')) {
-  //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-  //   this.FleetId = localStorage.getItem('searchFleet');
-  // }
-
-  // if (this.targetLoc == 'Vessel') {
-  //   this.VesselId = environment.vesselId;
-  //   this.sfm.vesselId.setValue(environment.vesselId);
-  // } else {
-  //   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  // }
-  // const searchVesselIds = this.getSearchVesselIds();
-
-  // if (this.targetLoc === 'Vessel') {
-  //   this.VesselId = environment.vesselId;
-  //   this.sfm.vesselId.setValue(environment.vesselId);
-  // } else if (searchVesselIds.length > 0) {
-  //   this.sfm.vesselId.setValue(searchVesselIds.join(','));
-  // } else {
-  //   this.sfm.vesselId.setValue(
-  //     this.VesselId == null ? 0 : this.VesselId
-  //   );
-  // }
-
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.excel.setValue('False');
-
- this.vesselLevelService.GetShipPmslist(this.searchForm.value)
-    .subscribe({
-      next: (response) => {
-        if (response.status) {
-          this.SearchPagination = 'No';
-          this.dataSource = response.data;
-          this.pageTotal = response.total;
-        } else {
+    this.vesselLevelService.GetShipPmslist(this.searchForm.value)
+      .subscribe({
+        next: (response) => {
+          if (response.status) {
+            this.SearchPagination = 'No';
+            this.dataSource = response.data;
+            this.pageTotal = response.total;
+          } else {
+            this.dataSource = [];
+          }
+          this.loader.stop();
+        },
+        error: (err) => {
+          console.error(err);
           this.dataSource = [];
+          this.loader.stop();
         }
-        this.loader.stop();
-      },
-      error: (err) => {
-        console.error(err);
-        this.dataSource = [];
-        this.loader.stop(); // ✅ ensures loader stops on error
-      }
-    });
+      });
 
-// this.sfm.excel.setValue('False');
-// this.vesselLevelService.getMachineryComponentsByMacId(id)
-//       .subscribe((response) => {
-//         if (response.status) {
-//           this.dataSource = response.data;
-//           this.pageTotal = response.total;
-//            this.SearchPagination = 'No';
-//           console.log(response.data)
-         
-//         } else {
-//           this.dataSource = [];
-//         }
-//       },
-//       (error) => {
-//         console.log(error);
-//       })
+    this.FetchComponentData(null);
+  }
 
-  this.FetchComponentData(null);
-}
-
-
-
-   loadVessels() {
+  loadVessels() {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
           this.vesselss = response.data;
+          this.vessels = response.data;
+          this.fullVesselList = response.data;
           this.vesselsName = response.data.vesselName;
         } else {
           this.vesselss = [];
+          this.vessels = [];
+          this.fullVesselList = [];
         }
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   filteredData() {
-
     this.VesselId = this.sfm.vesselId.value;
-
-    //this.page = 1; this.currentPage = 0;   
     this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);
   }
+
   FetchComponentData(id) {
     if (id == null) {
       this.shipComponentData = [];
@@ -809,8 +758,7 @@ loadShipComponentList(id, type) {
       this.dataJobSource = [];
       this.dataSpareSource = [];
       this.attachmentdataSource = [];
-    }
-    else {
+    } else {
       this.ShipCompId = id;
       this.ShiPmsId = id;
       this.loader.start();
@@ -829,7 +777,6 @@ loadShipComponentList(id, type) {
             this.loadCounterName(0);
             this.loadComponentJobLink(0);
             this.loadComponentSpare(0);
-            // this.loadattachment(0);
             this.loadSepData(id);
             setTimeout(() => {
               const defaultTab = document.getElementById('default-tab-link');
@@ -847,22 +794,23 @@ loadShipComponentList(id, type) {
           });
     }
   }
+
   loadSepData(id) {
     this.vesselLevelService.getSEPListByComp(id)
       .subscribe((response) => {
         if (response.status) {
           this.sepData = response.data;
           this.sepTotal = response.total;
-        }
-        else {
+        } else {
           this.sepData = [];
           this.sepTotal = 0;
         }
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   loadCounterName(status) {
     this.shipmasterService.GetCounterName(status, this.ShipCompId)
       .subscribe((response) => {
@@ -875,8 +823,9 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   loadComponentJobLink(status) {
     this.vesselLevelService.GetComponentJobLink(status, this.ShipCompId)
       .subscribe((response) => {
@@ -885,7 +834,7 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
   loadComponentSpare(status) {
@@ -896,7 +845,7 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
   loadattachment(status: number) {
@@ -906,14 +855,15 @@ loadShipComponentList(id, type) {
         this.attachmentdataSource = response.data;
       });
   }
-
   //#endregion
+
   sizePlus() {
     $('#Div2').removeClass("col-lg-9");
     $('#Div1').removeClass("col-lg-3");
     $('#Div2').addClass("col-lg-8");
     $('#Div1').addClass("col-lg-4");
   }
+
   sizeMinus() {
     $('#Div2').addClass("col-lg-9");
     $('#Div1').addClass("col-lg-3");
@@ -921,14 +871,14 @@ loadShipComponentList(id, type) {
     $('#Div1').removeClass("col-lg-4");
   }
 
-  //#region Vessel  Multi Select Dropdown
-
+  //#region Vessel Multi Select Dropdown
   onvesselSelect(event: any) {
     let isSelect = event.vesselId;
     if (isSelect) {
       this.selectVessel.push(event.vesselId);
     }
   }
+
   onVesseSelectAll(event: any) {
     if (event)
       this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
@@ -937,25 +887,23 @@ loadShipComponentList(id, type) {
   onVesselDeSelect(event: any) {
     let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
     if (rindex != -1) {
-      this.selectVessel.splice(rindex, 1)
+      this.selectVessel.splice(rindex, 1);
     }
   }
+
   onVesselDeSelectAll(event: any) {
     this.selectVessel.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
   //#endregion
 
-  //#region  Component Category Multiselect Dropdown
-
+  //#region Component Category Multiselect Dropdown
   onComponentCategorySelect(event: any) {
     let isSelect = event.categoryId;
     if (isSelect) {
-
       this.selectComponentCategory.push(event.categoryId);
-
     }
   }
+
   onComponentCategorySelectAll(event: any) {
     if (event)
       this.selectComponentCategory = event.map((x: { categoryId: any; }) => x.categoryId);
@@ -964,28 +912,22 @@ loadShipComponentList(id, type) {
   onComponentCategoryDeSelect(event: any) {
     let rindex = this.selectComponentCategory.findIndex(categoryId => categoryId == event.categoryId);
     if (rindex != -1) {
-      this.selectComponentCategory.splice(rindex, 1)
+      this.selectComponentCategory.splice(rindex, 1);
     }
   }
+
   onComponentCategoryDeSelectAll(event: any) {
     this.selectComponentCategory.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
-
-
   //#endregion
 
-  //#region  Component Type Multiselect Dropdown
-
+  //#region Component Type Multiselect Dropdown
   onComponentTypeSelect(event: any) {
     let isSelect = event.componentTypeId;
     if (isSelect) {
-
       this.selectComponentType.push(event.componentTypeId);
-
     }
   }
-
 
   onComponentTypeSelectAll(event: any) {
     if (event)
@@ -995,22 +937,20 @@ loadShipComponentList(id, type) {
   onComponentTypeDeSelect(event: any) {
     let rindex = this.selectComponentType.findIndex(componentTypeId => componentTypeId == event.componentTypeId);
     if (rindex != -1) {
-      this.selectComponentType.splice(rindex, 1)
+      this.selectComponentType.splice(rindex, 1);
     }
   }
+
   onComponentTypeDeSelectAll(event: any) {
     this.selectComponentType.length = 0;
   }
   //#endregion
 
-  //#region  Component Multiselect Dropdown
-
+  //#region Component Multiselect Dropdown
   onComponentSelect(event: any) {
     let isSelect = event.macComponentId;
     if (isSelect) {
-
       this.selectComponent.push(event.macComponentId);
-
     }
   }
 
@@ -1022,17 +962,18 @@ loadShipComponentList(id, type) {
   onComponentDeSelect(event: any) {
     let rindex = this.selectComponent.findIndex(macComponentId => macComponentId == event.macComponentId);
     if (rindex != -1) {
-      this.selectComponent.splice(rindex, 1)
+      this.selectComponent.splice(rindex, 1);
     }
   }
+
   onComponentDeSelectAll(event: any) {
     this.selectComponent.length = 0;
   }
   //#endregion
+
   SideNavLoad() {
     if (this.checkFlag == false) {
       this.checkFlag = true;
-
       this.sfm.keyword.setValue('');
       this.loadComponents();
       this.loadComponentType();
@@ -1042,6 +983,7 @@ loadShipComponentList(id, type) {
       this.loadMakers();
     }
   }
+
   loadCateogry() {
     this.typemasterService.GetcategoryList(0)
       .subscribe((response) => {
@@ -1053,8 +995,9 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   loadComponents() {
     this.machineryService.getComponentsMachineriess(0)
       .subscribe((response) => {
@@ -1066,15 +1009,15 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
+
   ComponentName() {
     this.loadComponents();
     this.ComponentTypeToggle = false;
     this.ComponentNameToggle = true;
-    // this.selectComponent = [];
-
   }
+
   ComponentType() {
     this.loadComponents();
     this.ComponentNameToggle = false;
@@ -1085,68 +1028,27 @@ loadShipComponentList(id, type) {
     this.isSearch = true;
     this.activeNode = null;
     this.activeMaker = null;
-    if (this.isSearch = true) {
+    if (this.isSearch) {
       this.ssfm.pageNumber.setValue(this.currentPageS);
       this.ssfm.pageSize.setValue(this.pageSizeS);
       this.ssfm.vessel.setValue(this.selectVessel.join(','));
       this.ssfm.component.setValue(this.selectComponent.join(','));
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
-      
-      // if (localStorage.getItem('searchVessel')) {
-      //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
-      //   this.VesselId = localStorage.getItem('searchVessel');
-      // }
-      // // if (environment.location == 'Vessel') {
-      // //   this.VesselId = environment.vesselId;
-      // //   this.ssfm.vesselId.setValue(environment.vesselId)
-      // // }
-
-      // if (localStorage.getItem('searchFleet')) {
-      //   this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      //   this.FleetId = localStorage.getItem('searchFleet');
-      // }
-      // this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      // this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-
-      // if (this.ssfm.makerId.value > 0) {
-      //   this.activeMaker = this.ssfm.makerId.value;
-      // }
-      // const searchVesselIds = this.getSearchVesselIds();
-
-      // if (this.targetLoc === 'Vessel') {
-      //   this.ssfm.vessel.setValue(String(environment.vesselId));
-      //   this.ssfm.vesselId.setValue(environment.vesselId);
-      // } else if (searchVesselIds.length > 0) {
-      //   this.ssfm.vessel.setValue(searchVesselIds.join(','));
-      //   this.ssfm.vesselId.setValue(0);
-      // } else {
-      //   this.ssfm.vessel.setValue(this.selectVessel.join(','));
-      //   this.ssfm.vesselId.setValue(
-      //     this.VesselId == null ? 0 : this.VesselId
-      //   );
-      // }
-     this.ssfm.vesselId.setValue(this.VesselId);
+      this.ssfm.vesselId.setValue(this.VesselId);
 
       this.vesselLevelService.ComponentSearch(this.OverviewSearchForm.getRawValue())
         .subscribe((response) => {
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
           this.pageTotal = response.total;
-
-
-        })
+        });
     }
   }
 
-
-
-
   CrearHierarchy() {
-
     this.activeNode = null;
     $('.treeDataClear').val('');
-    // this.loadTemplateTree('Default');
     this.loadShipComponentList(1, 'component');
   }
 
@@ -1176,7 +1078,6 @@ loadShipComponentList(id, type) {
     this.loadShipComponentList(1, 'component');
   }
 
-
   loadPriority() {
     this.typemasterService.getPriorityList(0)
       .subscribe((response) => {
@@ -1188,7 +1089,7 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
   loadComponentType() {
@@ -1202,13 +1103,10 @@ loadShipComponentList(id, type) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
-
-  //#region  Multi Select group dropdown
-
-
+  //#region Multi Select group dropdown
   onGroupSelect(event: any) {
     let isSelect = event.jobGroupId;
     if (isSelect) {
@@ -1224,28 +1122,25 @@ loadShipComponentList(id, type) {
   onGroupDeSelect(event: any) {
     let rindex = this.selectGroup.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
     if (rindex != -1) {
-      this.selectGroup.splice(rindex, 1)
+      this.selectGroup.splice(rindex, 1);
     }
   }
+
   onGroupDeSelectAll(event: any) {
     this.selectGroup.length = 0;
   }
-
   //#endregion
+
   getDue(nextScheduleDate, estScheduleDate, freq, alternateFreq) {
     if (freq <= 0) {
       return estScheduleDate;
-    }
-    else if (alternateFreq <= 0) {
+    } else if (alternateFreq <= 0) {
       return nextScheduleDate;
-    }
-    else if (freq <= 0 && alternateFreq <= 0) {
+    } else if (freq <= 0 && alternateFreq <= 0) {
       return null;
-    }
-    else if (nextScheduleDate != '1970-01-01T00:00:00' && nextScheduleDate != null && estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00' && (nextScheduleDate < estScheduleDate)) {
+    } else if (nextScheduleDate != '1970-01-01T00:00:00' && nextScheduleDate != null && estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00' && (nextScheduleDate < estScheduleDate)) {
       return nextScheduleDate;
-    }
-    else if ((nextScheduleDate == '1970-01-01T00:00:00' || nextScheduleDate == null) && (estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00'))
+    } else if ((nextScheduleDate == '1970-01-01T00:00:00' || nextScheduleDate == null) && (estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00'))
       return estScheduleDate;
     else if ((estScheduleDate == '1970-01-01T00:00:00' || estScheduleDate == null) && (nextScheduleDate != null && nextScheduleDate != '1970-01-01T00:00:00'))
       return nextScheduleDate;
@@ -1260,20 +1155,22 @@ loadShipComponentList(id, type) {
         this.attachmentdataSource = response.data;
       });
   }
+
   openModal(id) {
     this.getWorkOrder(id);
     this.displayWorkOrderModal = true;
   }
+
   closeOpenModal() {
     this.displayWorkOrderModal = false;
   }
+
   getWorkOrder(id) {
     this.shipmasterService.getWorkOrder(id)
       .subscribe((response) => {
         if (response.status) {
           this.workOrderDetails = response.data;
-        }
-        else {
+        } else {
           this.workOrderDetails = [];
         }
       });
@@ -1285,16 +1182,16 @@ loadShipComponentList(id, type) {
     this.shipmasterService.GetWorkOrderSpares(0, id)
       .subscribe(response => {
         this.workSparesdataSource = response.data;
-      })
+      });
   }
 
-openMaintenance(id: any) {
+  openMaintenance(id: any) {
     const dialogRef = this.dialog.open(MaintenanceDetailsComponent, {
-      header: ' ', 
-      showHeader: true, 
+      header: ' ',
+      showHeader: true,
       closable: false,
-      width: '95%', 
-      styleClass: 'outside-scroll-dialog', 
+      width: '95%',
+      styleClass: 'outside-scroll-dialog',
       contentStyle: { "overflow": "visible", "padding": "1rem" },
       dismissableMask: true,
       baseZIndex: 10000,
@@ -1309,6 +1206,7 @@ openMaintenance(id: any) {
   closeMaintenance() {
     $("#openMaintenance").modal('hide');
   }
+
   loadComponentJobLinkById(ShipComponentJobLinkId) {
     this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)
       .subscribe((response) => {
@@ -1318,18 +1216,13 @@ openMaintenance(id: any) {
           this.CriticalToggle = response.data.isCritical;
 
           this.SafetyProcedureData = response.data?.safetyProcedure?.replace(/\//g, ' ').split('*');
-          
           this.OperationalProcedureData = response.data?.operationalProcedure?.replace(/\//g, ' ').split('*');
-
           this.ProcedureReferenceData = response.data?.procedureReference?.replace(/\//g, ' ').split('*');
-
           this.DocumentReferenceData = response.data?.scheduleReference?.replace(/\//g, ' ').split('*');
-
-        }
-        else {
+        } else {
           this.MaintenanceForecast = null;
         }
-      })
+      });
   }
 
   loadReference() {
@@ -1343,7 +1236,7 @@ openMaintenance(id: any) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
   loadProcedure() {
@@ -1357,38 +1250,21 @@ openMaintenance(id: any) {
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
-
-  // search filter logic start
   filterLeafNode(node: ExampleGroupFlatNode): boolean {
     if (!this.searchString) {
-      return false
+      return false;
     }
     return node.groupName.toLowerCase()
-      .indexOf(this.searchString?.toLowerCase()) === -1
-
+      .indexOf(this.searchString?.toLowerCase()) === -1;
   }
 
-  // filteredVessels(id) {
-
-    // this.VesselId = localStorage.getItem('searchVessel');
-    // var vesselList = localStorage.getItem('vesselList');
-
-    // if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
-    //   this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
-    // }
-
-    // if (localStorage.getItem('searchVessel')) {
-    //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-    //   const merge1 = this.selectedVessel.flat(1);
-    //   this.selectedVessel = merge1;
-    
-     filteredVessels(id: any) {
+  filteredVessels(id: any) {
     const vesselList = localStorage.getItem('vesselList');
 
-    if (vesselList && this.fullVesselList) {
+    if (vesselList && this.fullVesselList && this.fullVesselList.length > 0) {
       const allowedIds = vesselList.split(',').map(Number);
 
       this.vessels = this.fullVesselList.filter(x =>
@@ -1399,38 +1275,32 @@ openMaintenance(id: any) {
     const searchVesselIds = this.getSearchVesselIds();
 
     if (searchVesselIds.length > 0) {
-      this.selectedVessel = this.vessels.filter(x =>
+      this.selectedVessel = (this.vessels || []).filter(x =>
         searchVesselIds.includes(Number(x.vesselId))
-    );
+      );
 
       this.searchForm.controls.vesselId.patchValue(searchVesselIds);
       this.isMultiSelectDisable = true;
-
-    }
-    else {
-       this.selectedVessel = [];
-      // this.VesselId = null;
+    } else {
+      this.selectedVessel = [];
       this.isMultiSelectDisable = false;
     }
 
     this.page = 1;
-     this.currentPage = 0;
-
+    this.currentPage = 0;
   }
 
-  //#region  Excel
-
+  //#region Excel
   generateExcel() {
     this.sfm.pageNumber.setValue(this.currentPage);
     this.sfm.pageSize.setValue(this.pageSize);
     if (this.VesselId == undefined || this.VesselId == null) {
       this.sfm.vesselId.setValue(0);
-    }
-    else {
+    } else {
       this.sfm.vesselId.setValue(this.VesselId);
     }
     this.sfm.excel.setValue('True');
-     this.vesselLevelService.getMachineryComponentsByMacId(this.activeMaker)
+    this.vesselLevelService.getMachineryComponentsByMacId(this.activeMaker)
       .subscribe(response => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -1438,16 +1308,13 @@ openMaintenance(id: any) {
           this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
       });
   }
+
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-
       VesselName: item.vesselName, Component: item.shipComponentName, Code: item.shipComponentCode, Priority: item.priorityName,
       Type: item.componentType, Maker: item.makerName, ModelNo: item.modelNo, StorageLocation: item.storeLocationPosition,
       WorkingLocation: item.workLocationPosition,
-
-    }))
-
-
+    }));
 
     data.forEach((item) => {
       delete item.shipComponentId, delete item.vesselId, delete item.componentId, delete item.componentTypeId, delete item.componentName, delete item.priorityId,
@@ -1460,57 +1327,44 @@ openMaintenance(id: any) {
         delete item.drawingNo, delete item.serialNo, delete item.partNo, delete item.imoNo, delete item.warranty, delete item.runningAverage,
         delete item.lifeTimeHrs, delete item.installationDate, delete item.workLocationId, delete item.storeLocation,
         delete item.status, delete item.departmentName, delete item.accountCode,
-        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-    })
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy;
+    });
     this.exportExcelService.exportAsExcelFile(data, 'PMS Overview', 'PMS Overview');
   }
-
   //#endregion
 
   GenerateExceldata(exceltype: any) {
     if (exceltype == 'OverDue') {
       this.shipmasterService.rptOverDue()
         .subscribe(response => {
-
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
             this.exportOverDue(JSON.parse(JSON.stringify(response.data)));
         });
-    }
-    else {
+    } else {
       if (this.VesselId == null || this.VesselId == 0) {
-        this.swal.error("Select Vessel")
-      }
-      else {
+        this.swal.error("Select Vessel");
+      } else {
         if (exceltype == 'critical') {
           this.loader.start();
           this.shipmasterService.GetCrticalSpare(this.VesselId, exceltype)
             .subscribe(response => {
-
               let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYYYhhmmss").toString();
-
-               saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
-
+              saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
               this.loader.stop();
             });
-        }
-       else if (exceltype == 'owner') {
+        } else if (exceltype == 'owner') {
           this.loader.start();
-          this.shipmasterService.GetCrticalSpare(this.VesselId,exceltype)
+          this.shipmasterService.GetCrticalSpare(this.VesselId, exceltype)
             .subscribe(response => {
-
               let filename = "OwnerEssentialSpares" + this.vesselName + '_' + moment(new Date()).format("DDMMYYYYhhmmss").toString();
-
-               saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
-
+              saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
               this.loader.stop();
             });
-        }
-        else {
+        } else {
           this.shipmasterService.Getexceldata(this.VesselId, exceltype)
             .subscribe(response => {
-
               if (response.data.length == 0)
                 this.swal.info('No data to Export');
               else
@@ -1521,9 +1375,8 @@ openMaintenance(id: any) {
     }
   }
 
-
   exportAsXLSXData(data: any[], exceltype, seletedvesselidexcel): void {
-    var vesselSelected = this.vessels.filter(x => x.vesselId == seletedvesselidexcel)[0].vesselName;
+    var vesselSelected = this.vessels.filter(x => x.vesselId == seletedvesselidexcel)[0]?.vesselName || '';
     data = data.map(item => ({
       Equipment: item.shipComponentName, Spare: item.inventoryName, Unit: "pcs", Priority: item.priorityName, MinReorderlevel: item.minimumLevel, ROB: item.rob, remarks: item.remarks
     }));
@@ -1542,31 +1395,31 @@ openMaintenance(id: any) {
   exportOverDue(data: any[]): void {
     data.forEach((item) => {
       if (item.counterUpdateDate != null && item.counterUpdateDate != undefined)
-        item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY")
+        item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
       if (item.syncFromVessel != null && item.syncFromVessel != undefined)
-        item.syncFromVessel = moment(new Date(item.syncFromVessel)).format("DD-MMM-YYYY")
+        item.syncFromVessel = moment(new Date(item.syncFromVessel)).format("DD-MMM-YYYY");
 
-      delete item.vesselId, delete item.id
-    })
+      delete item.vesselId, delete item.id;
+    });
     this.exportExcelService.exportAsExcelFile(data, "OverDueReport", 'Overdue Report');
   }
-formatRemarks(remarks: string): string {
-  if (!remarks) return '';
-  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
-}
-getMaintenanceHistory(id){
 
-  this.maintenanceHistoryData = [];
-this.shipmasterService.GetjobsHistoryByJFId(id)
+  formatRemarks(remarks: string): string {
+    if (!remarks) return '';
+    return remarks.replace(/\/\*-\s*/g, '/*-<br>');
+  }
+
+  getMaintenanceHistory(id) {
+    this.maintenanceHistoryData = [];
+    this.shipmasterService.GetjobsHistoryByJFId(id)
       .subscribe((response) => {
-        if(response.status){
-        this.maintenanceHistoryData = response.data;
-}
-else{
-  this.maintenanceHistoryData = [];
-}
+        if (response.status) {
+          this.maintenanceHistoryData = response.data;
+        } else {
+          this.maintenanceHistoryData = [];
+        }
       });
-}
+  }
 
   onChange(value: string) {
     if (this.selectedOption === value) {
@@ -1592,7 +1445,6 @@ else{
 
     this.shipmasterService.copyShipComponents(vesselIds, this.selectedOption)
       .subscribe((data: Blob) => {
-
         const blob = new Blob([data], {
           type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         });
@@ -1635,71 +1487,70 @@ else{
     this.loadActiveVessels();
   }
 
-    loadActiveVessels() {
+  loadActiveVessels() {
     this.shipmasterService.getActiveVesselsWithComponentsandWithoutComponents(0)
       .subscribe((response) => {
         if (response.status) {
-         const vessels = response.data.filter(v => v.vesselId !== this.VesselId);
-         this.fromVessels = vessels.filter(v => v.hasComponents);
-         this.toVessels   = vessels.filter(v => v.hasComponents);
-      } else {
-        this.fromVessels = [];
-        this.toVessels = [];
-      }
+          const vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+          this.fromVessels = vessels.filter(v => v.hasComponents);
+          this.toVessels = vessels.filter(v => v.hasComponents);
+        } else {
+          this.fromVessels = [];
+          this.toVessels = [];
+        }
       },
         (error) => {
           console.log(error);
-        })
+        });
   }
 
-copyCounterComponents(){
- this.loader.start();
+  copyCounterComponents() {
+    this.loader.start();
 
-  const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
-  const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
-  const copyOption = this.copyCounterComponentForm.controls.copyOption.value;
-  const serial = this.copyCounterComponentForm.controls.serial.value;
-  const drawing = this.copyCounterComponentForm.controls.drawing.value;
-  if (!fromVessel || fromVessel <= 0) {
-    this.loader.stop();
-    this.swal.error("Please select From Vessel.");
-    return;
-  }
+    const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
+    const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
+    const copyOption = this.copyCounterComponentForm.controls.copyOption.value;
+    const serial = this.copyCounterComponentForm.controls.serial.value;
+    const drawing = this.copyCounterComponentForm.controls.drawing.value;
+    if (!fromVessel || fromVessel <= 0) {
+      this.loader.stop();
+      this.swal.error("Please select From Vessel.");
+      return;
+    }
 
-  if (!toVessel || toVessel <= 0) {
-    this.loader.stop();
-    this.swal.error("Please select target Vessel.");
-    return;
-  }
+    if (!toVessel || toVessel <= 0) {
+      this.loader.stop();
+      this.swal.error("Please select target Vessel.");
+      return;
+    }
 
-  if (toVessel== fromVessel) {
-    this.loader.stop();
-    this.swal.error("Please select different target Vessel.");
-    return;
-  }
-     this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption, serial, drawing)
+    if (toVessel == fromVessel) {
+      this.loader.stop();
+      this.swal.error("Please select different target Vessel.");
+      return;
+    }
+
+    this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption, serial, drawing)
       .subscribe({
         next: (result) => {
-          this.loader.stop(); 
+          this.loader.stop();
           if (result.status) {
             this.swal.success("Data copied successfully");
             this.copyCounterComponentForm.reset();
             this.fromVessels = [];
             this.toVessels = [];
             $("#copyCounterDataModal").modal('hide');
-            // this.loaddata(0);
           } else {
             this.swal.error(result.message || "Copy failed");
           }
         },
         error: (err) => {
-          this.loader.stop(); 
+          this.loader.stop();
           console.error("CopyComponents error:", err);
           this.swal.error("An error occurred while copying components.");
         }
       });
-}
-
+  }
 
   closeCopyDataModal() {
     this.copyCounterComponentForm.reset();
@@ -1709,36 +1560,33 @@ copyCounterComponents(){
   }
 
   search($event: any) {
-   const vesselId = this.searchForm.controls.vesselId.value;
+    const vesselId = this.searchForm.controls.vesselId.value;
 
-   if (!vesselId) { return; }
+    if (!vesselId) { return; }
 
     this.shipmasterService.loadCMSIddata(vesselId, $event.query).subscribe(
-    (response) => {
-      this.selected = response; 
+      (response) => {
+        this.selected = response;
+      }
+    );
+  }
+
+  getSearchVesselIds(): number[] {
+    const stored = localStorage.getItem('searchVessel');
+
+    if (!stored) {
+      return [];
     }
-  );
-}
 
-getSearchVesselIds(): number[] {
-  const stored = localStorage.getItem('searchVessel');
+    try {
+      const parsed = JSON.parse(stored);
+      const ids = Array.isArray(parsed) ? parsed : [parsed];
 
-  if (!stored) {
-    return [];
+      return ids.map(Number).filter(id => Number.isFinite(id) && id > 0);
+    } catch {
+      return stored.split(',')
+        .map(id => Number(id.trim()))
+        .filter(id => Number.isFinite(id) && id > 0);
+    }
   }
-
-  try {
-    const parsed = JSON.parse(stored);
-    const ids = Array.isArray(parsed) ? parsed : [parsed];
-
-    return ids.map(Number).filter(id => Number.isFinite(id) && id > 0);
-  } catch {
-    return stored.split(',')
-      .map(id => Number(id.trim()))
-      .filter(id => Number.isFinite(id) && id > 0);
-  }
-}
-
-
-
 }
