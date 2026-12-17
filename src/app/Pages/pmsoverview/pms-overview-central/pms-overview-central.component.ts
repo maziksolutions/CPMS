@@ -448,7 +448,7 @@ if (this.targetLoc === 'Vessel') {
 } else if (this.VesselId) {
   vesselIdsForTree = Array.isArray(this.VesselId)
     ? this.VesselId.join(',')
-    : String(this.VesselId);
+    : String(this.VesselId); 
 } else {
   const ids = this.getSearchVesselIds();
   if (ids.length > 0) vesselIdsForTree = ids.join(',');
