@@ -28,7 +28,7 @@ declare let Swal: any, $: any;
   providers: [DialogService]
 })
 export class ShipComponentListComponent extends PaginatedListBase implements OnInit {
-  selectedId: any = '0';      // use the same default your first call uses
+  selectedId: any = '0'; lastTreeVesselId: any = null
   selectedType: any = 'component';
 
 
@@ -200,55 +200,66 @@ private sideFilterValues() {
 }
 
   loadShipComponents(status: number, componentId, type) {
-    this.selection = [];
-    if (this.VesselId == 0 || this.VesselId == null) {
-      this.swal.info('Please select Vessel.');
-      return;
-    }
-    // if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
-    //   this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
-    //   this.pageNumber = this.sfm.pageNumber.value;
-    //   this.rows = this.sfm.pageSize.value;
-    //   this.Id = '0'
-    // }
-    // else {
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    // }
-    this.sfm.excel.setValue('False');
-    this.sfm.componentId.setValue(componentId);
-    this.sfm.type.setValue(type);
-    localStorage.setItem(
-      'searchCompany',
-      JSON.stringify(this.searchForm.value),
-    );
-
-    const payload = this.isSearch
-      ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
-      : this.searchForm.value;
-
-    const request$ = this.isSearch
-      ? this.vesselLevelService.ShipComponentSearch(payload)
-      : this.vesselLevelService.GetShipComponent(this.searchForm.value);
-
-    this.loader.start();
-    request$.pipe(finalize(() => this.loader.stop())).subscribe({
-      next: (response) => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-
-        if (response.total == 0) {
-          // this.first = -1;
-          this.first = 0; //This Is For Normalization Pagination Gurmani
-        }
-      },
-      error: () => {
-        this.dataSource = [];
-        this.PageTotal = 0;
-      },
-    });
+  this.selection = [];
+  if (this.VesselId == 0 || this.VesselId == null) {
+    this.swal.info('Please select Vessel.');
+    return;
   }
+
+  this.sfm.pageNumber.setValue(this.pageNumber);
+  this.sfm.pageSize.setValue(this.rows);
+  this.sfm.excel.setValue('False');
+  this.sfm.componentId.setValue(componentId);
+  this.sfm.type.setValue(type);
+  localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
+
+  const payload = this.isSearch
+    ? { ...this.searchForm.value, ...this.searchFormMain.getRawValue() }
+    : this.searchForm.value;
+
+  const request$ = this.isSearch
+    ? this.vesselLevelService.ShipComponentSearch(payload)
+    : this.vesselLevelService.GetShipComponent(this.searchForm.value);
+
+  // Tree: sirf tab load karo jab vessel badla ho
+  if (this.lastTreeVesselId !== this.VesselId) {
+    this.lastTreeVesselId = this.VesselId;
+
+    this.pmsHierarchyService.getTemplateTreeBySP(this.VesselId)
+      .subscribe({
+        next: (data: TemplateTree[]) => {
+          if (data && data.length > 0) {
+            this.firstGroupId = data[0]["groupId"];
+            this.dataSourceTree = this.transformData(data);
+          } else {
+            this.dataSourceTree = [];
+          }
+        },
+        error: (err) => {
+          console.log(err);
+          this.dataSourceTree = [];
+        },
+      });
+  }
+
+  // Components load
+  this.loader.start();
+  request$.pipe(finalize(() => this.loader.stop())).subscribe({
+    next: (response) => {
+      this.flag = status;
+      this.dataSource = response.data;
+      this.PageTotal = response.total;
+
+      if (response.total == 0) {
+        this.first = 0; // Normalization Pagination Gurmani
+      }
+    },
+    error: () => {
+      this.dataSource = [];
+      this.PageTotal = 0;
+    },
+  });
+}
 
   routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
@@ -472,6 +483,7 @@ private sideFilterValues() {
     // this.loadTemplateTree('Default');
     this.loadShipComponents(0,0,'component');
   }
+  
  loadTemplateTree(type) {
  this.loader.start();
     if (type == 'NoCode') {
@@ -513,7 +525,7 @@ else{
       $('#btnHide').show();
       $('#btnShow').hide();
       //this.pmsHierarchyService.getTemplateTreeNew()
-        this.pmsHierarchyService.getTemplateTreeBySPCentral(this.VesselId)
+        this.pmsHierarchyService.getTemplateTreeBySP(this.VesselId)
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {
@@ -539,6 +551,7 @@ else{
     }
    }
   }
+
 transformData(data: TemplateTree[]): TreeNode[] {
   if (!data || !Array.isArray(data)) {
     return [];

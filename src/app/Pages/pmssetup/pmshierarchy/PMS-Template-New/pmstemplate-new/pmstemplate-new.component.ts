@@ -23,7 +23,7 @@ declare let Swal,$: any;
 export class PMSTemplateNewComponent implements OnInit{
 shipTypes: any; TemplateId:any;
 pmsTemplateForm: FormGroup; searchForm: FormGroup;
-rows: number = 200;selection:any[];pageNumber: number = 0;
+rows: number = 200;selection:any[];pageNumber: number = 0; isSaving = false;
 flag;dataSource:any[];PageTotal: number=0;page: number = 1;
 
 
@@ -42,7 +42,7 @@ const userSession = localStorage.getItem(Keys.token);
 
  this.pmsTemplateForm = this.fb.group({
         templateId: [0],
-        shipId: [''],
+        shipId: ['', [Validators.required]],
         templateCode: ['', [Validators.required]],
         templateName:['', [Validators.required]]
       });
@@ -81,6 +81,7 @@ get sfm() { return this.searchForm.controls };
           this.PageTotal = response.total;
         });
     }
+
  DeleteData() {
       var message = ""
       var title = "";
@@ -218,59 +219,107 @@ getLink(Id) {
   }
 
 onSubmit(form: any) {
+  if (this.isSaving) return;   // double call block
 
-      if (form.value.shipId === '') {
-        this.swal.info('Please select Ship Category');
-        return;
+  const rawShipId = (form.value.shipId ?? '').toString().trim();
+
+  if (!rawShipId) {
+    this.swal.info('Please select Ship Category');
+    return;
+  }
+
+  if (form.invalid) {
+    form.markAllAsTouched();
+    return;
+  }
+
+  let finalShipId: string;
+
+  if (rawShipId.toLowerCase() === 'all') {
+    finalShipId = 'All';
+  } else {
+    if (!/^\d+$/.test(rawShipId)) {
+      this.swal.info('Invalid Ship Category');
+      return;
     }
 
-    this.loader.start();
+    const shipIdInt = parseInt(rawShipId, 10);
 
-    this.pmsHierarchyService.addPMSTemplateNew(form.value)
-    .pipe(finalize(() => {this.loader.stop(); }))
-      .subscribe(data => {
-        if (data.message == "data added") {
-          this.swal.success('Added successfully.');
-          this.loader.stop();
-          this.clear();
-          this.loadData(0);
-        }
-        else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.loader.stop();
-          this.clear();
-          this.loadData(0);
-        }
-        else if (data.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data');
-          this.loader.stop();
-        }
-        else if (data.message == "not found") {
-          this.swal.info('Data exist not exist');
-          this.loader.stop();
-        }
-        else {
+    if (isNaN(shipIdInt) || shipIdInt <= 0) {
+      this.swal.info('Invalid Ship Category');
+      return;
+    }
 
-          (error) => {
-          }
-
-        }
-      });
+    finalShipId = shipIdInt.toString();
   }
 
-    clear() {
-      this.TemplateId = 0;
+  const payload = {
+    ...form.value,
+    templateId: this.TemplateId > 0 ? this.TemplateId : 0,  // sirf edit mode mein id jaye
+    shipId: finalShipId
+  };
 
-      this.pmsTemplateForm.reset({
-      templateId: 0,
-      shipId: '',
-      templateCode: '',
-      templateName: ''
-    })
+  this.isSaving = true;
+  this.loader.start();
+
+  this.pmsHierarchyService.addPMSTemplateNew(payload)
+    .pipe(finalize(() => {
+      this.loader.stop();
+      this.isSaving = false;
+    }))
+    .subscribe({
+      next: (data) => {
+        switch (data.message) {
+          case 'data added':
+            this.swal.success('Added successfully.');
+            this.clear();
+            this.loadData(0);
+            break;
+          case 'updated':
+            this.swal.success('Data has been updated successfully.');
+            this.clear();
+            this.loadData(0);
+            break;
+          case 'duplicate':
+            this.swal.info('Data already exist. Please enter new data');
+            break;
+          case 'not found':
+            this.swal.info('Data does not exist');
+            break;
+          default:
+            this.swal.info('Something went wrong');
+            break;
+        }
+      },
+      error: () => {
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
+}
+
+getShipTypeName(shipId: any): string {
+  if (shipId === null || shipId === undefined || shipId === '') return '';
+
+  if (shipId.toString().toLowerCase() === 'all') return 'All';
+
+  const ship = this.shipTypes?.find(s => s.shipId?.toString() === shipId.toString());
+  return ship ? ship.type : shipId;
+}
+
+clear() {
+  this.TemplateId = 0;
+  this.pmsTemplateForm.reset({
+    templateId: 0,
+    shipId: '',
+    templateCode: '',
+    templateName: ''
+  });
+   document.getElementById('collapse1')?.classList.remove('show');
+}
     
-    document.getElementById('collapse1')?.classList.remove('show');
+   
 
-  }
+
 
   editTemplate(data: any) {
 

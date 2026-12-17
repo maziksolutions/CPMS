@@ -161,9 +161,10 @@ getTemplateTreeBySP(vesselId: number | string | number[]): Observable<TemplateTr
   return this.httpClient.post<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP`,ids, httpOptions);
 }
   
-    getTemplateTreeBySPCentral(vesselIds: string): Observable<TemplateTree[]> {
+ getTemplateTreeBySPCentral(vesselIds: string): Observable<TemplateTree[]> {
       return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselIds}`, httpOptions);
   }
+
   getGroupTreeBySP(): Observable<TemplateTree[]> {
     const link = this.baseUrl + 'PMRequisitionMaster/';
     return this.httpClient.get<TemplateTree[]>(`${link}groupTemplateTreeBySP`, httpOptions);

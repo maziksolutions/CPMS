@@ -74,16 +74,11 @@
                     <div class="col-lg-3 col-md-4">
                         <select class="form-control form-small form-select"
                                 formControlName="shipId">
-
-                            <option value="" disabled>Select Ship Category Mani</option>
-
-                            <option [ngValue]="null">All</option>
-
-                            <option *ngFor="let item of shipTypes"
-                                    [ngValue]="item.shipId">
-                                {{ item.type | titlecase }}
-                            </option>
-
+                          <option value="" disabled>Select Ship Category</option>
+                          <option value="All">All</option>
+                          <option *ngFor="let item of shipTypes" [ngValue]="item.shipId">
+                            {{ item.type | titlecase }}
+                          </option>
                         </select>
                     </div>
 
@@ -174,7 +169,7 @@
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.templateCode}}</span>
           </td>
-          <td>{{ data.shipType?.type ? data.shipType.type : 'All' }}</td>
+          <td>{{ getShipTypeName(data.shipId) | titlecase }}</td>
 
           <td> <a [routerLink]="['/pmsHierarchy/addpmsTemplateNew', getLink(data.templateId)]">
                  <i class="fas fa-file-alt"></i>
