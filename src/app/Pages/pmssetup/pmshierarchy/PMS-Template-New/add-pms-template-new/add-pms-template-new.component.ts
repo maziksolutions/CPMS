@@ -228,7 +228,6 @@ applyFilterComponent(filterValue: string) {
   }
 
 onComponentAdd() {
-  debugger
     const numSelected = this.components.filter((val) => this.selection?.includes(val));
 
     if (numSelected.length <= 0) {
