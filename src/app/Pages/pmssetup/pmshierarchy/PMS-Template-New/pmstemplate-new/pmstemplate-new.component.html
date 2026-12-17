@@ -72,8 +72,9 @@
 
                     <!-- Ship Category -->
                     <div class="col-lg-3 col-md-4">
-                        <select class="form-control form-small form-select"
-                                formControlName="shipId">
+                       <select class="form-control form-small form-select"
+                                formControlName="shipId"
+                                [compareWith]="compareShip">
                           <option value="" disabled>Select Ship Category</option>
                           <option value="All">All</option>
                           <option *ngFor="let item of shipTypes" [ngValue]="item.shipId">

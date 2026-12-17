@@ -333,16 +333,26 @@ clear() {
 }
 
 Updatedata(id) {
-    this.pmsHierarchyService.getTemplateByIdNew(id)
-      .subscribe((response) => {
+  this.pmsHierarchyService.getTemplateByIdNew(id)
+    .subscribe({
+      next: (response) => {
         if (response.status) {
-          this.pmsTemplateForm.patchValue(response.data);
+          this.pmsTemplateForm.patchValue({
+            templateId: response.data.templateId,
+            shipId: response.data.shipId,
+            templateCode: response.data.templateCode,
+            templateName: response.data.templateName
+          });
           this.TemplateId = response.data.templateId;
         }
       },
-        (error) => {
+      error: (error) => console.log(error)
+    });
+}
 
-        });
-  }
-  
+compareShip = (a: any, b: any): boolean => {
+  if (a === null || a === undefined || b === null || b === undefined) return a === b;
+  return a.toString().toLowerCase() === b.toString().toLowerCase();
+};
+
 }

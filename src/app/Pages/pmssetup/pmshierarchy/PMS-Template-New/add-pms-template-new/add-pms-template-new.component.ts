@@ -18,6 +18,7 @@ declare let $,Swal: any;
   styleUrls: ['./add-pms-template-new.component.css']
 })
 export class AddPmsTemplateNewComponent implements OnInit{
+templateName = ''; templateCode = '';
 filteredComponents: any[] = [];
 selectedGroupId: number;
 selectedGroupName: string;
@@ -76,6 +77,7 @@ this.pmsGroupForm = this.fb.group({
     this.linkedGroup();
     this.loadGroup();
     this.loadTemplateTree(this.TemplateId);
+    this.loadTemplateInfo(this.TemplateId);
   }
 
 get pmsgpfm() { return this.pmsGroupForm.controls };
@@ -369,6 +371,20 @@ onTargetGroupChange(value: any) {
 
   this.TargetGroupID = value;
   this.moveModel.targetGroupId = value;
+}
+
+loadTemplateInfo(id: number) {
+  if (!id || id <= 0) return;
+
+  this.pmsHierarchyService.getTemplateByIdNew(id).subscribe({
+    next: (res) => {
+      if (res?.status && res.data) {
+        this.templateName = res.data.templateName;
+        this.templateCode = res.data.templateCode;
+      }
+    },
+    error: (err) => console.log(err)
+  });
 }
 
 
