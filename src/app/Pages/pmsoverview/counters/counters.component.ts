@@ -19,22 +19,29 @@ import { LazyLoadEvent } from 'primeng/api';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { RouteService } from 'src/app/services/route.service';
 
-
 declare let $: any;
 
 @Component({
   selector: 'app-counters',
   templateUrl: './counters.component.html',
-  styleUrls: ['./counters.component.css']
+  styleUrls: ['./counters.component.css'],
 })
-export class CountersComponent  implements OnInit {
-  VesselId: any; status: number = 0; ShipComponentId: any; countersss: any;
-  vessels: any; counters: any; currentPage = 0; page: number = 1;
-  Id: any; VesselGroupId: any;
+export class CountersComponent implements OnInit {
+  VesselId: any;
+  status: number = 0;
+  ShipComponentId: any;
+  countersss: any;
+  vessels: any;
+  counters: any;
+  currentPage = 0;
+  page: number = 1;
+  Id: any;
+  VesselGroupId: any;
   searchForm: FormGroup;
   fullVesselList: any;
   counterUpdateForm: FormGroup;
-  pageSizeOptions: number[] = [200, 400, 600, 1000]; pageTotal: number;
+  pageSizeOptions: number[] = [200, 400, 600, 1000];
+  pageTotal: number;
   dataSource: any[];
   manualHours: any;
   myFleet: any;
@@ -47,13 +54,21 @@ export class CountersComponent  implements OnInit {
   vesselName: any;
   currentDate: any;
   rights: RightsModel;
-  displayedColumnsCounter: string[] = ['vesselName', 'shipComponentName', 'counterUpdateDate', 'currentCounter', 'runningAverage', 'edit'];
+  displayedColumnsCounter: string[] = [
+    'vesselName',
+    'shipComponentName',
+    'counterUpdateDate',
+    'currentCounter',
+    'runningAverage',
+    'edit',
+  ];
   targetLoc: string;
   fleetVessel: any;
   SiteVesselName: string;
   lastUpdateDate2: any;
   pageNumber: number = 0;
-  rows: number = 200; loadingScroll = false;
+  rows: number = 200;
+  loadingScroll = false;
   FleetId: string | null;
   groupedCounters: any[] = [];
   displayedCounters: any[] = [];
@@ -65,8 +80,21 @@ export class CountersComponent  implements OnInit {
   sortOrder: number = 1;
   selection: never[];
   activeTab: string;
-  constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
-    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService,private activeRoute: RouteService,) { }
+  constructor(
+    private fb: FormBuilder,
+    private userManagementService: UserManagementService,
+    private exportExcelService: ExportExcelService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private vesselManagementService: VesselManagementService,
+    private pmsOverviewService: PmsOverviewService,
+    private datePipe: DatePipe,
+    private authStatusService: AuthStatusService,
+    private swal: SwalToastService,
+    private loader: NgxUiLoaderService,
+    private vesselLevelService: VesselLevelService,
+    private activeRoute: RouteService,
+  ) {}
 
   ngOnDestroy() {
     $('#counters').removeClass('active');
@@ -76,10 +104,11 @@ export class CountersComponent  implements OnInit {
     $('#maintenanceForecast').removeClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
-      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.swal.infoPopUp(
+        'Your session has expired. please log in again to continue',
+      );
       this.router.navigateByUrl('/login');
-    };
-
+    }
 
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel') {
@@ -90,7 +119,7 @@ export class CountersComponent  implements OnInit {
     this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
 
-    // this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);  
+    // this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     // this.VesselGroupId = atob(this.route.snapshot.paramMap.get('vesselGroupId')!);
 
     this.searchForm = this.fb.group({
@@ -110,7 +139,7 @@ export class CountersComponent  implements OnInit {
       filterUpdateDate: [''],
       filterCurrentCounter: [''],
       filterRunningAverage: [''],
-      filterCumulativeAverage: ['']
+      filterCumulativeAverage: [''],
     });
     this.counterUpdateForm = this.fb.group({
       counterLogId: [0],
@@ -122,37 +151,37 @@ export class CountersComponent  implements OnInit {
       runningAverage: [''],
       cumulativeAverage: [''],
       hour: [''],
-      minute: ['']
+      minute: [''],
     });
 
     // if (this.targetLoc == 'Vessel') {
     //   this.VesselId = environment.vesselId;
     //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
     // }
-const initialEvent: LazyLoadEvent = {
+    const initialEvent: LazyLoadEvent = {
       first: 0,
       rows: this.rows, // current default page size
       sortField: '',
       sortOrder: 1,
-      filters: {}
+      filters: {},
     };
 
-    
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       // this.loadLazyData(initialEvent);
-    }
-    else {
-      this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
-        this.activeRoute.getVessel().subscribe(vesselId => {
-      if (vesselId) {
-        this.VesselId = vesselId;
-        this.searchForm.controls.vesselId.setValue(vesselId);
-        this.loadLazyData(initialEvent);
-      }
-    });
+    } else {
+      this.searchForm.controls.fleetId.setValue(
+        localStorage.getItem('searchFleet'),
+      );
+      this.activeRoute.getVessel().subscribe((vesselId) => {
+        if (vesselId) {
+          this.VesselId = vesselId;
+          this.searchForm.controls.vesselId.setValue(vesselId);
+          this.loadLazyData(initialEvent);
+        }
+      });
     }
     //this.loadFleetVessels();
     // this.loadUserFleetData();
@@ -162,20 +191,20 @@ const initialEvent: LazyLoadEvent = {
     //this.loaddata(0);
     this.counterUpdateForm.controls.hour.setValue(0);
     this.counterUpdateForm.controls.minute.setValue(0);
-    this.counterUpdateForm.controls.counterUpdateDate.setValue(this.currentDate);
+    this.counterUpdateForm.controls.counterUpdateDate.setValue(
+      this.currentDate,
+    );
     // this.searchForm.controls.fleetId.setValue('0');
     // this.searchForm.controls.vesselId.setValue('0');
-
-
-    
-
-    
-
   }
 
-  get sfm() { return this.searchForm.controls };
-  get cufm() { return this.counterUpdateForm.controls };
+  get sfm() {
+    return this.searchForm.controls;
+  }
 
+  get cufm() {
+    return this.counterUpdateForm.controls;
+  }
 
   ngAfterViewInit() {
     if (this.ShipComponentId > 0) {
@@ -183,41 +212,52 @@ const initialEvent: LazyLoadEvent = {
       $('#tablink2').addClass('active');
       this.activeTab = 'tab2';
     }
-  };
+  }
 
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.counterUpdate).subscribe((response) => {
-      if (response.status) {
-        this.rights = response.data;
-      } else {
-        this.rights = new RightsModel();
-        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-      }
-      if (!this.rights.viewRight) {
-        alert('you have no view right')
-        this.router.navigate(['welcome']);
-      }
-    }, (error) => {
-      console.log(error);
-    })
+    this.userManagementService
+      .checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.counterUpdate)
+      .subscribe(
+        (response) => {
+          if (response.status) {
+            this.rights = response.data;
+          } else {
+            this.rights = new RightsModel();
+            this.rights.addRight =
+              this.rights.ammendRight =
+              this.rights.deleteRight =
+              this.rights.importRight =
+              this.rights.viewRight =
+                false;
+          }
+          if (!this.rights.viewRight) {
+            alert('you have no view right');
+            this.router.navigate(['welcome']);
+          }
+        },
+        (error) => {
+          console.log(error);
+        },
+      );
   }
 
   loadVessels() {
-    this.vesselManagementService.getVessels(0)
-      .subscribe((response) => {
+    this.vesselManagementService.getVessels(0).subscribe(
+      (response) => {
         if (response.status) {
           this.vessels = response.data;
         } else {
           this.vessels = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      (error) => {
+        console.log(error);
+      },
+    );
   }
   clearSearchInput() {
     this.sfm.keyword.setValue('');
-    this.filteredData()
+    this.filteredData();
   }
   onSort(event: any) {
     this.sortField = event.field;
@@ -227,11 +267,9 @@ const initialEvent: LazyLoadEvent = {
       rows: this.rows, // current default page size
       sortField: event.field,
       sortOrder: event.order,
-      filters: {}
+      filters: {},
     };
     this.loadLazyData(initialEvent);
-
-
   }
 
   loadLazyData(event: any) {
@@ -239,26 +277,27 @@ const initialEvent: LazyLoadEvent = {
     //   this.pageNumber = 1;
     // }
     if (event.rows != 0) {
-      this.pageNumber = Math.floor(event.first / event.rows);//+ 1;
+      this.pageNumber = Math.floor(event.first / event.rows); //+ 1;
 
       this.rows = event.rows;
       this.sortField = event.sortField || '';
       this.sortOrder = event.sortOrder || 1;
     }
 
-    this.loaddata(0);  // This will send correct PageNumber and PageSize
+    this.loaddata(0); // This will send correct PageNumber and PageSize
   }
 
   loaddata(status: number) {
     this.selection = [];
     this.isScrollable = true;
     if (this.Id != '0') {
-      this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
+      this.searchForm.patchValue(
+        JSON.parse(localStorage.getItem('searchData') as string),
+      );
       this.pageNumber = this.sfm.pageNumber.value;
       this.rows = this.sfm.pageSize.value;
       this.Id = '0';
-    }
-    else {
+    } else {
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
     }
@@ -286,10 +325,14 @@ const initialEvent: LazyLoadEvent = {
     // }
 
     this.sfm.excel.setValue('False');
-    this.ngxUiLoaderService.start();
-    localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));
-    this.pmsOverviewService.GetCounterDetail(this.searchForm.value)
-      .subscribe(response => {
+    this.loader.start();
+    localStorage.setItem(
+      'searchData',
+      JSON.stringify(this.searchForm.getRawValue()),
+    );
+    this.pmsOverviewService
+      .GetCounterDetail(this.searchForm.value)
+      .subscribe((response) => {
         if (response.status) {
           this.dataSource = response.data;
           this.pageTotal = response.total;
@@ -312,16 +355,14 @@ const initialEvent: LazyLoadEvent = {
           // }
 
           //  this.groupCounters();
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         } else {
           this.dataSource = [];
           this.counters = [];
-          this.ngxUiLoaderService.stop();
+          this.loader.stop();
         }
-        //this.ngxUiLoaderService.stop();
       });
   }
-
 
   // loadFleetVessels() {
   //   this.vesselManagementService.getVessels(0)
@@ -338,10 +379,17 @@ const initialEvent: LazyLoadEvent = {
   //         console.log(error);
   //       })
   // }
-  openModal(id, manualHours, shipComponentName, vesselName, vesselId, LongTimeNoEntry,
-    MaximumPerDayAverageHrs,
-    MaximumRHRCounterUpdate) {
 
+  openModal(
+    id,
+    manualHours,
+    shipComponentName,
+    vesselName,
+    vesselId,
+    LongTimeNoEntry,
+    MaximumPerDayAverageHrs,
+    MaximumRHRCounterUpdate,
+  ) {
     this.LongTimeNoEntry = LongTimeNoEntry;
     this.MaximumPerDayAverageHrs = MaximumPerDayAverageHrs;
     this.MaximumRHRCounterUpdate = MaximumRHRCounterUpdate;
@@ -351,45 +399,54 @@ const initialEvent: LazyLoadEvent = {
     this.ShipComponentId = id;
     this.cufm.runningHours.setValue('');
     this.cufm.currentCounter.setValue('');
-    if (manualHours == true)
-      this.manualHours = true;
-    else
-      this.manualHours = false;
+    if (manualHours == true) this.manualHours = true;
+    else this.manualHours = false;
 
     if (this.ShipComponentId > 0) {
-      $(".abcd").val('');
-      $("#openModal").modal('show');
+      $('.abcd').val('');
+      $('#openModal').modal('show');
       this.UpdateCounterData(this.ShipComponentId);
     }
-    this.cufm.counterUpdateDate.setValue(moment(new Date()).format("YYYY-MM-DD"));
+    this.cufm.counterUpdateDate.setValue(
+      moment(new Date()).format('YYYY-MM-DD'),
+    );
   }
 
   loadUserFleetData() {
-    this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-      .subscribe(response => {
+    this.userManagementService
+      .loadUserFleet(0, this.authStatusService.userId())
+      .subscribe((response) => {
         this.myFleet = response.data;
         if (this.VesselGroupId > 0) {
           this.sfm.fleetId.setValue(this.VesselGroupId);
           this.VesselId = null;
-          var vesselList = this.myFleet.filter(x => x.userFleetId == this.VesselGroupId)[0]["vessels"];
+          var vesselList = this.myFleet.filter(
+            (x) => x.userFleetId == this.VesselGroupId,
+          )[0]['vessels'];
           if (vesselList != null || vesselList != undefined) {
-            this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+            this.fleetVessel = this.fullVesselList.filter((x) =>
+              vesselList.split(',').includes(x.vesselId.toString()),
+            );
             this.searchForm.controls.vesselId.setValue('');
           }
-        }
-        else {
-          var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+        } else {
+          var defaultFleetId = response.data.filter(
+            (x) => x.fleetName == 'Default Vessels',
+          )[0]['userFleetId'];
 
           this.VesselGroupId = defaultFleetId;
           this.sfm.fleetId.setValue(defaultFleetId);
           this.VesselId = null;
-          var vesselList = this.myFleet.filter(x => x.userFleetId == defaultFleetId)[0]["vessels"];
+          var vesselList = this.myFleet.filter(
+            (x) => x.userFleetId == defaultFleetId,
+          )[0]['vessels'];
           if (vesselList != null || vesselList != undefined) {
-            this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+            this.fleetVessel = this.fullVesselList.filter((x) =>
+              vesselList.split(',').includes(x.vesselId.toString()),
+            );
             this.searchForm.controls.vesselId.setValue('');
           }
         }
-
 
         //   else{
         //   this.sfm.fleetId.setValue(this.VesselGroupId);
@@ -414,54 +471,67 @@ const initialEvent: LazyLoadEvent = {
   // }
 
   UpdateCounterData(id) {
-
-    this.vesselLevelService.GetCounterUpdateById(id)
-      .subscribe((response) => {
+    this.vesselLevelService.GetCounterUpdateById(id).subscribe(
+      (response) => {
         if (response.status) {
           this.lastCounter = response.data.currentCounter;
-          this.lastUpdateDate = this.datePipe.transform(response.data.counterUpdateDate.split('T')[0], 'dd-MM-yyyy');
+          this.lastUpdateDate = this.datePipe.transform(
+            response.data.counterUpdateDate.split('T')[0],
+            'dd-MM-yyyy',
+          );
           this.lastUpdateDate2 = response.data.counterUpdateDate;
-        }
-        else {
+        } else {
           this.lastCounter = null;
           this.lastUpdateDate = null;
           this.lastUpdateDate2 = null;
         }
       },
-        (error) => {
-
-        });
+      (error) => {},
+    );
   }
+
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
     // localStorage.setItem('searchVessels', this.VesselId);
-    this.page = 1; this.currentPage = 0;
+    this.page = 1;
+    this.currentPage = 0;
     this.loaddata(0);
   }
 
   closeModal() {
-    // this.counterUpdateForm.reset();  
+    // this.counterUpdateForm.reset();
     this.cufm.counterLogId.setValue(0);
 
     this.counterUpdateForm.controls.hour.setValue(0);
     this.counterUpdateForm.controls.minute.setValue(0);
     this.shipComponentName = '';
-    $("#openModal").modal('hide');
+    $('#openModal').modal('hide');
   }
 
   onSubmit() {
-    var duration = moment.duration(moment(this.cufm.counterUpdateDate.value).diff(moment(this.lastUpdateDate2)));
+    var duration = moment.duration(
+      moment(this.cufm.counterUpdateDate.value).diff(
+        moment(this.lastUpdateDate2),
+      ),
+    );
 
     var days = duration.asDays();
 
-    var daysAvg = (this.cufm.currentCounter.value - this.lastCounter) / days
+    var daysAvg = (this.cufm.currentCounter.value - this.lastCounter) / days;
 
     if (this.lastCounter > this.cufm.currentCounter.value) {
-      this.swal.error('Current counter value cannot be less than previous counter value.');
+      this.swal.error(
+        'Current counter value cannot be less than previous counter value.',
+      );
       return;
     }
-    if (this.cufm.currentCounter.value - this.lastCounter > this.MaximumRHRCounterUpdate) {
-      this.swal.error('The difference between the previous counter value and the current counter value cannot exceed maximum RHR counter update limit. Please enter valid data.');
+    if (
+      this.cufm.currentCounter.value - this.lastCounter >
+      this.MaximumRHRCounterUpdate
+    ) {
+      this.swal.error(
+        'The difference between the previous counter value and the current counter value cannot exceed maximum RHR counter update limit. Please enter valid data.',
+      );
       return;
     }
 
@@ -471,52 +541,50 @@ const initialEvent: LazyLoadEvent = {
     // }
 
     if (daysAvg > this.MaximumPerDayAverageHrs) {
-      this.swal.error('The average of the two counter values exceeds maximum per day average. Please enter a valid value.');
+      this.swal.error(
+        'The average of the two counter values exceeds maximum per day average. Please enter a valid value.',
+      );
       return;
     }
 
     if (this.lastUpdateDate2 >= this.cufm.counterUpdateDate.value) {
-      this.swal.error('Please enter the counter update date value greater then last update date');
+      this.swal.error(
+        'Please enter the counter update date value greater then last update date',
+      );
       return;
     }
 
     this.cufm.shipComponentId.setValue(this.ShipComponentId);
     this.cufm.vesselId.setValue(this.VesselId);
-    this.cufm.counterLogId.setValue(0)
+    this.cufm.counterLogId.setValue(0);
 
     const formData = new FormData();
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
     // this.counterMasterForm.controls.entriestoCalculateRunningAverage.setValue(this.fm.entriestoCalculateRunningAverage.value);
-    this.ngxUiLoaderService.start();
-    this.vesselLevelService.AddCounterUpdate(formData)
-      .subscribe(data => {
-        if (data.message == "data added") {
-          this.loaddata(0);
-          this.swal.success('Added successfully.');
-          this.ngxUiLoaderService.stop();
-          this.closeModal();
-        }
-
-        else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.ngxUiLoaderService.stop();
-          this.closeModal();
-        }
-        else if (data.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data');
-          this.ngxUiLoaderService.stop();
-        }
-        else if (data.message == "not found") {
-          this.swal.info('Data exist not exist');
-          this.ngxUiLoaderService.stop();
-        }
-        else {
-          this.swal.error('Error in data. Check dates & other data.');
-          this.ngxUiLoaderService.stop();
-        }
-      });
-    this.ngxUiLoaderService.stop();
+    this.loader.start();
+    this.vesselLevelService.AddCounterUpdate(formData).subscribe((data) => {
+      if (data.message == 'data added') {
+        this.loaddata(0);
+        this.swal.success('Added successfully.');
+        this.loader.stop();
+        this.closeModal();
+      } else if (data.message == 'updated') {
+        this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
+        this.closeModal();
+      } else if (data.message == 'duplicate') {
+        this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
+      } else if (data.message == 'not found') {
+        this.swal.info('Data exist not exist');
+        this.loader.stop();
+      } else {
+        this.swal.error('Error in data. Check dates & other data.');
+        this.loader.stop();
+      }
+    });
+    this.loader.stop();
   }
 
   //#region Excel
@@ -527,40 +595,52 @@ const initialEvent: LazyLoadEvent = {
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     //this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('True');
-    this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
-      .subscribe(response => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+    this.pmsOverviewService
+      .GetCounterMasterlist(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0) this.swal.info('No data to Export');
+        else this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
       });
   }
 
   exportAsXLSX(data: any[]): void {
-
-    data = data.map(item => ({
-      VesselName: item.vesselName, CounterName: item.shipComponentName, UpdateDate: item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY"), CurrentCounter: item.currentCounter, RunningAverage: item.runningAverage,
-    }))
-
-
+    data = data.map((item) => ({
+      VesselName: item.vesselName,
+      CounterName: item.shipComponentName,
+      UpdateDate: (item.counterUpdateDate = moment(
+        new Date(item.counterUpdateDate),
+      ).format('DD-MMM-YYYY')),
+      CurrentCounter: item.currentCounter,
+      RunningAverage: item.runningAverage,
+    }));
 
     data.forEach((item) => {
-
       // item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
 
-      delete item.counterLogId, delete item.shipComponentId, delete item.vesselId, delete item.cumulativeAverage, delete item.startupAverage,
-        delete item.entriestoCalculateRunningAverage, delete item.runHours,
-        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Counter Update', 'Counter Update');
+      (delete item.counterLogId,
+        delete item.shipComponentId,
+        delete item.vesselId,
+        delete item.cumulativeAverage,
+        delete item.startupAverage,
+        delete item.entriestoCalculateRunningAverage,
+        delete item.runHours,
+        delete item.recDate,
+        delete item.isDeleted,
+        delete item.modifiedBy,
+        delete item.modifiedDate,
+        delete item.createdBy);
+    });
+    this.exportExcelService.exportAsExcelFile(
+      data,
+      'Counter Update',
+      'Counter Update',
+    );
   }
   //#endregion
 
   onPageChange(event: any) {
     if (event == undefined) {
-
-    }
-    else {
+    } else {
       this.rows = event.rows;
       this.pageNumber = event.page;
       this.loadLazyData(event);
@@ -570,5 +650,5 @@ const initialEvent: LazyLoadEvent = {
   getLink(Id) {
     return `${btoa(Id)}`;
   }
-}
 
+}

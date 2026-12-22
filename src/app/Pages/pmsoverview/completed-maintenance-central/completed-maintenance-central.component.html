@@ -1,16 +1,16 @@
 <div class="card px-3 py-2 mb-1">
-
   <div class="position-relative">
     <div class="row">
       <div class="col-lg-4">
         <h5 class="mb-0 font-medium-1">Completed Maintenances</h5>
-        <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+        <span class="btn-sm ps-0 text-primary fw-bold"
+          >PMS<span class="fas fa-chevron-right ms-1 fs--2"></span
+        ></span>
         <span class="btn-sm p-0">Completed Maintenances</span>
       </div>
       <div class="col-lg-8">
         <form [formGroup]="searchForm">
           <div class="form-inline float-end m-t-10">
-
             <!-- <select class="form-control form-small form-select mb-d3" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)" *ngIf="targetLoc=='Office'">
                 <option selected="" value="0" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
@@ -25,35 +25,86 @@
                   {{item.vesselName | titlecase}}
                 </option>
               </select> -->
-            <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
-              <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
+            <div
+              *ngIf="targetLoc == 'Vessel'"
+              style="color: #0066d9; font-weight: 800"
+            >
+              <i class="fa fa-ship" aria-hidden="true"></i>&nbsp;
+              {{ vesselName }}
             </div>
             <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->&nbsp;
 
-            <select class="form-control form-small form-select" formControlName="type"
-              (change)="dropdownloaddata($any($event.target).value)">
+            <select
+              class="form-control form-small form-select"
+              formControlName="type"
+              (change)="dropdownloaddata($any($event.target).value)"
+            >
               <option selected="" value="All">All Data</option>
-              <option value="DirectCompleted">Direct Completed Maintenance</option>
+              <option value="DirectCompleted">
+                Direct Completed Maintenance
+              </option>
               <option value="MaintenanceToPlan">Maintenance To Plan</option>
             </select>
             &nbsp;
 
-            <input type="text" class="form-control form-small" placeholder="Search"
-              style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keydown.enter)="filteredData()"
-              formControlName="keyword">
-            <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
-              (click)="filteredData()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-              data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
-                aria-hidden="true"></i></button>
-            <button class="btn btn-primary form-small m-r-5"
-              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-              data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-              (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-            <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
-              pTooltip="Excel" tooltipPosition="bottom" formControlName="excel" (click)="generateExcel()"
-              aria-label=""><i class="fas fa-file-excel"></i></a>
-              <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
-           (click)="showDialog()"><i class="fas fa-columns"></i></a>
+            <input
+              type="text"
+              class="form-control form-small"
+              placeholder="Search"
+              style="
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0px;
+              "
+              (keydown.enter)="filteredData()"
+              formControlName="keyword"
+            />
+            <button
+              class="btn btn-primary form-small m-r-5"
+              pTooltip="Search"
+              tooltipPosition="bottom"
+              (click)="filteredData()"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+              type="button"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              title=""
+              aria-label=""
+            >
+              <i class="fa fa-search" aria-hidden="true"></i>
+            </button>
+            <button
+              class="btn btn-primary form-small m-r-5"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+              type="button"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              pTooltip="Clear Search Input"
+              tooltipPosition="bottom"
+              (click)="clearSearchInput()"
+              aria-label=""
+            >
+              <i class="fa fa-solid fa-eraser"></i>
+            </button>
+            <a
+              class="px-2 m-r-1"
+              style="color: green"
+              type="button"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              pTooltip="Excel"
+              tooltipPosition="bottom"
+              formControlName="excel"
+              (click)="generateExcel()"
+              aria-label=""
+              ><i class="fas fa-file-excel"></i
+            ></a>
+            <a
+              class="px-1 m-r-5 btn btn-primary"
+              tooltipPosition="bottom"
+              pTooltip="Modify Column"
+              (click)="showDialog()"
+              ><i class="fas fa-columns"></i
+            ></a>
           </div>
         </form>
       </div>
@@ -63,20 +114,42 @@
 
 <div class="card mb-3">
   <div class="card-body" id="items">
-    <p-table #dt1 [lazy]="true" [customSort]="true" [virtualScroll]="true" [value]="dataSource" [rowHover]="true"
-      [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true"
-      [rows]="200" [sortField]="sortField" [sortOrder]="sortOrder" (onSort)="onSort($event)" responsiveLayout="stack"
-      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+    <p-table
+      #dt1
+      [lazy]="true"
+      [customSort]="true"
+      [virtualScroll]="true"
+      [value]="dataSource"
+      [rowHover]="true"
+      [scrollable]="true"
+      scrollHeight="calc(100vh - 261px)"
+      dataKey="workOrderId"
+      [resizableColumns]="true"
+      [rows]="200"
+      [sortField]="sortField"
+      [sortOrder]="sortOrder"
+      (onSort)="onSort($event)"
+      responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+    >
       <ng-template pTemplate="header">
         <tr>
-          <th style="min-width:90px !important;" pSortableColumn="action" pResizableColumn>
+          <th
+            style="min-width: 90px !important"
+            pSortableColumn="action"
+            pResizableColumn
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               &nbsp;
               <!-- <p-columnFilter type="text" field="action" display="menu"></p-columnFilter>
                           <p-sortIcon field="action"></p-sortIcon> -->
             </div>
           </th>
-          <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
+          <th
+            pSortableColumn="vesselName"
+            pResizableColumn
+            *ngIf="isColumnVisible('VesselName')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel
               <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter> -->
@@ -90,208 +163,350 @@
                           <p-sortIcon field="workOrderNo"></p-sortIcon>
                         </div>      
                       </th> -->
-          <th pSortableColumn="jobCode" pResizableColumn *ngIf="isColumnVisible('Job Number')">
+          <th
+            pSortableColumn="jobCode"
+            pResizableColumn
+            *ngIf="isColumnVisible('Job Number')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Job Number
               <p-sortIcon field="jobCode"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="jobName" pResizableColumn *ngIf="isColumnVisible('Maintenance')">
+          <th
+            pSortableColumn="jobName"
+            pResizableColumn
+            *ngIf="isColumnVisible('Maintenance')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Maintenance
               <!-- <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="jobName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="isColumnVisible('Component')">
+          <th
+            pSortableColumn="shipComponentName"
+            pResizableColumn
+            *ngIf="isColumnVisible('Component')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Component
               <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="shipComponentName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="parentComponentName" pResizableColumn *ngIf="isColumnVisible('Parent Component')">
+          <th
+            pSortableColumn="parentComponentName"
+            pResizableColumn
+            *ngIf="isColumnVisible('Parent Component')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Parent Component
               <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="parentComponentName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="plannedDate" pResizableColumn *ngIf="isColumnVisible('Planned Date')">
+          <th
+            pSortableColumn="plannedDate"
+            pResizableColumn
+            *ngIf="isColumnVisible('Planned Date')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Planned Date
               <!-- <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter> -->
               <p-sortIcon field="plannedDate"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="intervalSort" pResizableColumn *ngIf="isColumnVisible('Frequency & Interval')">
+          <th
+            pSortableColumn="intervalSort"
+            pResizableColumn
+            *ngIf="isColumnVisible('Frequency & Interval')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Frequency & Interval
               <!-- <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter> -->
               <p-sortIcon field="intervalSort"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="positionName" pResizableColumn *ngIf="isColumnVisible('Responsibility')">
+          <th
+            pSortableColumn="positionName"
+            pResizableColumn
+            *ngIf="isColumnVisible('Responsibility')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Responsibility
               <!-- <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="positionName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="completionDate" pResizableColumn *ngIf="isColumnVisible('Completion Date')">
+          <th
+            pSortableColumn="completionDate"
+            pResizableColumn
+            *ngIf="isColumnVisible('Completion Date')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Completion Date
               <!-- <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter> -->
               <p-sortIcon field="completionDate"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="nonRoutine" pResizableColumn *ngIf="isColumnVisible('Maintenance Type')">
+          <th
+            pSortableColumn="nonRoutine"
+            pResizableColumn
+            *ngIf="isColumnVisible('Maintenance Type')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Maintenance Type
               <!-- <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter> -->
               <p-sortIcon field="nonRoutine"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="nonRoutine" pResizableColumn *ngIf="isColumnVisible('Current Counter')">
+          <th
+            pSortableColumn="nonRoutine"
+            pResizableColumn
+            *ngIf="isColumnVisible('Current Counter')"
+          >
             <div class="p-d-flex p-jc-between p-ai-center">
               Counter Reading
               <!-- <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter> -->
               <p-sortIcon field="nonRoutine"></p-sortIcon>
             </div>
           </th>
-
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
         <tr>
           <td>
-            <a type="button" class="text-danger font-medium-1 shadow-sm me-2" (click)="onDownloadReport(data.workOrderId)" >
-                    <i class="fas fa-file-pdf"></i>
-             </a>
-            <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail"
-              tooltipPosition="bottom" type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fa fa-folder-open"></i></a>
-            <a *ngIf="this.targetLoc=='Office' && rights.ammendRight==true"
-              class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom"
-              type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal" aria-expanded="false"><i
-                class="fas fa-edit"></i></a>
+            <a
+              type="button"
+              class="text-danger font-medium-1 shadow-sm me-2"
+              (click)="onDownloadReport(data.workOrderId)"
+            >
+              <i class="fas fa-file-pdf"></i>
+            </a>
+            <a
+              class="px-2 font-medium-1 m-r-5"
+              href="javascript:void(0)"
+              pTooltip="View Detail"
+              tooltipPosition="bottom"
+              type="button"
+              (click)="openModal(data.workOrderId)"
+              data-bs-toggle="modal"
+              aria-expanded="false"
+              ><i class="fa fa-folder-open"></i
+            ></a>
+            <a
+              *ngIf="this.targetLoc == 'Office' && rights.ammendRight == true"
+              class="px-2 font-medium-1 m-r-1"
+              href="javascript:void(0)"
+              pTooltip="Edit Detail"
+              tooltipPosition="bottom"
+              type="button"
+              (click)="openEditModal(data.workOrderId)"
+              data-bs-toggle="modal"
+              aria-expanded="false"
+              ><i class="fas fa-edit"></i
+            ></a>
           </td>
           <td *ngIf="isColumnVisible('VesselName')">
-            {{data.vesselName}}
+            {{ data.vesselName }}
           </td>
-          <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Job Number')">
-            <span>{{data.jobCode}}</span>
+          <td
+            pTooltip="{{ data.jobCode }}"
+            tooltipPosition="bottom"
+            *ngIf="isColumnVisible('Job Number')"
+          >
+            <span>{{ data.jobCode }}</span>
           </td>
-          <td pTooltip="{{data.jobName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Maintenance')">
-            <span>{{data.jobName}}</span>
+          <td
+            pTooltip="{{ data.jobName }}"
+            tooltipPosition="bottom"
+            *ngIf="isColumnVisible('Maintenance')"
+          >
+            <span>{{ data.jobName }}</span>
           </td>
-          <td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Component')">
-            {{data.shipComponentName}}
-            - {{getCode(data.shipComponentCode)}}
+          <td
+            pTooltip="{{ data.shipComponentName }} - {{
+              getCode(data.shipComponentCode)
+            }}"
+            tooltipPosition="bottom"
+            *ngIf="isColumnVisible('Component')"
+          >
+            {{ data.shipComponentName }}
+            - {{ getCode(data.shipComponentCode) }}
           </td>
-<td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Parent Component')">
-            <span>{{data.parentComponentName}}</span>
+          <td
+            pTooltip="{{ data.parentComponentName }}"
+            tooltipPosition="bottom"
+            *ngIf="isColumnVisible('Parent Component')"
+          >
+            <span>{{ data.parentComponentName }}</span>
           </td>
 
           <!-- <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}</span>
                     </td> -->
-          <td  *ngIf="isColumnVisible('Planned Date')">
-            {{data.plannedDate | date:'dd-MMM-yyyy'}}
+          <td *ngIf="isColumnVisible('Planned Date')">
+            {{ data.plannedDate | date: "dd-MMM-yyyy" }}
           </td>
           <td *ngIf="isColumnVisible('Frequency & Interval')">
-            {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
-            data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
-            '+data.alternateFrequencyType):''}}
+            {{
+              data.frequency > 0
+                ? data.frequency + " " + data.frequencyType
+                : ""
+            }}
+            {{ data.frequency > 0 && data.alternateFrequency > 0 ? ", " : "" }}
+            {{
+              data.alternateFrequency > 0
+                ? data.alternateFrequency +
+                  "
+            " +
+                  data.alternateFrequencyType
+                : ""
+            }}
           </td>
           <td *ngIf="isColumnVisible('Responsibility')">
-            {{data.positionName}}
+            {{ data.positionName }}
           </td>
           <td *ngIf="isColumnVisible('Completion Date')">
-            {{data.completionDate | date:'dd-MMM-yyyy'}}
+            {{ data.completionDate | date: "dd-MMM-yyyy" }}
           </td>
           <td *ngIf="isColumnVisible('Maintenance Type')">
-            {{data.nonRoutine!=true?'Routine':'Non-Routine'}}
+            {{ data.nonRoutine != true ? "Routine" : "Non-Routine" }}
           </td>
-           <td *ngIf="isColumnVisible('Current Counter')">
-            {{data.currentCounter}}
+          <td *ngIf="isColumnVisible('Current Counter')">
+            {{ data.currentCounter }}
           </td>
-
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
         <tr>
-          <td colspan="7" style="text-align: center;">No Data found.</td>
+          <td colspan="7" style="text-align: center">No Data found.</td>
         </tr>
       </ng-template>
     </p-table>
     <div *ngIf="SimplePagination == 'Yes'" class="flex justify-content-center">
-      <p-paginator [showCurrentPageReport]="true"
-        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries"
-        (onPageChange)="onPageChange($event); onChangePage($event)" [first]="first" [rows]="rows"
-        [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+      <p-paginator
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{
+          this.first + 1
+        }} to {last} of {totalRecords} entries"
+        (onPageChange)="onPageChange($event); onChangePage($event)"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="this.PageTotal"
+        [rowsPerPageOptions]="[200, 400, 600, 1000]"
+      ></p-paginator>
     </div>
     <div *ngIf="SearchPagination == 'Yes'" class="flex justify-content-center">
-      <p-paginator [showCurrentPageReport]="true"
-        currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries"
-        (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch" [totalRecords]="this.PageTotalSearch"
-        [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+      <p-paginator
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {{
+          this.PageTotalSearch
+        }} entries"
+        (onPageChange)="onPageChangeSearch($event)"
+        [rows]="rowsSearch"
+        [totalRecords]="this.PageTotalSearch"
+        [rowsPerPageOptions]="[200, 400, 600, 1000]"
+      ></p-paginator>
     </div>
   </div>
 </div>
 
-
-
-<div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
+<div
+  class="modal fade"
+  id="openModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+>
   <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
     <div class="modal-content border-0">
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12">
-          <h5 class="modal-title">Maintenance History Detail
-          </h5>
+          <h5 class="modal-title">Maintenance History Detail</h5>
         </div>
         <div class="col-xl-6 col-lg-12">
           <div class="float-end">
-            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseopenModal()"
-              data-mdb-dismiss="modal">
+            <button
+              type="button"
+              class="btn btn-danger form-small m-r-5"
+              (click)="CloseopenModal()"
+              data-mdb-dismiss="modal"
+            >
               <i class="fas fa-ban"></i>
             </button>
           </div>
         </div>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
-
+      <div class="modal-body" style="font-weight: 400">
         <div class="card mb-3">
           <div class="card-header bg-light">
-
             <div class="row mt-0">
-              <div class="col-xl-9 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
-                aria-expanded="true" aria-controls="dispatch">
+              <div
+                class="col-xl-9 col-lg-12"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#dispatch"
+                aria-expanded="true"
+                aria-controls="dispatch"
+              >
                 <h6 class="card-title proper-case">
-                  <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
-                  {{workOrderDetails?.jobName}}
+                  <span
+                    class="fas fa-caret-right accordion-icon me-3"
+                    data-fa-transform="shrink-2"
+                  ></span>
+                  {{ workOrderDetails?.jobName }}
                   <span class="ms-2">
-                    ({{ workOrderDetails?.targetDate ? 'Planned Maintenance' : 'Direct Maintenance' }})
+                    ({{
+                      workOrderDetails?.targetDate
+                        ? "Planned Maintenance"
+                        : "Direct Maintenance"
+                    }})
                   </span>
                 </h6>
               </div>
               <div class="col-xl-3 col-lg-12 text-end">
-                <a href="javascript:void(0)" *ngIf="this.workOrderDetails?.plannedDate!=null"
-                  (click)="openJSA(workOrderDetails.workOrderId)" pTooltip="JSA Details" tooltipPosition="bottom"
-                  type="button" class="px-2  m-r-3" data-bs-toggle="modal" aria-expanded="false">
+                <a
+                  href="javascript:void(0)"
+                  *ngIf="this.workOrderDetails?.plannedDate != null"
+                  (click)="openJSA(workOrderDetails.workOrderId)"
+                  pTooltip="JSA Details"
+                  tooltipPosition="bottom"
+                  type="button"
+                  class="px-2 m-r-3"
+                  data-bs-toggle="modal"
+                  aria-expanded="false"
+                >
                   <i class="fa fa-list" aria-hidden="true"></i>
-                </a> <small *ngIf="this.workOrderDetails?.plannedDate!=null">JSA Detail</small>
-                <span *ngIf="this.workOrderDetails?.plannedDate!=null" class="p-l-10 p-r-10 mm-t-3">|</span>
+                </a>
+                <small *ngIf="this.workOrderDetails?.plannedDate != null"
+                  >JSA Detail</small
+                >
+                <span
+                  *ngIf="this.workOrderDetails?.plannedDate != null"
+                  class="p-l-10 p-r-10 mm-t-3"
+                  >|</span
+                >
 
-                <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Maintenance Detail"
-                  tooltipPosition="bottom" type="button"
-                  (click)="openModalJobDetail(workOrderDetails.shipComponentJobLinkId)" data-bs-toggle="modal"
-                  aria-expanded="false"><i class="fa fa-folder-open"></i></a><small>Job Detail</small>
+                <a
+                  class="px-2 font-medium-1 m-r-5"
+                  href="javascript:void(0)"
+                  pTooltip="View Maintenance Detail"
+                  tooltipPosition="bottom"
+                  type="button"
+                  (click)="
+                    openModalJobDetail(workOrderDetails.shipComponentJobLinkId)
+                  "
+                  data-bs-toggle="modal"
+                  aria-expanded="false"
+                  ><i class="fa fa-folder-open"></i></a
+                ><small>Job Detail</small>
               </div>
             </div>
           </div>
-          <hr class="m-0">
+          <hr class="m-0" />
           <div class="card-body fs--1 collapse show" id="dispatch">
             <div class="row g-3 mb-1">
               <!-- <div class="col-sm">
@@ -302,198 +517,272 @@
             </div> -->
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Name</label><br>
-                  <small> {{workOrderDetails?.shipComponentName}}
-                  </small>
+                  <label for="" class="m-b-5">Component Name</label><br />
+                  <small> {{ workOrderDetails?.shipComponentName }} </small>
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Code</label><br>
-                  <small>
-                    {{workOrderDetails?.shipComponentCode}}</small>
+                  <label for="" class="m-b-5">Component Code</label><br />
+                  <small> {{ workOrderDetails?.shipComponentCode }}</small>
                 </fieldset>
               </div>
 
-              <div class="col-sm" *ngIf="this.workOrderDetails?.targetDate==null">
+              <div
+                class="col-sm"
+                *ngIf="this.workOrderDetails?.targetDate == null"
+              >
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Planned Date</label><br>
-                  {{workOrderDetails?.plannedDate| date:'dd-MMM-yyyy'}}
+                  <label for="" class="m-b-5">Planned Date</label><br />
+                  {{ workOrderDetails?.plannedDate | date: "dd-MMM-yyyy" }}
                 </fieldset>
               </div>
-              <div class="col-sm" *ngIf="this.workOrderDetails?.targetDate!=null">
+              <div
+                class="col-sm"
+                *ngIf="this.workOrderDetails?.targetDate != null"
+              >
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Target Date</label><br>
-                  {{workOrderDetails?.targetDate| date:'dd-MMM-yyyy'}}
+                  <label for="" class="m-b-5">Target Date</label><br />
+                  {{ workOrderDetails?.targetDate | date: "dd-MMM-yyyy" }}
                 </fieldset>
               </div>
             </div>
             <div class="row g-3 mt-1">
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Condition (before maintenance)</label> <br>
-                  {{workOrderDetails?.componentCondition}}
-
+                  <label for="" class="m-b-5"
+                    >Component Condition (before maintenance)</label
+                  >
+                  <br />
+                  {{ workOrderDetails?.componentCondition }}
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Condition (after maintenance)</label> <br>
-                  {{workOrderDetails?.componentConditionAfter}}
-
+                  <label for="" class="m-b-5"
+                    >Component Condition (after maintenance)</label
+                  >
+                  <br />
+                  {{ workOrderDetails?.componentConditionAfter }}
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Symptoms of component (before or after maintenance)</label> <br>
-                  {{workOrderDetails?.symptoms}}
-
+                  <label for="" class="m-b-5"
+                    >Symptoms of component (before or after maintenance)</label
+                  >
+                  <br />
+                  {{ workOrderDetails?.symptoms }}
                 </fieldset>
               </div>
             </div>
             <div class="row g-3 mt-1">
-
-
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Time Taken(Hours)</label> <br>
-                  {{workOrderDetails?.timeTaken}}
+                  <label for="" class="m-b-5">Time Taken(Hours)</label> <br />
+                  {{ workOrderDetails?.timeTaken }}
                 </fieldset>
               </div>
 
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Completion Date</label> <br>
-                  {{workOrderDetails?.completionDate | date:'dd-MMM-yyyy'}}
+                  <label for="" class="m-b-5">Completion Date</label> <br />
+                  {{ workOrderDetails?.completionDate | date: "dd-MMM-yyyy" }}
                 </fieldset>
               </div>
 
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Assignee</label> <br>
-                  {{workOrderDetails?.positionName}}
+                  <label for="" class="m-b-5">Assignee</label> <br />
+                  {{ workOrderDetails?.positionName }}
                 </fieldset>
               </div>
             </div>
             <div class="row g-3 mt-1 mb-3">
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Last Counter Reading</label> <br>
-                  {{workOrderDetails?.lastCounterValue}}
+                  <label for="" class="m-b-5">Last Counter Reading</label>
+                  <br />
+                  {{ workOrderDetails?.lastCounterValue }}
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Current Counter Reading</label> <br>
-                  {{workOrderDetails?.currentCounterValue}}
+                  <label for="" class="m-b-5">Current Counter Reading</label>
+                  <br />
+                  {{ workOrderDetails?.currentCounterValue }}
                 </fieldset>
               </div>
 
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Maintenance Cause</label><br>
-                  {{workOrderDetails?.maintenanceCausename}}
+                  <label for="" class="m-b-5">Maintenance Cause</label><br />
+                  {{ workOrderDetails?.maintenanceCausename }}
                 </fieldset>
               </div>
             </div>
             <div class="row g-3 mb-1">
               <div class="col-sm">
                 <fieldset class="form-group mb-0 bg-300 card-body">
-                  <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
+                  <div>
+                    <label for="" class="m-b-5 font-small-3"
+                      >Maintenance Completion Remarks
+                    </label>
                   </div>
-                  <div style="max-height: 200px; overflow-y: scroll;"
-                    [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
+                  <div
+                    style="max-height: 200px; overflow-y: scroll"
+                    [innerHTML]="
+                      formatRemarks(workOrderDetails?.completionRemarks)
+                    "
+                  ></div>
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0 bg-300 card-body">
-                  <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
+                  <div>
+                    <label for="" class="m-b-5 font-small-3"
+                      >Overdue Remarks
+                    </label>
                   </div>
-                  <div style="max-height: 200px; overflow-y: scroll;">{{workOrderDetails?.overDueRemarks}}</div>
+                  <div style="max-height: 200px; overflow-y: scroll">
+                    {{ workOrderDetails?.overDueRemarks }}
+                  </div>
                 </fieldset>
               </div>
             </div>
-
           </div>
         </div>
 
         <div class="card mb-3">
           <div class="card-header bg-light">
-            <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false"
-              aria-controls="check">
-              <h5 class="mb-0"><span class="fas fa-caret-right accordion-icon me-3"
-                  data-fa-transform="shrink-2"></span>Supporting Documents</h5>
+            <div
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#check"
+              aria-expanded="false"
+              aria-controls="check"
+            >
+              <h5 class="mb-0">
+                <span
+                  class="fas fa-caret-right accordion-icon me-3"
+                  data-fa-transform="shrink-2"
+                ></span
+                >Supporting Documents
+              </h5>
             </div>
           </div>
-          <hr class="m-0">
+          <hr class="m-0" />
           <div class="card-body fs--1 collapse" id="check">
             <div class="row">
               <div class="col-xl-12 col-lg-12">
-                <p-table #table [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true"
-                  scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                <p-table
+                  #table
+                  [value]="attachmentdataSource"
+                  [rowHover]="true"
+                  [scrollable]="true"
+                  scrollHeight="372px"
+                  dataKey="attachmentTypeId"
+                  [resizableColumns]="true"
+                  [rows]="200"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                >
                   <ng-template pTemplate="header">
                     <tr>
                       <th pSortableColumn="attachmentTypeName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Attachment Type
-                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="attachmentTypeName"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="attachmentTypeName"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="filename" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           File Name
-                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="filename"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="filename"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="description" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Description
-                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="description"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="description"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="fileSize" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Size
-                          <p-columnFilter type="text" field="fileSize" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="fileSize"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="fileSize"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="filess" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                        </div>
+                        <div class="p-d-flex p-jc-between p-ai-center"></div>
                       </th>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
                     <tr>
-
                       <td>
-                        <span pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
-                          {{data.attachmentTypeName}}</span>
+                        <span
+                          pTooltip="{{ data.attachmentTypeName }}"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.attachmentTypeName }}</span
+                        >
                       </td>
                       <td>
-                        <span pTooltip="{{data.filename}}" tooltipPosition="bottom"> {{data.filename}}</span>
+                        <span
+                          pTooltip="{{ data.filename }}"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.filename }}</span
+                        >
                       </td>
                       <td>
-                        <span pTooltip="{{data.description}}" tooltipPosition="bottom"> {{data.description}}</span>
+                        <span
+                          pTooltip="{{ data.description }}"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.description }}</span
+                        >
                       </td>
                       <td>
-                        {{data.fileSize}}
+                        {{ data.fileSize }}
                       </td>
                       <td>
-                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)"
-                          pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i
-                            class="fas fa-paperclip"></i></a>
+                        <a
+                          href="javascript:void(0)"
+                          (click)="showAttachment(data.filePath)"
+                          pTooltip="Show & Download Attachment"
+                          tooltipPosition="bottom"
+                          ><i class="fas fa-paperclip"></i
+                        ></a>
                       </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                      <td colspan="7" style="text-align: center">
+                        No Data found.
+                      </td>
                     </tr>
                   </ng-template>
                 </p-table>
@@ -502,61 +791,98 @@
           </div>
         </div>
 
-
         <div class="card mb-3">
           <div class="card-header bg-light">
             <div class="row mt-0">
-              <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#spare"
-                aria-expanded="false" aria-controls="spare">
-                <h5 class="mb-0"><span class="fas fa-caret-right accordion-icon me-3"
-                    data-fa-transform="shrink-2"></span>Spare Parts Consumption</h5>
+              <div
+                class="col-xl-6 col-lg-12"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#spare"
+                aria-expanded="false"
+                aria-controls="spare"
+              >
+                <h5 class="mb-0">
+                  <span
+                    class="fas fa-caret-right accordion-icon me-3"
+                    data-fa-transform="shrink-2"
+                  ></span
+                  >Spare Parts Consumption
+                </h5>
               </div>
               <div class="col-xl-6 col-lg-12">
-                <div class="float-end">
-                </div>
+                <div class="float-end"></div>
               </div>
-
             </div>
           </div>
-          <hr class="m-0">
+          <hr class="m-0" />
           <div class="card-body fs--1 collapse" id="spare">
-            <p-table #table [value]="workSparesdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-              dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
-              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <p-table
+              #table
+              [value]="workSparesdataSource"
+              [rowHover]="true"
+              [scrollable]="true"
+              scrollHeight="372px"
+              dataKey="workOrderSpareId"
+              [resizableColumns]="true"
+              [rows]="200"
+              responsiveLayout="stack"
+              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            >
               <ng-template pTemplate="header">
                 <tr>
                   <th pSortableColumn="inventoryName" pResizableColumn>
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Spares
-                      <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                      <p-columnFilter
+                        type="text"
+                        field="inventoryName"
+                        display="menu"
+                      ></p-columnFilter>
                       <p-sortIcon field="inventoryName"></p-sortIcon>
                     </div>
                   </th>
                   <th pSortableColumn="rob" pResizableColumn>
                     <div class="p-d-flex p-jc-between p-ai-center">
                       ROB
-                      <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                      <p-columnFilter
+                        type="text"
+                        field="rob"
+                        display="menu"
+                      ></p-columnFilter>
                       <p-sortIcon field="rob"></p-sortIcon>
                     </div>
                   </th>
                   <th pSortableColumn="drawingNumber" pResizableColumn>
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Drawing Number
-                      <p-columnFilter type="text" field="drawingNumber" display="menu"></p-columnFilter>
+                      <p-columnFilter
+                        type="text"
+                        field="drawingNumber"
+                        display="menu"
+                      ></p-columnFilter>
                       <p-sortIcon field="drawingNumber"></p-sortIcon>
                     </div>
                   </th>
                   <th pSortableColumn="partNo" pResizableColumn>
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Part Number
-                      <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                      <p-columnFilter
+                        type="text"
+                        field="partNo"
+                        display="menu"
+                      ></p-columnFilter>
                       <p-sortIcon field="partNo"></p-sortIcon>
                     </div>
                   </th>
                   <th pSortableColumn="consumed" pResizableColumn>
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Consumed
-                      <p-columnFilter type="text" field="consumed" display="menu"></p-columnFilter>
+                      <p-columnFilter
+                        type="text"
+                        field="consumed"
+                        display="menu"
+                      ></p-columnFilter>
                       <p-sortIcon field="consumed"></p-sortIcon>
                     </div>
                   </th>
@@ -564,47 +890,59 @@
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr>
-
                   <td>
-                    <span pTooltip="{{data.inventoryName}}" tooltipPosition="bottom"> {{data.inventoryName}}</span>
+                    <span
+                      pTooltip="{{ data.inventoryName }}"
+                      tooltipPosition="bottom"
+                    >
+                      {{ data.inventoryName }}</span
+                    >
                   </td>
                   <td>
-                    <span pTooltip="{{data.rob}}" tooltipPosition="bottom"> {{data.rob}}</span>
+                    <span pTooltip="{{ data.rob }}" tooltipPosition="bottom">
+                      {{ data.rob }}</span
+                    >
                   </td>
                   <td>
-                    <span pTooltip="{{data.drawingNumber}}" tooltipPosition="bottom"> {{data.drawingNumber}}</span>
+                    <span
+                      pTooltip="{{ data.drawingNumber }}"
+                      tooltipPosition="bottom"
+                    >
+                      {{ data.drawingNumber }}</span
+                    >
                   </td>
                   <td>
-                    {{data.partNo}}
+                    {{ data.partNo }}
                   </td>
                   <td>
-                    {{data.consumed}}
+                    {{ data.consumed }}
                   </td>
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                  <td colspan="7" style="text-align: center">No Data found.</td>
                 </tr>
               </ng-template>
             </p-table>
           </div>
-
         </div>
       </div>
     </div>
   </div>
 </div>
 
-
-
-
-<div class="modal fade" id="openModalJobDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true" data-bs-backdrop="static">
+<div
+  class="modal fade"
+  id="openModalJobDetail"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+  data-bs-backdrop="static"
+>
   <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
     <div class="modal-content border-0">
-
-
       <!-- <div class="modal-header">
         <div class="col-xl-6 col-lg-12">
           <h5 class="modal-title ">Maintenance Detail: <span class="text-primary">
@@ -620,8 +958,8 @@
           </div>
         </div>
       </div> -->
-     
-      <div class="modal-body" style="font-weight: 400;">
+
+      <div class="modal-body" style="font-weight: 400">
         <form [formGroup]="searchForm">
           <!-- <div class="card mb-3">
             <div class="card-header bg-light">
@@ -779,174 +1117,286 @@
             </div>
           </div> -->
 
-<div class="card custom-card mb-2 shadow-sm border-0 mt-2">
-  <div class="card-body p-3">
-    <div class="d-flex align-items-center mb-2">
-      <div
-        class="icon-wrapper bg-light-primary text-primary me-3 d-flex align-items-center justify-content-center rounded-circle"
-        style="width: 50px; height: 50px;">
-        <i class="fas fa-cogs fs-3"></i>
-      </div>
-      <div class="flex-grow-1">
-        <h4 class="fw-bold mb-1 text-dark">
-          {{ MaintenanceForecast?.jobName | titlecase }}
-          <span *ngIf="MaintenanceForecast?.frequency > 0 || MaintenanceForecast?.alternateFrequency > 0"
-            class="text-muted mx-1">-</span>
-          <span *ngIf="MaintenanceForecast?.frequency > 0" class="text-primary">
-            {{MaintenanceForecast?.frequency}} {{MaintenanceForecast?.frequencyType}}
-          </span>
-          <span *ngIf="MaintenanceForecast?.frequency > 0 && MaintenanceForecast?.alternateFrequency > 0"
-            class="text-muted mx-1">|</span>
-          <span *ngIf="MaintenanceForecast?.alternateFrequency > 0" class="text-purple">
-            {{MaintenanceForecast?.alternateFrequency}} {{MaintenanceForecast?.alternateFrequencyType}}
-          </span>
-        </h4>
-        <span class="text-muted">Job Code: <span class="text-primary">{{MaintenanceForecast?.jobCode}}</span></span>
-      </div>
-      <div class="ms-3">
-        <button type="button" class="btn btn-danger form-small m-r-5" (click)="openModal(this.WorkOrderId)"
-          (click)="CloseJobDetail()" data-mdb-dismiss="modal">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="card custom-card mb-2 shadow-sm border-0">
-  <div class="card-body p-2">
-    <div class="row pt-2 pb-2">
-      <div class="col border-end d-flex align-items-center justify-content-center">
-        <i class="fas fa-tags text-primary me-2 fs-3"></i>
-        <div class="text-start">
-          <div class="text-muted fs--1">Category</div>
-          <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.categoryName || '-'}}</div>
-        </div>
-      </div>
-      <div class="col border-end d-flex align-items-center justify-content-center">
-        <i class="far fa-user text-primary me-2 fs-3"></i>
-        <div class="text-start">
-          <div class="text-muted fs--1">Responsibility</div>
-          <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.positionName || '-'}}</div>
-        </div>
-      </div>
-      <div class="col border-end d-flex align-items-center justify-content-center">
-        <i class="fas fa-clipboard-list text-success me-2 fs-3"></i>
-        <div class="text-start">
-          <div class="text-muted fs--1">Job Type</div>
-          <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.jobType || '-'}}</div>
-        </div>
-      </div>
-      <div class="col border-end d-flex align-items-center justify-content-center">
-        <i class="fas fa-users text-warning me-2 fs-3"></i>
-        <div class="text-start">
-          <div class="text-muted fs--1">Job Group</div>
-          <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.jobGroup || '-'}}</div>
-        </div>
-      </div>
-      <div class="col d-flex align-items-center justify-content-center">
-        <i class="far fa-star text-danger me-2 fs-3"></i>
-        <div class="text-start">
-          <div class="text-muted fs--1">Priority</div>
-          <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.priorityName || '-'}}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="row g-3">
-  <div class="col-lg-5">
-    <div class="card custom-card shadow-sm border-0 mb-2">
-      <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
-        <h6 class="text-dark fw-bold mb-0"><i class="fas fa-cog text-primary me-2"></i>COMPONENT INFORMATION</h6>
-      </div>
-      <div class="card-body">
-        <div class="d-flex justify-content-between border-bottom py-2">
-          <span class="text-muted fs--1">Component Code</span>
-          <span class="fw-bold text-primary fs--1">{{MaintenanceForecast?.shipComponentCode}}</span>
-        </div>
-        <div class="d-flex justify-content-between border-bottom py-2">
-          <span class="text-muted fs--1">Component Name</span>
-          <span class="fw-bold text-primary fs--1">{{MaintenanceForecast?.shipComponentName}}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-7">
-    <div class="card custom-card shadow-sm border-0 mb-2">
-      <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
-        <h6 class="text-dark fw-bold mb-0"><i class="far fa-calendar-alt text-primary me-2"></i>SCHEDULE & DATES</h6>
-      </div>
-      <div class="card-body">
-        <div class="row g-2 mb-2">
-          <div class="col-4">
-            <div class="date-box bg-light rounded text-center p-2 border">
-              <div class="text-muted fs--1 mb-1"><i class="far fa-calendar text-primary me-1"></i>Last Done Date</div>
-              <div class="fw-bold text-primary">{{MaintenanceForecast?.lastDoneDate | date:'dd-MMM-yyyy' || '-'}}</div>
-            </div>
-          </div>
-          <div class="col-4">
-            <div class="date-box bg-light rounded text-center p-2 border">
-              <div class="text-muted fs--1 mb-1"><i class="far fa-calendar-check text-success me-1"></i>Next Schedule
-                Date</div>
-              <div class="fw-bold text-success">{{MaintenanceForecast?.nextScheduleDate | date:'dd-MMM-yyyy' || '-'}}
+          <div class="card custom-card mb-2 shadow-sm border-0 mt-2">
+            <div class="card-body p-3">
+              <div class="d-flex align-items-center mb-2">
+                <div
+                  class="icon-wrapper bg-light-primary text-primary me-3 d-flex align-items-center justify-content-center rounded-circle"
+                  style="width: 50px; height: 50px"
+                >
+                  <i class="fas fa-cogs fs-3"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <h4 class="fw-bold mb-1 text-dark">
+                    {{ MaintenanceForecast?.jobName | titlecase }}
+                    <span
+                      *ngIf="
+                        MaintenanceForecast?.frequency > 0 ||
+                        MaintenanceForecast?.alternateFrequency > 0
+                      "
+                      class="text-muted mx-1"
+                      >-</span
+                    >
+                    <span
+                      *ngIf="MaintenanceForecast?.frequency > 0"
+                      class="text-primary"
+                    >
+                      {{ MaintenanceForecast?.frequency }}
+                      {{ MaintenanceForecast?.frequencyType }}
+                    </span>
+                    <span
+                      *ngIf="
+                        MaintenanceForecast?.frequency > 0 &&
+                        MaintenanceForecast?.alternateFrequency > 0
+                      "
+                      class="text-muted mx-1"
+                      >|</span
+                    >
+                    <span
+                      *ngIf="MaintenanceForecast?.alternateFrequency > 0"
+                      class="text-purple"
+                    >
+                      {{ MaintenanceForecast?.alternateFrequency }}
+                      {{ MaintenanceForecast?.alternateFrequencyType }}
+                    </span>
+                  </h4>
+                  <span class="text-muted"
+                    >Job Code:
+                    <span class="text-primary">{{
+                      MaintenanceForecast?.jobCode
+                    }}</span></span
+                  >
+                </div>
+                <div class="ms-3">
+                  <button
+                    type="button"
+                    class="btn btn-danger form-small m-r-5"
+                    (click)="openModal(this.WorkOrderId)"
+                    (click)="CloseJobDetail()"
+                    data-mdb-dismiss="modal"
+                  >
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-          <div class="col-4">
-            <div class="date-box bg-light rounded text-center p-2 border">
-              <div class="text-muted fs--1 mb-1"><i class="far fa-calendar-plus text-warning me-1"></i>Est. Schedule
-                Date</div>
-              <div class="fw-bold text-warning">{{MaintenanceForecast?.estScheduleDate | date:'dd-MMM-yyyy' || '-'}}
+
+          <div class="card custom-card mb-2 shadow-sm border-0">
+            <div class="card-body p-2">
+              <div class="row pt-2 pb-2">
+                <div
+                  class="col border-end d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-tags text-primary me-2 fs-3"></i>
+                  <div class="text-start">
+                    <div class="text-muted fs--1">Category</div>
+                    <div class="fw-bold text-primary fs--1">
+                      {{ MaintenanceForecast?.categoryName || "-" }}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col border-end d-flex align-items-center justify-content-center"
+                >
+                  <i class="far fa-user text-primary me-2 fs-3"></i>
+                  <div class="text-start">
+                    <div class="text-muted fs--1">Responsibility</div>
+                    <div class="fw-bold text-primary fs--1">
+                      {{ MaintenanceForecast?.positionName || "-" }}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col border-end d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-clipboard-list text-success me-2 fs-3"></i>
+                  <div class="text-start">
+                    <div class="text-muted fs--1">Job Type</div>
+                    <div class="fw-bold text-primary fs--1">
+                      {{ MaintenanceForecast?.jobType || "-" }}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col border-end d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-users text-warning me-2 fs-3"></i>
+                  <div class="text-start">
+                    <div class="text-muted fs--1">Job Group</div>
+                    <div class="fw-bold text-primary fs--1">
+                      {{ MaintenanceForecast?.jobGroup || "-" }}
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col d-flex align-items-center justify-content-center"
+                >
+                  <i class="far fa-star text-danger me-2 fs-3"></i>
+                  <div class="text-start">
+                    <div class="text-muted fs--1">Priority</div>
+                    <div class="fw-bold text-primary fs--1">
+                      {{ MaintenanceForecast?.priorityName || "-" }}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+
+          <div class="row g-3">
+            <div class="col-lg-5">
+              <div class="card custom-card shadow-sm border-0 mb-2">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                  <h6 class="text-dark fw-bold mb-0">
+                    <i class="fas fa-cog text-primary me-2"></i>COMPONENT
+                    INFORMATION
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between border-bottom py-2"
+                  >
+                    <span class="text-muted fs--1">Component Code</span>
+                    <span class="fw-bold text-primary fs--1">{{
+                      MaintenanceForecast?.shipComponentCode
+                    }}</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between border-bottom py-2"
+                  >
+                    <span class="text-muted fs--1">Component Name</span>
+                    <span class="fw-bold text-primary fs--1">{{
+                      MaintenanceForecast?.shipComponentName
+                    }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card custom-card shadow-sm border-0 mb-2">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                  <h6 class="text-dark fw-bold mb-0">
+                    <i class="far fa-calendar-alt text-primary me-2"></i
+                    >SCHEDULE & DATES
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <div class="row g-2 mb-2">
+                    <div class="col-4">
+                      <div
+                        class="date-box bg-light rounded text-center p-2 border"
+                      >
+                        <div class="text-muted fs--1 mb-1">
+                          <i class="far fa-calendar text-primary me-1"></i>Last
+                          Done Date
+                        </div>
+                        <div class="fw-bold text-primary">
+                          {{
+                            MaintenanceForecast?.lastDoneDate
+                              | date: "dd-MMM-yyyy" || "-"
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div
+                        class="date-box bg-light rounded text-center p-2 border"
+                      >
+                        <div class="text-muted fs--1 mb-1">
+                          <i class="far fa-calendar-check text-success me-1"></i
+                          >Next Schedule Date
+                        </div>
+                        <div class="fw-bold text-success">
+                          {{
+                            MaintenanceForecast?.nextScheduleDate
+                              | date: "dd-MMM-yyyy" || "-"
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div
+                        class="date-box bg-light rounded text-center p-2 border"
+                      >
+                        <div class="text-muted fs--1 mb-1">
+                          <i class="far fa-calendar-plus text-warning me-1"></i
+                          >Est. Schedule Date
+                        </div>
+                        <div class="fw-bold text-warning">
+                          {{
+                            MaintenanceForecast?.estScheduleDate
+                              | date: "dd-MMM-yyyy" || "-"
+                          }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="card mb-2">
             <div class="card-header bg-light">
-
               <div class="row mt-0">
-                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2"
-                  aria-expanded="false" aria-controls="dispatch2">
-                  <h5 class="proper-case" style="font-size: medium;"><span
-                      class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
-                    Procedure</h5>
+                <div
+                  class="col-xl-6 col-lg-12"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#dispatch2"
+                  aria-expanded="false"
+                  aria-controls="dispatch2"
+                >
+                  <h5 class="proper-case" style="font-size: medium">
+                    <span
+                      class="fas fa-caret-right accordion-icon me-3"
+                      data-fa-transform="shrink-2"
+                    ></span
+                    >Maintenance Procedure
+                  </h5>
                 </div>
-                 <div class="col-xl-6 col-lg-12 text-end">
-                <button class="btn btn-primary form-small m-r-5 text-white" data-bs-toggle="tooltip" data-bs-placement="top"
-                    pTooltip="View Attachment Details" tooltipPosition="bottom" aria-label="View" 
-                    (click)="$event.stopPropagation(); onView()">
+                <div class="col-xl-6 col-lg-12 text-end">
+                  <button
+                    class="btn btn-primary form-small m-r-5 text-white"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    pTooltip="View Attachment Details"
+                    tooltipPosition="bottom"
+                    aria-label="View"
+                    (click)="$event.stopPropagation(); onView()"
+                  >
                     <i class="fas fa-paperclip" aria-hidden="true"></i>
-                </button>
-            </div>
+                  </button>
+                </div>
               </div>
             </div>
-            <hr class="m-0">
+            <hr class="m-0" />
             <div class="card-body fs--1 collapse" id="dispatch2">
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <div class='divProc' style="min-height: 300px;">                                      
-<div id="divSaf" class="px-1 py-1">
-  <ng-container *ngIf="SafetyProcedureData?.length > 1">
-    <span class="fw-bold">Safety Procedure</span>     
-    <div *ngFor="let item of SafetyProcedureData" [innerHTML]="formatRemarks(item)"></div>
-  </ng-container>
-</div>
+                    <div class="divProc" style="min-height: 300px">
+                      <div id="divSaf" class="px-1 py-1">
+                        <ng-container *ngIf="SafetyProcedureData?.length > 1">
+                          <span class="fw-bold">Safety Procedure</span>
+                          <div
+                            *ngFor="let item of SafetyProcedureData"
+                            [innerHTML]="formatRemarks(item)"
+                          ></div>
+                        </ng-container>
+                      </div>
 
-
-<div id="divOp" class="px-1 py-1">
-  <ng-container *ngIf="OperationalProcedureData?.length > 1">
-    <span class="fw-bold">Operational Procedure</span>
-    <div *ngFor="let item of OperationalProcedureData" [innerHTML]="formatRemarks(item)"></div>
-  </ng-container>
-</div>
-
+                      <div id="divOp" class="px-1 py-1">
+                        <ng-container
+                          *ngIf="OperationalProcedureData?.length > 1"
+                        >
+                          <span class="fw-bold">Operational Procedure</span>
+                          <div
+                            *ngFor="let item of OperationalProcedureData"
+                            [innerHTML]="formatRemarks(item)"
+                          ></div>
+                        </ng-container>
+                      </div>
                     </div>
                   </fieldset>
                 </div>
@@ -955,133 +1405,230 @@
           </div>
 
           <div class="card mb-2 border-primary" *ngIf="showAttachmentSection">
-    <div class="card-header bg-light">
-        <div class="row mt-0">
-            <div class="col-xl-11 col-lg-10" type="button" data-bs-toggle="collapse" data-bs-target="#dispatchAttachments" aria-expanded="true" aria-controls="dispatchAttachments">
-                <h5 class="proper-case mb-0 " style="font-size: medium;">
-                    <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Attachment Details
-                </h5>
-            </div>
-            <div class="col-xl-1 col-lg-2 text-end">
-                <button class="btn btn-danger form-small m-r-5" (click)="$event.stopPropagation(); showAttachmentSection = false">
-                     <i class="fas fa-times"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <hr class="m-0 border-primary">
-    
-    <div class="card-body fs--1 collapse show" id="dispatchAttachments"> 
-        <div class="row">
-            <div class="col-xl-12 col-lg-12">
-                <p-table #dt1 [value]="procedureAttachments" [rowHover]="true" [scrollable]="true" scrollHeight="300px" 
-                         dataKey="filename" [resizableColumns]="true" responsiveLayout="stack" 
-                         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
-                  
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <th pSortableColumn="attachmentType" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Attachment Type
-                          <p-columnFilter type="text" field="attachmentType" display="menu"></p-columnFilter>
-                          <p-sortIcon field="attachmentType"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="filename" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          File Name
-                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
-                          <p-sortIcon field="filename"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="description" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Description
-                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
-                          <p-sortIcon field="description"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="filesize" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Size
-                          <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
-                          <p-sortIcon field="filesize"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="filess" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">Action</div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <td pTooltip="{{data.attachmentType}}" tooltipPosition="bottom">
-                        <span [ngClass]="{'red':data.isDeleted==true}" class="px-2 m-r-5">
-                          {{data.attachmentType}}
-                        </span>    
-                      </td>
-                      <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
-                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
-                      </td>
-                      <td pTooltip="{{data.description}}" tooltipPosition="bottom">
-                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
-                      </td>
-                      <td>
-                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.fileSize}} KB</span>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
-                          <i class="fas fa-paperclip text-primary"></i>
-                        </a>
-                      </td>
-                    </tr>
-                  </ng-template>
-                  
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-            </div>
-        </div>
-    </div>
-</div>
-
-          <div class="card mb-3">
             <div class="card-header bg-light">
-
               <div class="row mt-0">
-                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3"
-                  aria-expanded="false" aria-controls="dispatch3">
-                  <h5 class="proper-case" style="font-size: medium;"><span
-                      class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
-                    Reference</h5>
+                <div
+                  class="col-xl-11 col-lg-10"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#dispatchAttachments"
+                  aria-expanded="true"
+                  aria-controls="dispatchAttachments"
+                >
+                  <h5 class="proper-case mb-0" style="font-size: medium">
+                    <span
+                      class="fas fa-caret-right accordion-icon me-3"
+                      data-fa-transform="shrink-2"
+                    ></span
+                    >Attachment Details
+                  </h5>
+                </div>
+                <div class="col-xl-1 col-lg-2 text-end">
+                  <button
+                    class="btn btn-danger form-small m-r-5"
+                    (click)="
+                      $event.stopPropagation(); showAttachmentSection = false
+                    "
+                  >
+                    <i class="fas fa-times"></i>
+                  </button>
                 </div>
               </div>
             </div>
-            <hr class="m-0">
-            <div class="card-body fs--1 collapse" id="dispatch3">
+            <hr class="m-0 border-primary" />
 
+            <div class="card-body fs--1 collapse show" id="dispatchAttachments">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <p-table
+                    #dt1
+                    [value]="procedureAttachments"
+                    [rowHover]="true"
+                    [scrollable]="true"
+                    scrollHeight="300px"
+                    dataKey="filename"
+                    [resizableColumns]="true"
+                    responsiveLayout="stack"
+                    styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                  >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th pSortableColumn="attachmentType" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Attachment Type
+                            <p-columnFilter
+                              type="text"
+                              field="attachmentType"
+                              display="menu"
+                            ></p-columnFilter>
+                            <p-sortIcon field="attachmentType"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="filename" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            File Name
+                            <p-columnFilter
+                              type="text"
+                              field="filename"
+                              display="menu"
+                            ></p-columnFilter>
+                            <p-sortIcon field="filename"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="description" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Description
+                            <p-columnFilter
+                              type="text"
+                              field="description"
+                              display="menu"
+                            ></p-columnFilter>
+                            <p-sortIcon field="description"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="filesize" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Size
+                            <p-columnFilter
+                              type="text"
+                              field="filesize"
+                              display="menu"
+                            ></p-columnFilter>
+                            <p-sortIcon field="filesize"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="filess" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Action
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <td
+                          pTooltip="{{ data.attachmentType }}"
+                          tooltipPosition="bottom"
+                        >
+                          <span
+                            [ngClass]="{ red: data.isDeleted == true }"
+                            class="px-2 m-r-5"
+                          >
+                            {{ data.attachmentType }}
+                          </span>
+                        </td>
+                        <td
+                          pTooltip="{{ data.filename }}"
+                          tooltipPosition="bottom"
+                        >
+                          <span [ngClass]="{ red: data.isDeleted == true }">{{
+                            data.filename
+                          }}</span>
+                        </td>
+                        <td
+                          pTooltip="{{ data.description }}"
+                          tooltipPosition="bottom"
+                        >
+                          <span [ngClass]="{ red: data.isDeleted == true }">{{
+                            data.description
+                          }}</span>
+                        </td>
+                        <td>
+                          <span [ngClass]="{ red: data.isDeleted == true }"
+                            >{{ data.fileSize }} KB</span
+                          >
+                        </td>
+                        <td>
+                          <a
+                            href="javascript:void(0)"
+                            (click)="showAttachment(data.filePath)"
+                            pTooltip="Show & Download Attachment"
+                            tooltipPosition="bottom"
+                          >
+                            <i class="fas fa-paperclip text-primary"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center">
+                          No Data found.
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header bg-light">
+              <div class="row mt-0">
+                <div
+                  class="col-xl-6 col-lg-12"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#dispatch3"
+                  aria-expanded="false"
+                  aria-controls="dispatch3"
+                >
+                  <h5 class="proper-case" style="font-size: medium">
+                    <span
+                      class="fas fa-caret-right accordion-icon me-3"
+                      data-fa-transform="shrink-2"
+                    ></span
+                    >Maintenance Reference
+                  </h5>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0" />
+            <div class="card-body fs--1 collapse" id="dispatch3">
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                     <div class='divProc' style="min-height: 300px;" class="px-1 py-1">             
-                      <div id='divSaf' *ngIf="MaintenanceForecast?.documentReference">
-                          <span class="fw-bold">Document Reference</span>
+                    <div
+                      class="divProc"
+                      style="min-height: 300px"
+                      class="px-1 py-1"
+                    >
+                      <div
+                        id="divSaf"
+                        *ngIf="MaintenanceForecast?.documentReference"
+                      >
+                        <span class="fw-bold">Document Reference</span>
                         <span>
-                          <div [innerHTML]="formatRemarks(MaintenanceForecast?.documentReference)"></div></span>
-                          <!-- <label>{{MaintenanceForecast?.documentReference}}</label>
+                          <div
+                            [innerHTML]="
+                              formatRemarks(
+                                MaintenanceForecast?.documentReference
+                              )
+                            "
+                          ></div
+                        ></span>
+                        <!-- <label>{{MaintenanceForecast?.documentReference}}</label>
                            </span> -->
                       </div>
-                      
-                      <div id='divOp' *ngIf="MaintenanceForecast?.scheduleReference">
-                       <span class="fw-bold">Procedure Reference</span>
+
+                      <div
+                        id="divOp"
+                        *ngIf="MaintenanceForecast?.scheduleReference"
+                      >
+                        <span class="fw-bold">Procedure Reference</span>
                         <span>
-                           <div [innerHTML]="formatRemarks(MaintenanceForecast?.scheduleReference)"></div>
+                          <div
+                            [innerHTML]="
+                              formatRemarks(
+                                MaintenanceForecast?.scheduleReference
+                              )
+                            "
+                          ></div>
                           <!-- <label> {{MaintenanceForecast?.scheduleReference}}</label><br> -->
-                           </span>
+                        </span>
                       </div>
                     </div>
                   </fieldset>
@@ -1091,17 +1638,20 @@
           </div>
         </form>
       </div>
-
     </div>
   </div>
 </div>
 
-
-
-
-<div class="modal fade" id="openModalJSA" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog mt-6  modal-lg" role="document">
+<div
+  class="modal fade"
+  id="openModalJSA"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+  data-bs-backdrop="static"
+>
+  <div class="modal-dialog mt-6 modal-lg" role="document">
     <div class="modal-content border-0">
       <form>
         <div class="modal-header">
@@ -1110,65 +1660,114 @@
           </div>
           <div class="col-xl-6 col-lg-12">
             <div class="float-end">
-              <button type="button" class="btn btn-danger form-small m-r-5" (click)="openModal(this.WorkOrderId)"
-                (click)="CloseJSA()" data-mdb-dismiss="modal">
+              <button
+                type="button"
+                class="btn btn-danger form-small m-r-5"
+                (click)="openModal(this.WorkOrderId)"
+                (click)="CloseJSA()"
+                data-mdb-dismiss="modal"
+              >
                 <i class="fas fa-ban"></i>
               </button>
             </div>
           </div>
-
         </div>
-        <div class="modal-body" style="font-weight: 400;">
+        <div class="modal-body" style="font-weight: 400">
           <div class="form">
             <div class="table-responsive scrollbar">
-              <table id="tblJSA"
-                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden table-striped">
+              <table
+                id="tblJSA"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden table-striped"
+              >
                 <thead>
-                  <tr style="background-color: #1C3451; color: #fff;">
-                    <th style="width: 40px;">S.No.</th>
+                  <tr style="background-color: #1c3451; color: #fff">
+                    <th style="width: 40px">S.No.</th>
                     <th>Question</th>
-                    <th style="width: 150px;">Select Answer</th>
+                    <th style="width: 150px">Select Answer</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let x of JSAData">
                     <td>
-                      {{x.serialNumber}}
-                      <label hidden id="{{x.jsaId}}" class="m-0">{{WorkOrderId}}</label>
-                      <span hidden>{{x.jsaId}}</span>
+                      {{ x.serialNumber }}
+                      <label hidden id="{{ x.jsaId }}" class="m-0">{{
+                        WorkOrderId
+                      }}</label>
+                      <span hidden>{{ x.jsaId }}</span>
                     </td>
                     <td>
-                      {{x.question}}
+                      {{ x.question }}
                     </td>
                     <td>
                       <fieldset id="group1" class="form-group mb-0">
-                        <input type="radio" *ngIf="x.options=='Yes/No'" [attr.checked]="x.answer == 'Yes' ? true : null"
-                          value="Yes" name='{{x.jsaId}}' disabled>&nbsp; <label *ngIf="x.options=='Yes/No'"
-                          class="m-r-5"> Yes</label>
+                        <input
+                          type="radio"
+                          *ngIf="x.options == 'Yes/No'"
+                          [attr.checked]="x.answer == 'Yes' ? true : null"
+                          value="Yes"
+                          name="{{ x.jsaId }}"
+                          disabled
+                        />&nbsp;
+                        <label *ngIf="x.options == 'Yes/No'" class="m-r-5">
+                          Yes</label
+                        >
 
-                        <input type="radio" *ngIf="x.options=='Yes/No'" [attr.checked]="x.answer == 'No' ? true : null"
-                          value="No" name='{{x.jsaId}}' disabled>&nbsp; <label *ngIf="x.options=='Yes/No'"
-                          class="m-r-5"> No</label>
+                        <input
+                          type="radio"
+                          *ngIf="x.options == 'Yes/No'"
+                          [attr.checked]="x.answer == 'No' ? true : null"
+                          value="No"
+                          name="{{ x.jsaId }}"
+                          disabled
+                        />&nbsp;
+                        <label *ngIf="x.options == 'Yes/No'" class="m-r-5">
+                          No</label
+                        >
 
-                        <input type="radio" [attr.checked]="x.answer == 'True' ? true : null"
-                          *ngIf="x.options=='True/False'" value="True" name='{{x.jsaId}}' disabled>&nbsp;<label
-                          *ngIf="x.options=='True/False'" class="m-r-5"> True</label>
-                        <input type="radio" [attr.checked]="x.answer == 'False' ? true : null"
-                          *ngIf="x.options=='True/False'" value="False" name='{{x.jsaId}}' disabled>&nbsp;<label
-                          *ngIf="x.options=='True/False'" class="m-r-5"> False</label>
+                        <input
+                          type="radio"
+                          [attr.checked]="x.answer == 'True' ? true : null"
+                          *ngIf="x.options == 'True/False'"
+                          value="True"
+                          name="{{ x.jsaId }}"
+                          disabled
+                        />&nbsp;<label
+                          *ngIf="x.options == 'True/False'"
+                          class="m-r-5"
+                        >
+                          True</label
+                        >
+                        <input
+                          type="radio"
+                          [attr.checked]="x.answer == 'False' ? true : null"
+                          *ngIf="x.options == 'True/False'"
+                          value="False"
+                          name="{{ x.jsaId }}"
+                          disabled
+                        />&nbsp;<label
+                          *ngIf="x.options == 'True/False'"
+                          class="m-r-5"
+                        >
+                          False</label
+                        >
 
-                        <input type="radio" value="NA" [attr.checked]="x.answer == 'NA' ? true : null"
-                          name='{{x.jsaId}}' disabled> N/A
+                        <input
+                          type="radio"
+                          value="NA"
+                          [attr.checked]="x.answer == 'NA' ? true : null"
+                          name="{{ x.jsaId }}"
+                          disabled
+                        />
+                        N/A
                       </fieldset>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-
           </div>
         </div>
-        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+        <div class="modal-footer" style="background: #f5f5f5; padding: 0.5rem">
           <!-- <button type="button" class="btn btn-secondary" (click)="CloseJSA()" data-mdb-dismiss="modal">
             Close
           </button>
@@ -1179,52 +1778,95 @@
   </div>
 </div>
 
-
-
-<a (click)="SideNavLoad()" class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+<a
+  (click)="SideNavLoad()"
+  class="card setting-toggle"
+  href="#settings-offcanvas"
+  data-bs-toggle="offcanvas"
+>
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
-    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
-      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
-    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
+    <div
+      class="bg-soft-primary position-relative rounded-start"
+      style="height: 34px; width: 28px"
+    >
+      <div class="settings-popover" style="top: 15%">
+        <i class="fa fa-search" aria-hidden="true"></i>
+      </div>
+    </div>
+    <small
+      class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"
+      >Search</small
+    >
   </div>
 </a>
 
-<div class="offcanvas offcanvas-end settings-panel border-0" id="settings-offcanvas" tabindex="-1"
-  aria-labelledby="settings-offcanvas">
+<div
+  class="offcanvas offcanvas-end settings-panel border-0"
+  id="settings-offcanvas"
+  tabindex="-1"
+  aria-labelledby="settings-offcanvas"
+>
   <div class="offcanvas-header settings-panel-header bg-primary">
     <div class="z-index-1 py-1 light">
       <h5 class="text-white">Search</h5>
     </div>
-    <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
-      aria-label="Close"></button>
+    <button
+      class="btn-close btn-close-white z-index-1 mt-0"
+      type="button"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
   </div>
   <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
-    <form [formGroup]="maintenanceHistorySearchForm" (ngSubmit)="SearchSubmit()">
+    <form
+      [formGroup]="maintenanceHistorySearchForm"
+      (ngSubmit)="SearchSubmit()"
+    >
       <div class="py-2 px-3 bg-light border mb-2">
         <div class="form-group mb-0">
-          <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <p-radioButton
+            class="m-r-10"
+            [value]="8"
+            formControlName="filterType"
+          ></p-radioButton>
           <label class="form-group mb-0">Match All</label>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-          <p-radioButton [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType"
-            class=" m-r-10"></p-radioButton>
+          <p-radioButton
+            [value]="9"
+            [(ngModel)]="FilterToggle"
+            formControlName="filterType"
+            class="m-r-10"
+          ></p-radioButton>
           <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
-      <hr>
+      <hr />
       <div class="row g-3 mb-3">
         <div class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" formControlName="components"
-            class="multiselect-dropdown" [settings]="dropdownComponentSetting"
-            (onSelect)="onDirectComponentSelect($event)" (onSelectAll)="onDirectComponentSelectAll($event)"
+          <ng-multiselect-dropdown
+            placeholder="Select Components"
+            [data]="componentData"
+            formControlName="components"
+            class="multiselect-dropdown"
+            [settings]="dropdownComponentSetting"
+            (onSelect)="onDirectComponentSelect($event)"
+            (onSelectAll)="onDirectComponentSelectAll($event)"
             (onDeSelect)="onDirectComponentDeSelect($event)"
-            (onDeSelectAll)="onDirectComponentDeSelectAll($event)"></ng-multiselect-dropdown>
+            (onDeSelectAll)="onDirectComponentDeSelectAll($event)"
+          ></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities"
-            formControlName="responsibilityIds" class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting"
-            (onSelect)="onResponsibilyDirectSelect($event)" (onSelectAll)="onResponsibilyDirectSelectAll($event)"
+          <ng-multiselect-dropdown
+            placeholder="Select Responsibility"
+            [data]="responsibilities"
+            formControlName="responsibilityIds"
+            class="multiselect-dropdown"
+            [settings]="dropdownResponsibiltySetting"
+            (onSelect)="onResponsibilyDirectSelect($event)"
+            (onSelectAll)="onResponsibilyDirectSelectAll($event)"
             (onDeSelect)="onResponsibilyDirectDeSelect($event)"
-            (onDeSelectAll)="onResponsibilyDirectDeSelectAll($event)"></ng-multiselect-dropdown>
+            (onDeSelectAll)="onResponsibilyDirectDeSelectAll($event)"
+          ></ng-multiselect-dropdown>
         </div>
       </div>
       <div class="row g-3 mb-3">
@@ -1236,9 +1878,17 @@
         </option>
       </select> -->
           <div class="dropdownwithset">
-            <p-dropdown [options]="jobTypes" optionLabel="jobType" dataKey="jobTypeId" optionValue="jobTypeId"
-              formControlName="jobTypeId" [filter]="true" filterBy="jobType" [showClear]="true"
-              placeholder="Select Job Type">
+            <p-dropdown
+              [options]="jobTypes"
+              optionLabel="jobType"
+              dataKey="jobTypeId"
+              optionValue="jobTypeId"
+              formControlName="jobTypeId"
+              [filter]="true"
+              filterBy="jobType"
+              [showClear]="true"
+              placeholder="Select Job Type"
+            >
               <ng-template pTemplate="jobTypes" let-selectedOption>
                 <div class="flex align-items-center gap-2">
                   <div>{{ selectedOption.jobType }}</div>
@@ -1260,9 +1910,17 @@
         </option>
       </select> -->
           <div class="dropdownwithset">
-            <p-dropdown [options]="jobGroups" optionLabel="jobGroup" dataKey="jobGroupId" optionValue="jobGroupId"
-              formControlName="jobGroupId" [filter]="true" filterBy="jobGroup" [showClear]="true"
-              placeholder="Select Maintenance Group">
+            <p-dropdown
+              [options]="jobGroups"
+              optionLabel="jobGroup"
+              dataKey="jobGroupId"
+              optionValue="jobGroupId"
+              formControlName="jobGroupId"
+              [filter]="true"
+              filterBy="jobGroup"
+              [showClear]="true"
+              placeholder="Select Maintenance Group"
+            >
               <ng-template pTemplate="jobGroups" let-selectedOption>
                 <div class="flex align-items-center gap-2">
                   <div>{{ selectedOption.jobGroup }}</div>
@@ -1280,9 +1938,15 @@
       <div class="row g-3 mb-3">
         <div class="col-sm">
           <fieldset class="form-group mb-0">
-            <select class="form-control form-small form-select" id="basicSelect" maxlength="500"
-              formControlName="frequencyType">
-              <option value="" selected="" disabled>Select Frequency Type</option>
+            <select
+              class="form-control form-small form-select"
+              id="basicSelect"
+              maxlength="500"
+              formControlName="frequencyType"
+            >
+              <option value="" selected="" disabled>
+                Select Frequency Type
+              </option>
               <option value="Hourly">Counter Based</option>
               <option value="Weekly">Weekly</option>
               <option value="Monthly">Monthly</option>
@@ -1293,8 +1957,13 @@
         <div class="col-sm">
           <!-- <label>Frequency</label> -->
           <fieldset class="form-group mb-0">
-            <input class="form-control form-small" min="0" type="number" placeholder="Frequency"
-              formControlName="frequency">
+            <input
+              class="form-control form-small"
+              min="0"
+              type="number"
+              placeholder="Frequency"
+              formControlName="frequency"
+            />
           </fieldset>
         </div>
       </div>
@@ -1302,57 +1971,110 @@
         <div class="col-sm">
           <label>From date</label>
           <fieldset class="form-group mb-0">
-            <input #date required class="form-control datetimepicker form-small m-r-10" [max]="today" type="date"
-              formControlName="fromDate" (change)="checkDates()">
+            <input
+              #date
+              required
+              class="form-control datetimepicker form-small m-r-10"
+              [max]="today"
+              type="date"
+              formControlName="fromDate"
+              (change)="checkDates()"
+            />
           </fieldset>
         </div>
         <div class="col-sm">
           <label>To date</label>
           <fieldset class="form-group mb-0">
-            <input required class="form-control datetimepicker form-small m-r-5" (change)="checkDates()" [max]="today"
-              type="date" formControlName="toDate">
+            <input
+              required
+              class="form-control datetimepicker form-small m-r-5"
+              (change)="checkDates()"
+              [max]="today"
+              type="date"
+              formControlName="toDate"
+            />
           </fieldset>
         </div>
       </div>
       <div class="row g-3 mb-3">
         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical"
-            formControlName="componentCritical">
-          <label class="form-check-label text-bold-600 " for="">Component Critical</label>
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="ComponentCritical"
+            formControlName="componentCritical"
+          />
+          <label class="form-check-label text-bold-600" for=""
+            >Component Critical</label
+          >
         </div>
         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="MaintenanceCritical"
-            formControlName="maintenanceCritical">
-          <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="MaintenanceCritical"
+            formControlName="maintenanceCritical"
+          />
+          <label class="form-check-label text-bold-600" for=""
+            >Maintenance Critical</label
+          >
         </div>
         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ClosedAsOverdue"
-            formControlName="closedAsOverdue">
-          <label class="form-check-label text-bold-600" for="">Closed as Overdue</label>
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="ClosedAsOverdue"
+            formControlName="closedAsOverdue"
+          />
+          <label class="form-check-label text-bold-600" for=""
+            >Closed as Overdue</label
+          >
         </div>
       </div>
       <div class="row g-3 mb-3">
         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="UnPlanned"
-            formControlName="unPlanned">
-          <label class="form-check-label " for="">UnPlanned</label>
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="UnPlanned"
+            formControlName="unPlanned"
+          />
+          <label class="form-check-label" for="">UnPlanned</label>
         </div>
-         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="Breakdown"
-            formControlName="breakdown">
-          <label class="form-check-label " for="">Breakdown</label>
+        <div class="col-sm">
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="Breakdown"
+            formControlName="breakdown"
+          />
+          <label class="form-check-label" for="">Breakdown</label>
         </div>
-         <div class="col-sm">
-          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="historyAttachments"
-            formControlName="historyAttachments">
-          <label class="form-check-label " for="">Only With Attachments</label>
-        </div>        
+        <div class="col-sm">
+          <input
+            class="form-check-input float-none m-l-0 m-r-5"
+            id=""
+            type="checkbox"
+            [(ngModel)]="historyAttachments"
+            formControlName="historyAttachments"
+          />
+          <label class="form-check-label" for="">Only With Attachments</label>
+        </div>
       </div>
-      <hr>
+      <hr />
       <div class="row g-3 mb-3">
         <div class="col-sm">
           <fieldset class="form-group mb-0">
-            <select class="form-control form-small form-select" id="otherColumns" formControlName="columnName">
+            <select
+              class="form-control form-small form-select"
+              id="otherColumns"
+              formControlName="columnName"
+            >
               <option value="" selected="" disabled>Select Column</option>
               <option value="ComponentCondition">Component Condition</option>
               <option value="symptoms">Symptoms of component</option>
@@ -1363,57 +2085,93 @@
           </fieldset>
         </div>
 
-
         <div class="col-sm">
           <!-- <label>Frequency</label> -->
           <fieldset class="form-group mb-0">
-            <input class="form-control form-small" min="0" type="text" placeholder="searchText"
-              formControlName="searchText">
+            <input
+              class="form-control form-small"
+              min="0"
+              type="text"
+              placeholder="searchText"
+              formControlName="searchText"
+            />
           </fieldset>
         </div>
       </div>
 
       <div class="float-end">
-        <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas">Search</button>
-        <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>
+        <button
+          type="submit"
+          class="btn btn-primary m-r-5"
+          data-bs-toggle="offcanvas"
+        >
+          Search
+        </button>
+        <button type="button" (click)="ResetSearch()" class="btn btn-secondary">
+          Reset
+        </button>
       </div>
     </form>
   </div>
 </div>
 
-
-<div class="modal fade" id="openEditModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl " role="document">
+<div
+  class="modal fade"
+  id="openEditModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+>
+  <div class="modal-dialog mt-6 modal-xl" role="document">
     <div class="modal-content border-0">
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12">
-          <h5 class="modal-title">Edit Maintenance History Detail
-          </h5>
+          <h5 class="modal-title">Edit Maintenance History Detail</h5>
         </div>
         <div class="col-xl-6 col-lg-12">
           <div class="float-end">
-            <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-              pTooltip="Save" tooltipPosition="bottom" aria-label="" (click)="onSubmit()"
-              [disabled]="editjobForm.invalid"><i class="fas fa-save"></i></button>
-            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseEditModal()"
-              data-mdb-dismiss="modal">
+            <button
+              class="btn btn-primary form-small m-r-5"
+              data-bs-toggle="tooltip"
+              data-bs-placement="top"
+              pTooltip="Save"
+              tooltipPosition="bottom"
+              aria-label=""
+              (click)="onSubmit()"
+              [disabled]="editjobForm.invalid"
+            >
+              <i class="fas fa-save"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger form-small m-r-5"
+              (click)="CloseEditModal()"
+              data-mdb-dismiss="modal"
+            >
               <i class="fas fa-ban"></i>
             </button>
           </div>
         </div>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
-
+      <div class="modal-body" style="font-weight: 400">
         <div class="card mb-3">
           <form [formGroup]="editjobForm">
             <div class="card-header bg-light">
-
               <div class="row mt-0">
-                <div class="col-xl-9 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
-                  aria-expanded="true" aria-controls="dispatch">
+                <div
+                  class="col-xl-9 col-lg-12"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#dispatch"
+                  aria-expanded="true"
+                  aria-controls="dispatch"
+                >
                   <h6 class="card-title proper-case">
-                    <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
+                    <span
+                      class="fas fa-caret-right accordion-icon me-3"
+                      data-fa-transform="shrink-2"
+                    ></span>
                     {{ JobName }}
                     <!-- <span class="ms-2">
     ({{ editjobForm.get('targetDate')?.value ? 'Planned Maintenance' : 'Direct Maintenance' }})
@@ -1436,48 +2194,63 @@
       </div> -->
               </div>
             </div>
-            <hr class="m-0">
+            <hr class="m-0" />
             <div class="card-body fs--1 collapse show" id="dispatch">
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Component Name</label><br>
-                    <small> {{ShipComponentName}}
-                    </small>
+                    <label for="" class="m-b-5">Component Name</label><br />
+                    <small> {{ ShipComponentName }} </small>
                   </fieldset>
                 </div>
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Component Code</label><br>
-                    <small>
-                      {{ShipComponentCode}}</small>
+                    <label for="" class="m-b-5">Component Code</label><br />
+                    <small> {{ ShipComponentCode }}</small>
                   </fieldset>
                 </div>
 
-                <div class="col-sm" *ngIf="this.workOrderDetails?.targetDate==null">
+                <div
+                  class="col-sm"
+                  *ngIf="this.workOrderDetails?.targetDate == null"
+                >
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Planned Date</label><br>
-                    {{PlannedDate | date:'dd-MMM-yyyy'}}
+                    <label for="" class="m-b-5">Planned Date</label><br />
+                    {{ PlannedDate | date: "dd-MMM-yyyy" }}
                   </fieldset>
                 </div>
-                <div class="col-sm" *ngIf="this.workOrderDetails?.targetDate!=null">
+                <div
+                  class="col-sm"
+                  *ngIf="this.workOrderDetails?.targetDate != null"
+                >
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Target Date</label><br>
-                    {{TargetDate | date:'dd-MMM-yyyy'}}
+                    <label for="" class="m-b-5">Target Date</label><br />
+                    {{ TargetDate | date: "dd-MMM-yyyy" }}
                   </fieldset>
                 </div>
               </div>
-              <div class="row g-3 mt-1" *ngIf="this.PlannedDate!=null">
-
+              <div class="row g-3 mt-1" *ngIf="this.PlannedDate != null">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Component Condition (before maintenance)</label>
+                    <label for="" class="m-b-5"
+                      >Component Condition (before maintenance)</label
+                    >
                     <div class="dropdownwithset">
-                      <p-dropdown [options]="compConditions" optionLabel="componentCondition"
-                        dataKey="componentConditionId" optionValue="componentConditionId"
-                        formControlName="componentConditionId" [filter]="true" filterBy="componentCondition"
-                        [showClear]="true" placeholder="Select Condition">
-                        <ng-template pTemplate="compConditions" let-selectedOption>
+                      <p-dropdown
+                        [options]="compConditions"
+                        optionLabel="componentCondition"
+                        dataKey="componentConditionId"
+                        optionValue="componentConditionId"
+                        formControlName="componentConditionId"
+                        [filter]="true"
+                        filterBy="componentCondition"
+                        [showClear]="true"
+                        placeholder="Select Condition"
+                      >
+                        <ng-template
+                          pTemplate="compConditions"
+                          let-selectedOption
+                        >
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.componentCondition }}</div>
                           </div>
@@ -1492,16 +2265,27 @@
                   </fieldset>
                 </div>
 
-
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Component Condition (after maintenance)</label>
+                    <label for="" class="m-b-5"
+                      >Component Condition (after maintenance)</label
+                    >
                     <div class="dropdownwithset">
-                      <p-dropdown [options]="compConditions" optionLabel="componentCondition"
-                        dataKey="componentConditionId" optionValue="componentConditionId"
-                        formControlName="componentConditionAfterId" [filter]="true" filterBy="componentCondition"
-                        [showClear]="true" placeholder="Select Condition">
-                        <ng-template pTemplate="compConditions" let-selectedOption>
+                      <p-dropdown
+                        [options]="compConditions"
+                        optionLabel="componentCondition"
+                        dataKey="componentConditionId"
+                        optionValue="componentConditionId"
+                        formControlName="componentConditionAfterId"
+                        [filter]="true"
+                        filterBy="componentCondition"
+                        [showClear]="true"
+                        placeholder="Select Condition"
+                      >
+                        <ng-template
+                          pTemplate="compConditions"
+                          let-selectedOption
+                        >
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.componentCondition }}</div>
                           </div>
@@ -1518,27 +2302,31 @@
 
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Symptoms of component (before or after maintenance)</label>
-                    <input type="text" min="0" class="form-control form-small" formControlName="symptoms">
+                    <label for="" class="m-b-5"
+                      >Symptoms of component (before or after
+                      maintenance)</label
+                    >
+                    <input
+                      type="text"
+                      min="0"
+                      class="form-control form-small"
+                      formControlName="symptoms"
+                    />
                   </fieldset>
                 </div>
-
-
               </div>
               <div class="row g-3 mt-1">
-
-
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Time Taken(Hours)</label> <br>
-                    {{TimeTaken}}
+                    <label for="" class="m-b-5">Time Taken(Hours)</label> <br />
+                    {{ TimeTaken }}
                   </fieldset>
                 </div>
 
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Completion Date</label> <br>
-                    {{CompletionDate | date:'dd-MMM-yyyy'}}
+                    <label for="" class="m-b-5">Completion Date</label> <br />
+                    {{ CompletionDate | date: "dd-MMM-yyyy" }}
                   </fieldset>
                 </div>
 
@@ -1546,10 +2334,22 @@
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Assignee</label>
                     <div class="dropdownwithset">
-                      <p-dropdown [options]="editResponsibilities" optionLabel="positionName" dataKey="userPositionId"
-                        optionValue="userPositionId" formControlName="responsibilityId" [filter]="true" [disabled]="PlannedDate == null"
-                        filterBy="positionName" [showClear]="true" placeholder="Select Assignee">
-                        <ng-template pTemplate="editResponsibilities" let-selectedOption>
+                      <p-dropdown
+                        [options]="editResponsibilities"
+                        optionLabel="positionName"
+                        dataKey="userPositionId"
+                        optionValue="userPositionId"
+                        formControlName="responsibilityId"
+                        [filter]="true"
+                        [disabled]="PlannedDate == null"
+                        filterBy="positionName"
+                        [showClear]="true"
+                        placeholder="Select Assignee"
+                      >
+                        <ng-template
+                          pTemplate="editResponsibilities"
+                          let-selectedOption
+                        >
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.positionName }}</div>
                           </div>
@@ -1563,107 +2363,168 @@
                     </div>
                   </fieldset>
                 </div>
-
-
               </div>
               <div class="row g-3 mt-1 mb-3">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Last Counter Reading</label> <br>
-                    {{LastCounterValue}}
+                    <label for="" class="m-b-5">Last Counter Reading</label>
+                    <br />
+                    {{ LastCounterValue }}
                   </fieldset>
                 </div>
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Current Counter Reading</label> <br>
-                    {{CurrentCounterValue}}
+                    <label for="" class="m-b-5">Current Counter Reading</label>
+                    <br />
+                    {{ CurrentCounterValue }}
                   </fieldset>
                 </div>
 
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Maintenance Cause</label>
-                    <select class="form-control form-small form-select" id="maintenanceCause"
-                      formControlName="maintenanceCause">
+                    <select
+                      class="form-control form-small form-select"
+                      id="maintenanceCause"
+                      formControlName="maintenanceCause"
+                    >
                       <option value="" selected disabled>Select Cause</option>
-                      <option *ngFor="let item of cause" value="{{item.maintenanceCauseId}}">
-                        {{item.maintenanceCause | titlecase}}
+                      <option
+                        *ngFor="let item of cause"
+                        value="{{ item.maintenanceCauseId }}"
+                      >
+                        {{ item.maintenanceCause | titlecase }}
                       </option>
                     </select>
                   </fieldset>
                 </div>
-
-
               </div>
-              <div class="row g-3 mb-1" *ngIf="this.PlannedDate!=null">
-                <div class="col-sm" >
+              <div class="row g-3 mb-1" *ngIf="this.PlannedDate != null">
+                <div class="col-sm">
                   <fieldset class="form-group mb-0 bg-300 card-body">
-                    <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
+                    <div>
+                      <label for="" class="m-b-5 font-small-3"
+                        >Maintenance Completion Remarks
+                      </label>
                       <div class="float-end">
-                        <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted"
-                          [ngClass]="{'notvalid': isprocedureChecked==false}" href="javascript:void(0)"
-                          pTooltip="Maintenance procedure detail" tooltipPosition="bottom" type="button"
-                          (click)="openModalPlan()" data-bs-toggle="modal" aria-expanded="false"><i
-                            class="fas fa-cogs"></i></a>
+                        <a
+                          class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted"
+                          [ngClass]="{ notvalid: isprocedureChecked == false }"
+                          href="javascript:void(0)"
+                          pTooltip="Maintenance procedure detail"
+                          tooltipPosition="bottom"
+                          type="button"
+                          (click)="openModalPlan()"
+                          data-bs-toggle="modal"
+                          aria-expanded="false"
+                          ><i class="fas fa-cogs"></i
+                        ></a>
                       </div>
                     </div>
-                    <textarea style="height: 150px;" placeholder="Select/Add completion remarks" class="form-control"
-                      formControlName="completionRemarks"></textarea>
-                    <em style="color: #3c5a99;">You can add free text as completion remarks after selecting maintenance
-                      procedure.</em>
+                    <textarea
+                      style="height: 150px"
+                      placeholder="Select/Add completion remarks"
+                      class="form-control"
+                      formControlName="completionRemarks"
+                    ></textarea>
+                    <em style="color: #3c5a99"
+                      >You can add free text as completion remarks after
+                      selecting maintenance procedure.</em
+                    >
                   </fieldset>
                 </div>
-                <div class="col-sm" *ngIf="status=='OverDue'">
+                <div class="col-sm" *ngIf="status == 'OverDue'">
                   <fieldset class="form-group mb-0 bg-300 card-body">
-                    <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
-                      <div class="float-end"><a
+                    <div>
+                      <label for="" class="m-b-5 font-small-3"
+                        >Overdue Remarks
+                      </label>
+                      <div class="float-end">
+                        <a
                           class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted"
-                          href="javascript:void(0)" pTooltip="Maintenance procedure detail" tooltipPosition="bottom"
-                          type="button" (click)="openModalOverDue()" data-bs-toggle="modal" aria-expanded="false"
-                          [ngClass]="{'notvalid': isResaonCheck==false}"><i class="fas fa-clock"></i></a></div>
+                          href="javascript:void(0)"
+                          pTooltip="Maintenance procedure detail"
+                          tooltipPosition="bottom"
+                          type="button"
+                          (click)="openModalOverDue()"
+                          data-bs-toggle="modal"
+                          aria-expanded="false"
+                          [ngClass]="{ notvalid: isResaonCheck == false }"
+                          ><i class="fas fa-clock"></i
+                        ></a>
+                      </div>
                     </div>
 
-
-                    <textarea style="height: 150px;" placeholder="Select/Add overdue reason/remarks"
-                      class="form-control" formControlName="overDueRemarks"></textarea>
-                    <em style="color: #3c5a99;">You can add free text as an overdue remarks after selecting overdue
-                      reason.</em>
+                    <textarea
+                      style="height: 150px"
+                      placeholder="Select/Add overdue reason/remarks"
+                      class="form-control"
+                      formControlName="overDueRemarks"
+                    ></textarea>
+                    <em style="color: #3c5a99"
+                      >You can add free text as an overdue remarks after
+                      selecting overdue reason.</em
+                    >
                   </fieldset>
                 </div>
               </div>
-<div class="row mb-1" *ngIf="this.PlannedDate==null">
-  <div class="col-sm">
-    <label for="" class="m-b-5 font-small-3">Completion Remarks</label>
-  <textarea rows="4" class="form-control" formControlName="completionRemarks"></textarea>
-  </div>
-  <div class="col-sm" *ngIf="this.overdueRemarks!=null && this.overdueRemarks!=''">
-    <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
-  <textarea rows="4" class="form-control" formControlName="overDueRemarks"></textarea>
-  </div>
-  
-</div>
+              <div class="row mb-1" *ngIf="this.PlannedDate == null">
+                <div class="col-sm">
+                  <label for="" class="m-b-5 font-small-3"
+                    >Completion Remarks</label
+                  >
+                  <textarea
+                    rows="4"
+                    class="form-control"
+                    formControlName="completionRemarks"
+                  ></textarea>
+                </div>
+                <div
+                  class="col-sm"
+                  *ngIf="
+                    this.overdueRemarks != null && this.overdueRemarks != ''
+                  "
+                >
+                  <label for="" class="m-b-5 font-small-3"
+                    >Overdue Remarks
+                  </label>
+                  <textarea
+                    rows="4"
+                    class="form-control"
+                    formControlName="overDueRemarks"
+                  ></textarea>
+                </div>
+              </div>
             </div>
           </form>
         </div>
 
         <div class="card mb-3">
           <div class="card-header bg-light">
-            <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false"
-              aria-controls="check">
-              <h5 class="mb-0"><span class="fas fa-caret-right accordion-icon me-3"
-                  data-fa-transform="shrink-2"></span>Supporting Documents</h5>
+            <div
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#check"
+              aria-expanded="false"
+              aria-controls="check"
+            >
+              <h5 class="mb-0">
+                <span
+                  class="fas fa-caret-right accordion-icon me-3"
+                  data-fa-transform="shrink-2"
+                ></span
+                >Supporting Documents
+              </h5>
             </div>
           </div>
-          <hr class="m-0">
+          <hr class="m-0" />
           <div class="card-body fs--1 collapse" id="check">
-
             <div class="row mt-1 mb-2">
               <div class="col-xl-6 col-lg-12">
                 <h4 class="card-title proper-case">Attachments</h4>
               </div>
               <div class="col-xl-6 col-lg-12">
                 <form [formGroup]="searchFormAttachment">
-
                   <div class="form-inline float-end">
                     <!-- <select class="form-control form-small form-select" #docStatus3
                     (change)="loadattachment($any($event.target).value)" >
@@ -1672,8 +2533,12 @@
                     <option value="2">All Data</option>
                   </select> -->
 
-                    <select class="form-control form-small form-select" formControlName="status1" #docStatus3
-                      (change)="onStatusChange()">
+                    <select
+                      class="form-control form-small form-select"
+                      formControlName="status1"
+                      #docStatus3
+                      (change)="onStatusChange()"
+                    >
                       <option [value]="0">Active Data</option>
                       <option [value]="1">Archive Data</option>
                       <option [value]="2">All Data</option>
@@ -1693,24 +2558,57 @@
                     data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Delete"
                     aria-label=""><i class="fas fa-trash"></i></button> -->
 
-                    <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom"
-                      data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
-                      (click)="addAttachmentCollapse()" aria-controls="collapse1"><i
-                        class="fas fa-plus text-primary"></i></a>
+                    <a
+                      class="accordion-btn collapsed px-2 m-r-1"
+                      type="button"
+                      pTooltip="Add"
+                      tooltipPosition="bottom"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse3"
+                      aria-expanded="true"
+                      (click)="addAttachmentCollapse()"
+                      aria-controls="collapse1"
+                      ><i class="fas fa-plus text-primary"></i
+                    ></a>
 
-                    <a *ngIf=" docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button"
-                      data-bs-toggle="tooltip" (click)="Deleteattachment()" data-bs-placement="top" pTooltip="Archive"
-                      tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
+                    <a
+                      *ngIf="docStatus3.value == '0' || docStatus3.value == '2'"
+                      class="px-2 m-r-1"
+                      type="button"
+                      data-bs-toggle="tooltip"
+                      (click)="Deleteattachment()"
+                      data-bs-placement="top"
+                      pTooltip="Archive"
+                      tooltipPosition="bottom"
+                      aria-label=""
+                      ><i class="fas fa-trash text-danger"></i
+                    ></a>
 
-                    <a *ngIf="docStatus3.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-                      (click)="UnArchiveDataachment()" data-bs-placement="top" pTooltip="UnArchive"
-                      tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+                    <a
+                      *ngIf="docStatus3.value == '1'"
+                      class="px-2 m-r-1"
+                      type="button"
+                      data-bs-toggle="tooltip"
+                      (click)="UnArchiveDataachment()"
+                      data-bs-placement="top"
+                      pTooltip="UnArchive"
+                      tooltipPosition="bottom"
+                      aria-label=""
+                      ><i class="fas fa-trash-restore text-primary"></i
+                    ></a>
 
-                    <a *ngIf=" docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-                      (click)="UnArchiveDataachment()" data-bs-placement="top" pTooltip="UnArchive"
-                      tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
-
-
+                    <a
+                      *ngIf="docStatus3.value == '2'"
+                      class="px-2 m-r-1"
+                      type="button"
+                      data-bs-toggle="tooltip"
+                      (click)="UnArchiveDataachment()"
+                      data-bs-placement="top"
+                      pTooltip="UnArchive"
+                      tooltipPosition="bottom"
+                      aria-label=""
+                      ><i class="fas fa-trash-restore text-primary"></i
+                    ></a>
 
                     <!-- <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="addAttachmentCollapse()" aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>               
       
@@ -1723,18 +2621,22 @@
                         <a *ngIf="docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                         data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash-restore text-primary"></i></a>  -->
-
-
                   </div>
-
                 </form>
               </div>
             </div>
 
-            <div class="accordion-collapse collapse mb-3" id="collapse3" aria-labelledby="heading1"
-              data-bs-parent="#accordionExample">
-              <hr class="mb-3">
-              <form (ngSubmit)="submitattachmentfrm(attachmentfrm)" [formGroup]="attachmentfrm">
+            <div
+              class="accordion-collapse collapse mb-3"
+              id="collapse3"
+              aria-labelledby="heading1"
+              data-bs-parent="#accordionExample"
+            >
+              <hr class="mb-3" />
+              <form
+                (ngSubmit)="submitattachmentfrm(attachmentfrm)"
+                [formGroup]="attachmentfrm"
+              >
                 <div class="row mb-3">
                   <div class="col">
                     <fieldset class="form-group mb-0">
@@ -1745,11 +2647,21 @@
                             </option>
                           </select> -->
                       <div class="dropdownwithset">
-                        <p-dropdown [options]="attachmenttypelist" optionLabel="attachmentTypeName"
-                          dataKey="attachmentTypeId" optionValue="attachmentTypeId" formControlName="attachmentTypeId"
-                          [filter]="true" filterBy="attachmentTypeName" [showClear]="true"
-                          placeholder="Select Attachment Type">
-                          <ng-template pTemplate="attachmenttypelist" let-selectedOption>
+                        <p-dropdown
+                          [options]="attachmenttypelist"
+                          optionLabel="attachmentTypeName"
+                          dataKey="attachmentTypeId"
+                          optionValue="attachmentTypeId"
+                          formControlName="attachmentTypeId"
+                          [filter]="true"
+                          filterBy="attachmentTypeName"
+                          [showClear]="true"
+                          placeholder="Select Attachment Type"
+                        >
+                          <ng-template
+                            pTemplate="attachmenttypelist"
+                            let-selectedOption
+                          >
                             <div class="flex align-items-center gap-2">
                               <div>{{ selectedOption.attachmentTypeName }}</div>
                             </div>
@@ -1765,32 +2677,68 @@
                   </div>
                   <div class="col">
                     <fieldset class="form-group mb-0">
-                      <textarea class="form-control form-small" id="" rows="2" placeholder="Description" maxlength="200"
-                        formControlName="description"></textarea>
+                      <textarea
+                        class="form-control form-small"
+                        id=""
+                        rows="2"
+                        placeholder="Description"
+                        maxlength="200"
+                        formControlName="description"
+                      ></textarea>
                     </fieldset>
                   </div>
                   <div class="col-xl-6 col-lg-12">
                     <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
-                    <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
-                      Select File</a>
-                    <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput
-                      multiple="true" />
+                    <a
+                      class="btn btn-primary form-small"
+                      (click)="fileInput.click()"
+                    >
+                      <i class="fas fa-paperclip"></i> Select File</a
+                    >
+                    <input
+                      style="display: none"
+                      #attachments
+                      type="file"
+                      (change)="FileSelect($event)"
+                      #fileInput
+                      multiple="true"
+                    />
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-md-2">
-                    <button type="submit" [disabled]="attachmentfrm.invalid" class="btn btn-primary form-small m-r-5"
-                      data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"
-                      aria-label=""><i class="fas fa-save"></i></button>
-                    <button type="button" (click)="clearattachmentfrm()" class="btn btn-danger form-small"
-                      data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom"
-                      aria-label=""><i class="fas fa-ban"></i></button>
+                    <button
+                      type="submit"
+                      [disabled]="attachmentfrm.invalid"
+                      class="btn btn-primary form-small m-r-5"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      pTooltip="Save"
+                      tooltipPosition="bottom"
+                      aria-label=""
+                    >
+                      <i class="fas fa-save"></i>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="clearattachmentfrm()"
+                      class="btn btn-danger form-small"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="top"
+                      pTooltip="Cancel"
+                      tooltipPosition="bottom"
+                      aria-label=""
+                    >
+                      <i class="fas fa-ban"></i>
+                    </button>
                   </div>
                 </div>
               </form>
-              <hr class="mb-3">
+              <hr class="mb-3" />
               <div id="" class="table-responsive scrollbar">
-                <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+                <table
+                  class="table table-hover table-striped scrollbar-visible table-sm small table-bordered"
+                >
                   <thead class="bg-primary text-white">
                     <tr>
                       <th>File</th>
@@ -1801,61 +2749,94 @@
                   <tbody>
                     <tr *ngFor="let selected of listOfFiles; let index = index">
                       <td>{{ selected.name }}</td>
-                      <td>{{ selected.size/1024 | number:'1.0-0' }}</td>
+                      <td>{{ selected.size / 1024 | number: "1.0-0" }}</td>
                       <td>
-                        <a class="px-2 m-r-1" type="button" (click)="removeSelectedFile(index)" data-bs-toggle="tooltip"
-                          data-bs-placement="top" title="" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i
-                            class="fas fa-trash text-danger"></i></a>
+                        <a
+                          class="px-2 m-r-1"
+                          type="button"
+                          (click)="removeSelectedFile(index)"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="top"
+                          title=""
+                          pTooltip="Delete"
+                          tooltipPosition="bottom"
+                          aria-label=""
+                          ><i class="fas fa-trash text-danger"></i
+                        ></a>
                       </td>
                     </tr>
                   </tbody>
                 </table>
-                <br>
+                <br />
               </div>
             </div>
 
             <div class="row">
               <div class="col-xl-12 col-lg-12">
-                <p-table #table [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true"
-                  scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  [(selection)]="selectionattachment">
+                <p-table
+                  #table
+                  [value]="attachmentdataSource"
+                  [rowHover]="true"
+                  [scrollable]="true"
+                  scrollHeight="372px"
+                  dataKey="attachmentTypeId"
+                  [resizableColumns]="true"
+                  [rows]="200"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                  [(selection)]="selectionattachment"
+                >
                   <ng-template pTemplate="header">
                     <tr>
-                      <th style="min-width:120px !important;" rowspan="2">
+                      <th style="min-width: 120px !important" rowspan="2">
                         <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                       </th>
                       <th pSortableColumn="attachmentTypeName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Attachment Type
-                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="attachmentTypeName"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="attachmentTypeName"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="filename" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           File Name
-                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="filename"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="filename"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="description" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Description
-                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="description"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="description"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="fileSize" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Size
-                          <p-columnFilter type="text" field="fileSize" display="menu"></p-columnFilter>
+                          <p-columnFilter
+                            type="text"
+                            field="fileSize"
+                            display="menu"
+                          ></p-columnFilter>
                           <p-sortIcon field="fileSize"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="filess" pResizableColumn>
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                        </div>
+                        <div class="p-d-flex p-jc-between p-ai-center"></div>
                       </th>
                     </tr>
                   </ng-template>
@@ -1871,38 +2852,74 @@
                           tooltipPosition="bottom">
                           {{data.attachmentTypeName}}</a> -->
 
-                        <a *ngIf="data.isDeleted == false" (click)="Updatesttachment(data.shipAttachmentId)" class="show px-2 m-r-5" pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom"
-                          [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)" data-bs-toggle="collapse"
-                          data-bs-target="#collapse3" aria-expanded="true" aria-controls="collapse3">
-                          {{data.attachmentTypeName}}</a>
+                        <a
+                          *ngIf="data.isDeleted == false"
+                          (click)="Updatesttachment(data.shipAttachmentId)"
+                          class="show px-2 m-r-5"
+                          pTooltip="{{ data.attachmentTypeName }}"
+                          tooltipPosition="bottom"
+                          [ngClass]="{ red: data.isDeleted == true }"
+                          href="javascript:void(0)"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapse3"
+                          aria-expanded="true"
+                          aria-controls="collapse3"
+                        >
+                          {{ data.attachmentTypeName }}</a
+                        >
 
-                          <span *ngIf="data.isDeleted == true" [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">{{data.attachmentTypeName}}</span>
-
-
+                        <span
+                          *ngIf="data.isDeleted == true"
+                          [ngClass]="{ red: data.isDeleted == true }"
+                          pTooltip="{{ data.attachmentTypeName }}"
+                          tooltipPosition="bottom"
+                          >{{ data.attachmentTypeName }}</span
+                        >
                       </td>
                       <td>
-                        <span pTooltip="{{data.filename}}" [ngClass]="{'red':data.isDeleted==true}"
-                          tooltipPosition="bottom"> {{data.filename}}</span>
+                        <span
+                          pTooltip="{{ data.filename }}"
+                          [ngClass]="{ red: data.isDeleted == true }"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.filename }}</span
+                        >
                       </td>
                       <td>
-                        <span pTooltip="{{data.description}}" [ngClass]="{'red':data.isDeleted==true}"
-                          tooltipPosition="bottom"> {{data.description}}</span>
+                        <span
+                          pTooltip="{{ data.description }}"
+                          [ngClass]="{ red: data.isDeleted == true }"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.description }}</span
+                        >
                       </td>
                       <td>
-                        <span pTooltip="{{data.description}}" [ngClass]="{'red':data.isDeleted==true}"
-                          tooltipPosition="bottom"> {{data.fileSize}}</span>
+                        <span
+                          pTooltip="{{ data.description }}"
+                          [ngClass]="{ red: data.isDeleted == true }"
+                          tooltipPosition="bottom"
+                        >
+                          {{ data.fileSize }}</span
+                        >
                         <!-- {{data.fileSize}} -->
                       </td>
                       <td>
-                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)"
-                          pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i
-                            class="fas fa-paperclip"></i></a>
+                        <a
+                          href="javascript:void(0)"
+                          (click)="showAttachment(data.filePath)"
+                          pTooltip="Show & Download Attachment"
+                          tooltipPosition="bottom"
+                          ><i class="fas fa-paperclip"></i
+                        ></a>
                       </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                      <td colspan="7" style="text-align: center">
+                        No Data found.
+                      </td>
                     </tr>
                   </ng-template>
                 </p-table>
@@ -1910,140 +2927,202 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 </div>
 
-
-
-
-<div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog mt-6  modal-xl" role="document">
+<div
+  class="modal fade"
+  id="openModalPlan"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+>
+  <div class="modal-dialog mt-6 modal-xl" role="document">
     <div class="modal-content border-0">
-
       <div class="modal-header">
-        <h5 class="modal-title font-medium-1">Maintenance Procedure
-        </h5>
+        <h5 class="modal-title font-medium-1">Maintenance Procedure</h5>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
+      <div class="modal-body" style="font-weight: 400">
         <div class="form">
-          <div class="table-responsive scrollbar" style="max-height: 60vh !important;">
+          <div
+            class="table-responsive scrollbar"
+            style="max-height: 60vh !important"
+          >
             <div class="row g-3 mb-1">
               <h6>Safety Procedure</h6>
               <div class="col-sm mb-3">
-                <div id='divSaf'>
+                <div id="divSaf">
                   <span *ngFor="let item of SafetyProcedureData">
-                    <label *ngIf="item.toString()[0]!='-'">{{item.toString()}}</label>
-                    <input type="checkbox" *ngIf="item.toString()[0]=='-'" (change)="updateCheckbox($event)"
-                      [value]="item" class="custom-control-input m-r-5">&nbsp; &nbsp;
-                    <label *ngIf="item.toString()[0]=='-'">{{item}}</label>
-                    &nbsp; </span>
+                    <label *ngIf="item.toString()[0] != '-'">{{
+                      item.toString()
+                    }}</label>
+                    <input
+                      type="checkbox"
+                      *ngIf="item.toString()[0] == '-'"
+                      (change)="updateCheckbox($event)"
+                      [value]="item"
+                      class="custom-control-input m-r-5"
+                    />&nbsp; &nbsp;
+                    <label *ngIf="item.toString()[0] == '-'">{{ item }}</label>
+                    &nbsp;
+                  </span>
                 </div>
               </div>
 
               <h6>Operational Procedure</h6>
               <div class="col-sm">
-                <div id='divOp'>
+                <div id="divOp">
                   <span *ngFor="let item of OperationalProcedureData">
-                    <input type="checkbox" (change)="updateCheckbox($event)" [value]="item"
-                      class="custom-control-input m-r-5">&nbsp; &nbsp;
-                    <label>{{item}}</label>
-                    &nbsp; </span>
+                    <input
+                      type="checkbox"
+                      (change)="updateCheckbox($event)"
+                      [value]="item"
+                      class="custom-control-input m-r-5"
+                    />&nbsp; &nbsp;
+                    <label>{{ item }}</label>
+                    &nbsp;
+                  </span>
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
       </div>
-      <div class="modal-footer ">
-        <button type="button" class="btn btn-secondary" (click)="closeModalPlan()" data-mdb-dismiss="modal">
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeModalPlan()"
+          data-mdb-dismiss="modal"
+        >
           Close
         </button>
-        <button type="submit" (click)="addRemarks()" class="btn btn-primary">Add as completion remarks</button>
+        <button type="submit" (click)="addRemarks()" class="btn btn-primary">
+          Add as completion remarks
+        </button>
       </div>
-
     </div>
   </div>
 </div>
 
-
-
-<div class="modal fade" id="openModalOverDue" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog mt-6  modal-xl" role="document">
+<div
+  class="modal fade"
+  id="openModalOverDue"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="authentication-modal-label"
+  aria-hidden="true"
+>
+  <div class="modal-dialog mt-6 modal-xl" role="document">
     <div class="modal-content border-0">
       <div class="modal-header">
-        <h5 class="modal-title">Overdue Reasons
-        </h5>
+        <h5 class="modal-title">Overdue Reasons</h5>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
+      <div class="modal-body" style="font-weight: 400">
         <div class="form">
-          <div class="table-responsive scrollbar" style="max-height: 60vh !important;">
+          <div
+            class="table-responsive scrollbar"
+            style="max-height: 60vh !important"
+          >
             <div class="row g-3 mb-1">
               <div class="col-sm mb-3" id="divSaf">
                 <span *ngFor="let item of reasons">
-                  <input type="checkbox" (change)="updateOverDueReasons($event)" [value]="item.reasonName"
-                    class="custom-control-input m-r-5">&nbsp; &nbsp;
-                  <label>{{item.reasonName}}</label>
-                  &nbsp; </span>
+                  <input
+                    type="checkbox"
+                    (change)="updateOverDueReasons($event)"
+                    [value]="item.reasonName"
+                    class="custom-control-input m-r-5"
+                  />&nbsp; &nbsp;
+                  <label>{{ item.reasonName }}</label>
+                  &nbsp;
+                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="modal-footer ">
-        <button type="button" class="btn btn-secondary" (click)="closeModalReason()" data-mdb-dismiss="modal"> Close
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeModalReason()"
+          data-mdb-dismiss="modal"
+        >
+          Close
         </button>
-        <button type="submit" (click)="addOverDueReasons()" class="btn btn-primary">Add as Overdue reasons</button>
+        <button
+          type="submit"
+          (click)="addOverDueReasons()"
+          class="btn btn-primary"
+        >
+          Add as Overdue reasons
+        </button>
       </div>
-
     </div>
   </div>
 </div>
 
-
- <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
-[style]="{ width: '50%' }">
-<!-- Dialog content goes here -->
-<div class="dialog-content">
+<p-dialog
+  header="Modify Columns"
+  [(visible)]="displayDialog"
+  [draggable]="false"
+  [modal]="true"
+  [style]="{ width: '50%' }"
+>
+  <!-- Dialog content goes here -->
+  <div class="dialog-content">
     <div class="column-grid">
-         <p-table *ngIf="displayDialog == true" [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="false">
+      <p-table
+        *ngIf="displayDialog == true"
+        [value]="modifiycolumnList"
+        [rowHover]="true"
+        [scrollable]="false"
+        [resizableColumns]="true"
+        responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+        [paginator]="false"
+      >
+        <ng-template pTemplate="header">
+          <tr style="background-color: #1c3451; color: #fff">
+            <th pResizableColumn>Column Name</th>
+            <th pResizableColumn>Show</th>
+          </tr>
+        </ng-template>
 
-            <ng-template pTemplate="header">
-                <tr style="background-color: #1c3451; color: #fff;">
-                    <th pResizableColumn>Column Name</th>
-                    <th pResizableColumn>Show</th>
-                </tr>
-            </ng-template>
-
-            <ng-template pTemplate="body" let-data>
-                <tr>
-                    <td>
-                        <p-cellEditor>
-                            <ng-template pTemplate="input">
-                                <input pInputText type="text" [(ngModel)]="data.columnName">
-                            </ng-template>
-                            <ng-template pTemplate="output">
-                                {{data.columnName}}
-                            </ng-template>
-                        </p-cellEditor>
-                    </td>
-                    <td>
-                        <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
-                        [(ngModel)]="data.visible">
-                    </td>          
-                </tr>
-            </ng-template>
-        </p-table> 
-
+        <ng-template pTemplate="body" let-data>
+          <tr>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.columnName" />
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ data.columnName }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <input
+                class="form-check-input"
+                type="checkbox"
+                [checked]="data.visible == true"
+                [(ngModel)]="data.visible"
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
     </div>
-</div>
-<p-footer>
-    <button class="btn btn-primary text-white form-small m-r-5" (click)="updateSave()">Submit</button>
-</p-footer>
+  </div>
+  <p-footer>
+    <button
+      class="btn btn-primary text-white form-small m-r-5"
+      (click)="updateSave()"
+    >
+      Submit
+    </button>
+  </p-footer>
 </p-dialog>

@@ -636,7 +636,7 @@
                       tooltipPosition="bottom" (click)="clearComponentJobSearchInput()" aria-label=""><i
                         class="fa fa-solid fa-eraser"></i></button>
                     <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
-                      pTooltip="Add HY" tooltipPosition="bottom" (click)="openJobModal()" href="#addJobModal"
+                      pTooltip="Add" tooltipPosition="bottom" (click)="openJobModal()" href="#addJobModal"
                       data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-plus text-primary"></i></a>
 
                     <a *ngIf="rights?.deleteRight && docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1"
@@ -1161,7 +1161,7 @@
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Window Period Start ff</label>
+                  <label for="" class="m-b-5">Window Period Start</label>
                   <input type="text" formControlName="windowStart" class="form-control form-small"  [disabled]="isFieldDisabled['windowStart']">
                 </fieldset>
               </div>
