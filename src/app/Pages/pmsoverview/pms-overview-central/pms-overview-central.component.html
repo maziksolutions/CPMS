@@ -86,17 +86,19 @@
               <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
                 <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree"
   selectionMode="multiple" [globalFilterFields]="['groupName']" [style]="{'overflow-anchor': 'none'}">
-  
+
   <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
-    <div class="flex justify-content-end align-items-center ">
+    <div class="flex justify-content-end align-items-center">
       <div class="input-group">
         <input type="text" pInputText placeholder="Search Hierarchy" class="form-control treeDataClear"
           (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
         <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
           style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
           data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains'); CrearHierarchy()"
-          data-bs-placement="top" pTooltip="Clear Search hierarchy Guru" tooltipPosition="bottom"
-          aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+          data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"
+          aria-label="">
+          <i class="fa fa-solid fa-eraser"></i>
+        </button>
       </div>
     </div>
   </ng-template>
@@ -104,44 +106,54 @@
   <ng-template pTemplate="body" let-node let-rowData="rowData">
     <tr [ttRow]="node">
       <td style="margin: 2px; padding: 2px;" (click)="activeNode = node"
-        [ngClass]="{ 'active-node': activeNode === node}">
-        
+        [ngClass]="{ 'active-node': activeNode === node }">
+
         <ng-container>
-          <!-- PrimeNG Toggler: Yeh har level (1, 2, 3, 4...) par apne aap indentation aur arrow dega -->
           <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
         </ng-container>
 
-        <!-- 1. Group / SubGroup Jiske Andar Children Hain (Solid Folder Icon) -->
-        <span *ngIf="rowData.type=='Group' && node.node?.children?.length > 0">
-          <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'group')"
+        <!-- 1. Group / SubGroup (With Children - Solid Folder) -->
+        <span *ngIf="rowData.type == 'Group' && node.node?.children?.length > 0">
+          <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId, 'group')"
              pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
             <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
             {{rowData.groupName}}
           </a>
         </span>
 
-        <!-- 2. Group / SubGroup Jiske Andar Koi Child Nahi Hai (Outline Folder Icon) -->
-        <span *ngIf="rowData.type=='Group' && (!node.node?.children || node.node?.children?.length <= 0)">
-          <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'group')"
+        <!-- 2. Group / SubGroup (No Children - Outline Folder) -->
+        <span *ngIf="rowData.type == 'Group' && (!node.node?.children || node.node?.children?.length <= 0)">
+          <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId, 'group')"
              pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
             <i class="far fa-folder m-r-5" aria-hidden="true"></i>
             {{rowData.groupName}}
           </a>
         </span>
 
-        <!-- 3. Component / SubComponent Jiske Andar Aur SubComponents Hain (Bars Icon) -->
-        <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && node.node?.children?.length > 0"
-          (click)="loadShipComponentList(rowData.groupId,'component')" 
+        <!-- 3. Library / LinkLibrary Component (With Children - Bars Icon) -->
+        <a style="cursor: pointer;"
+          *ngIf="rowData.type == 'Component' && node.node?.children?.length > 0"
+          (click)="loadShipComponentList(rowData.groupId, 'component')"
           pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
           <i class="fa fa-bars m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
           {{rowData.groupName}}
         </a>
 
-        <!-- 4. Leaf Component / SubComponent (Sabse Aakhiri Level - Cog/Gear Icon) -->
-        <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && (!node.node?.children || node.node?.children?.length <= 0)"
-          (click)="loadShipComponentList(rowData.groupId,'component')"
+        <!-- 4. Library / LinkLibrary Component (Leaf - Cog Icon) -->
+        <a style="cursor: pointer;"
+          *ngIf="rowData.type == 'Component' && (!node.node?.children || node.node?.children?.length <= 0)"
+          (click)="loadShipComponentList(rowData.groupId, 'component')"
           pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
           <i class="fa fa-cog m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
+          {{rowData.groupName}}
+        </a>
+
+        <!-- 5. Machinery Component (With or Without Children - Wrench/Cogs Icon) -->
+        <a style="cursor: pointer;"
+          *ngIf="rowData.type == 'Machinery'"
+          (click)="loadShipComponentList(rowData.macComponentId || rowData.groupId, 'machinery')"
+          pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+          <i class="fa fa-cogs m-r-5" style="color: #2e7d32;" aria-hidden="true"></i>
           {{rowData.groupName}}
         </a>
 

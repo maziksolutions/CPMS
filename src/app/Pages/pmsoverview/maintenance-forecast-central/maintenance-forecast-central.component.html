@@ -2069,35 +2069,51 @@
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
                       <tr>
-                        <td style="min-width: 70px !important">
-                          <p-tableCheckbox
-                            *ngIf="data.jobStatus != 'Planned'"
-                            [value]="data"
-                          ></p-tableCheckbox>
-                          &nbsp;
+                        <td style="min-width: 100px !important">
+  <div class="status-cell-wrap">
+    <span class="checkbox-slot">
+      <p-tableCheckbox
+        *ngIf="data.jobStatus != 'Planned'"
+        [value]="data"
+      ></p-tableCheckbox>
+    </span>
 
-                          <ng-container
-                            *ngIf="
-                              checkDue(
-                                data.nextScheduleDate,
-                                data.estScheduleDate,
-                                data.windowStart,
-                                data.windowEnd,
-                                data.applyWindowAfter,
-                                data.frequencyType,
-                                data.frequency
-                              ) as dueInfo
-                            "
-                          >
-                            <span
-                              *ngIf="dueInfo[1] && dueInfo[1].includes('-')"
-                              [pTooltip]="dueInfo[1]"
-                              tooltipPosition="bottom"
-                            >
-                              {{ dueInfo[1] }}
-                            </span>
-                          </ng-container>
-                        </td>
+    <ng-container
+      *ngIf="
+        checkDue(
+          data.nextScheduleDate,
+          data.estScheduleDate,
+          data.windowStart,
+          data.windowEnd,
+          data.applyWindowAfter,
+          data.frequencyType,
+          data.frequency
+        ) as dueInfo
+      "
+    >
+      <i
+        *ngIf="dueInfo[0] === 'OverDue'"
+        class="fas fa-clock font-13 overdue"
+        pTooltip="OverDue"
+        tooltipPosition="bottom"
+      ></i>
+
+      <i
+        *ngIf="dueInfo[0] === 'Due'"
+        class="fas fa-clock font-13 due"
+        pTooltip="Due"
+        tooltipPosition="bottom"
+      ></i>
+
+      <i
+        *ngIf="dueInfo[0] === 'Not Due'"
+        class="fas fa-clock font-13 normal"
+        pTooltip="Not Due"
+        tooltipPosition="bottom"
+      ></i>
+    </ng-container>
+  </div>
+</td>
                         <td>
                           {{ data.vesselName }}
                         </td>

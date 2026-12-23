@@ -268,3 +268,17 @@ font-weight: 600;
 ::ng-deep .p-dropdown-clear-icon {
 margin-top: -.45rem !important;
 }
+
+.status-cell-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-slot {
+  width: 22px;
+  min-width: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
