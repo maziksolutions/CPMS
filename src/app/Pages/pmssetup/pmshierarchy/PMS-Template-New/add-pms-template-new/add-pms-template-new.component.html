@@ -190,19 +190,20 @@
       <div class="card-body">
         <div class="row">
           <div class="col-xl-6 col-lg-12">
-            <h4 class="card-title proper-case font-medium-1">Hierarchy</h4>
+            <h4 class="card-title proper-case font-medium-1">Hierarchy ok</h4>
           </div>
           <div class="col-xl-6 col-lg-12">
             <!-- <div class="float-end">
-        <input type="text" class="form-control form-small m-r-5" placeholder="Search">
-        </div> -->
+                 <input type="text" class="form-control form-small m-r-5" placeholder="Search">
+            </div> -->
           </div>
         </div>
         <hr class="mb-3">
         <div class="tab-content">
           <div class="tab-pane preview-tab-pane active viewArea2" role="tabpanel">
             <p-treeTable #hirarchy [value]="dataSourceTree" class="w-full md:w-30rem expand-tree"
-              selectionMode="multiple" [globalFilterFields]="['groupName']">
+              selectionMode="multiple" [globalFilterFields]="['groupName']" [scrollable]="true"
+               scrollHeight="500px" [virtualScroll]="true" [virtualScrollItemSize]="40">
               <ng-template pTemplate="caption">
                 <div class="flex justify-content-end align-items-center">
                   <div class="input-group">
